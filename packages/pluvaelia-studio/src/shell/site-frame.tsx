@@ -45,6 +45,11 @@ export function SiteHeader({
       {site[place]}
     </a>
   ));
+  const source = company.source && (
+    <a href={company.source} className={siteLink}>
+      GitHub
+    </a>
+  );
   return (
     <header className="sticky top-0 z-30 h-14 w-full border-b bg-background">
       <div className="flex h-full items-center gap-2 px-4 lg:px-6">
@@ -60,6 +65,7 @@ export function SiteHeader({
           className="ml-6 flex gap-6 text-sm text-muted-foreground max-md:hidden"
         >
           {links}
+          {source}
         </nav>
         <Button
           variant="ghost"
@@ -93,6 +99,7 @@ export function SiteHeader({
             className="absolute inset-x-0 top-full flex flex-col gap-4 border-b bg-background px-4 py-5 text-sm text-muted-foreground shadow-sm"
           >
             {links}
+            {source}
           </nav>
         </details>
       </div>
@@ -129,6 +136,7 @@ export function SiteFooter(frame: FrameProps) {
           links={[
             [site.home, up],
             ['Pluvaelia Studio', `${up}studio/`],
+            ...(company.source ? [['GitHub', company.source] as [string, string]] : []),
           ]}
         />
         <Column

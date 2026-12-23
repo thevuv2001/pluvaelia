@@ -14,6 +14,8 @@ import { siteTexts } from './texts';
 export interface Company {
   /** The address of the site, such as https://pluvaelia.example. Search engines and previews need it. */
   website: string;
+  /** The page of the source code. */
+  source: string;
   name: string;
   address: string;
   email: string;

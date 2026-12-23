@@ -52,6 +52,7 @@ what is empty, and the build lists it:
 | Field      | What it is for                                                               |
 | ---------- | ---------------------------------------------------------------------------- |
 | `website`  | `https://…` of the site: preview pictures, `sitemap.xml` and canonical links |
+| `source`   | The page of the source code, linked at the top and the bottom of the site    |
 | `name`     | The legal name of the company                                                |
 | `address`  | Its registered address                                                       |
 | `email`    | The address for questions, best on the domain of the site                    |
