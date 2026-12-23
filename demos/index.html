@@ -27,12 +27,42 @@
       );
     </script>
     <script>
+      const openLook = function openLook(origin, change) {
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!document.startViewTransition || still) {
+          change();
+          return;
+        }
+        const box = origin.getBoundingClientRect();
+        const x = box.left + box.width / 2;
+        const y = box.top + box.height / 2;
+        const radius = Math.hypot(
+          Math.max(x, window.innerWidth - x),
+          Math.max(y, window.innerHeight - y)
+        );
+        document
+          .startViewTransition(change)
+          .ready.then(() => {
+            document.documentElement.animate(
+              {
+                clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`],
+              },
+              {
+                duration: 520,
+                easing: 'cubic-bezier(.2,.75,.25,1)',
+                pseudoElement: '::view-transition-new(root)',
+              }
+            );
+          })
+          .catch(() => {});
+      };
       document.addEventListener('click', (event) => {
-        if (event.target.closest?.('[data-look]'))
-          localStorage.setItem(
-            'pluvaelia-studio-web-theme',
-            document.documentElement.classList.toggle('dark') ? 'dark' : 'light'
-          );
+        const button = event.target.closest?.('[data-look]');
+        if (!button) return;
+        const { classList } = document.documentElement;
+        const dark = !classList.contains('dark');
+        localStorage.setItem('pluvaelia-studio-web-theme', dark ? 'dark' : 'light');
+        openLook(button, () => classList.toggle('dark', dark));
       });
     </script>
     <script>

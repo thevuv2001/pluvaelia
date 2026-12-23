@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { render } from '../../../pluvaelia-engine/src/index.js';
 import { docsPages } from '@/lib/docs-pages';
 import { guideById, menuGroups } from '@/lib/guides';
+import { openLook } from '@/lib/look-circle';
 import { keys } from '@/lib/store';
 import type { Company, PageName } from './pages';
 import { company, pageNames, pathOf, SitePage } from './pages';
@@ -15,8 +16,8 @@ const website = company.website.replace(/\/+$/, '');
 /** Before the site had a front page, Studio was at this address and named its pages after "#". */
 const oldAddresses = `if(/^#(guide|themes|skill|api)/.test(location.hash))location.replace('docs/'+location.hash);else if(location.hash==='#try')location.replace('studio/')`;
 
-/** The switch in the header. The documentation has its own code for it. */
-const lookSwitch = `document.addEventListener('click',(event)=>{if(event.target.closest?.('[data-look]'))localStorage.setItem('${keys.look}',document.documentElement.classList.toggle('dark')?'dark':'light')})`;
+/** The switch in the header, with the same movement as in the editor. The documentation has its own code for it. */
+const lookSwitch = `const openLook=${openLook.toString()};document.addEventListener('click',(event)=>{const button=event.target.closest?.('[data-look]');if(!button)return;const {classList}=document.documentElement;const dark=!classList.contains('dark');localStorage.setItem('${keys.look}',dark?'dark':'light');openLook(button,()=>classList.toggle('dark',dark))})`;
 
 const darkLook = `document.documentElement.classList.toggle('dark', localStorage.getItem('${keys.look}') === 'dark')`;
 
