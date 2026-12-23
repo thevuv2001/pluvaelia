@@ -1,0 +1,4 @@
+* text=auto
+
+# Vitest cannot read a first line such as #!/usr/bin/env node when it ends as on Windows.
+scripts/*.mjs text eol=lf

@@ -1,0 +1,234 @@
+=== class
+class
+title Đặt hàng
+interface Payable {
+  pay(amount: Money): Receipt
+}
+abstract Account as Tài khoản {
+  +owner: String
+  #balance: Money
+  +count: int$
+  +close()*
+}
+class Saving as Tiết kiệm #fde68a {
+  +rate: Decimal
+  +addInterest()
+}
+class Card as Thẻ
+enum Level {
+  GOLD
+  SILVER
+}
+Account <|-- Saving
+Account <|-- Card
+Payable <|.. Card : cài đặt
+Account "1" *-- "0..*" Entry : ghi
+Account o-- Level
+Entry --> Card : dùng
+note Account: Khóa sau 3 lần sai
+=== package class
+class LR
+package Sales as Bán hàng {
+  class Order {
+    +id
+  }
+  class Line
+  Order *-- Line
+}
+package Stock as Kho {
+  class Item
+}
+Line --> Item : chọn
+Order --> Order : tách
+=== object
+object
+object an as An : Customer {
+  name = "An"
+  vip = true
+}
+object o1 : Order {
+  total = 250000
+}
+object o2 : Order
+an -- o1 : đặt
+an -- o2
+=== package
+package
+package Web as Giao diện
+package Core as Nghiệp vụ {
+  package Order
+  package Payment
+}
+package Data as Dữ liệu
+Web -.-> Core : import
+Core -.-> Data : access
+=== component
+component
+component Shop as Cửa hàng
+component Order as Đơn hàng
+interface IPay
+component Pay as Thanh toán
+database DB as Kho dữ liệu
+Shop --> Order : gọi
+Pay provides IPay
+Order requires IPay
+Order uses DB
+package Ngoài {
+  component Bank as Ngân hàng <<external>>
+}
+Pay --> Bank
+=== deployment
+deployment
+device Phone as Điện thoại {
+  artifact App as shop.apk
+}
+node Cloud as Máy chủ {
+  environment Docker {
+    artifact Api as api.jar
+    component Worker
+  }
+  database DB
+}
+App --> Api : HTTPS
+Api --> DB : 5432
+Worker --> DB
+=== usecase
+usecase
+actor Guest as Khách
+actor Bank as Ngân hàng
+system Shop as Cửa hàng {
+  usecase Browse as Xem hàng
+  usecase Pay as Thanh toán
+  usecase Login as Đăng nhập
+  usecase Coupon as Dùng mã giảm giá
+}
+Guest -- Browse
+Guest -- Pay
+Pay -- Bank
+Pay -.-> Login : include
+Coupon -.-> Pay : extend
+=== state
+state
+state Waiting as Chờ thanh toán {
+  entry / gửi email
+  exit / dọn giỏ
+}
+state Paid as Đã trả
+choice c
+start --> Waiting
+Waiting --> Paid : trả tiền [đủ] / in hóa đơn
+Waiting --> Waiting : nhắc
+Paid --> c
+c --> stop : [xong]
+c --> Refund : [lỗi]
+state Refund as Hoàn tiền {
+  start --> Check
+  Check --> Send
+  Send --> stop
+}
+Refund --> stop
+=== regions
+state LR
+state On as Đang chạy {
+  start --> A
+  A --> B
+  and
+  start --> C
+  C --> D
+}
+fork f
+start --> On
+On --> f
+history h
+f --> h
+f --> X
+=== req
+requirement
+requirement speed as Đặt hàng dưới 2 giây {
+  id: 1.2
+  text: "Trang trả lời nhanh"
+  risk: high
+  verify: test
+}
+functional pay as Thanh toán {
+  id: 1
+}
+element api as API đơn hàng {
+  type: service
+}
+pay --> speed : contains
+api --> speed : satisfies
+api --> pay : verifies
+=== dfd
+dataflow LR
+autonumber
+external kh as Khách hàng
+boundary shop as Cửa hàng {
+  process don as Nhận đơn
+  process tien as Thu tiền
+  store kho as Đơn hàng
+}
+kh --> don : đơn đặt
+don --> kho : đơn mới
+kho --> tien : đơn chưa trả
+tien --> kh : hóa đơn
+=== c4
+c4
+title Hệ thống bán hàng
+person kh as Khách hàng : Mua hàng trên web
+boundary shop as Cửa hàng {
+  container web as Trang web [React] : Giao diện mua hàng
+  container api as API [Java] : Xử lý đơn hàng
+  database db as Dữ liệu [PostgreSQL] : Lưu đơn
+  queue q as Hàng đợi [RabbitMQ]
+}
+external system bank as Ngân hàng : Nhận thanh toán
+kh --> web : dùng [HTTPS]
+web --> api : gọi
+api --> db : đọc và ghi
+api --> q
+api --> bank : trả tiền
+=== arch
+architecture
+group cloud as Đám mây [cloud] {
+  service api as API [server]
+  service db as Dữ liệu [database]
+  service disk as Tệp [disk]
+}
+service net as Internet [internet]
+net --> api
+api --> db
+api --> disk
+=== agent
+agentflow
+person user as Người dùng
+agent team as Nhóm nghiên cứu {
+  agent plan as Lập kế hoạch
+  tool search as Tìm trên web
+  task write as Viết báo cáo
+  decision ok as Đủ chưa?
+}
+document out as Báo cáo
+user --> plan : câu hỏi
+plan --> search
+search --> ok
+ok --> plan : thiếu
+ok --> write : đủ
+write --> out
+=== archimate
+archimate
+business actor kh as Khách hàng
+business process order as Đặt hàng
+business service sell as Bán hàng
+application component web as Trang web
+application service api as Dịch vụ đơn hàng
+technology node server as Máy chủ
+technology artifact jar as shop.jar
+motivation goal grow as Tăng doanh thu
+sell serves kh
+order realizes sell
+api serves order
+web realizes api
+server serves web
+jar assigned server
+order influences grow

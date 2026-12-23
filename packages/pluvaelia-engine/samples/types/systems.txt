@@ -1,0 +1,83 @@
+=== packet
+packet
+title Phần đầu TCP
+0-15 : Cổng nguồn
+16-31 : Cổng đích
++32 : Số thứ tự
++4 : Offset
++4 : Dự trữ
++1 : CWR
++1 : ECE
++6 : Cờ #fde68a
++16 : Cửa sổ
++40 : Dài
+=== network
+network
+title Văn phòng
+internet net as Internet
+net -- router
+network office as Văn phòng [192.168.0.0/24] {
+  router router as Bộ định tuyến [192.168.0.1]
+  person staff as Nhân viên
+  group web as Máy chủ web {
+    web1 as Web 1 [192.168.0.11]
+    web2 as Web 2 [192.168.0.12]
+  }
+}
+network data as Dữ liệu [10.0.0.0/24] #dbeafe {
+  web1 [10.0.0.11]
+  web2 [10.0.0.12]
+  database db as Kho [10.0.0.20] #fde68a
+}
+=== block
+block
+columns 3
+block web as Ứng dụng web span 3
+block services as Dịch vụ span 2 {
+  columns 2
+  block order as Đơn hàng
+  round pay as Thanh toán
+}
+block log as Nhật ký #fde68a
+space
+database db as Dữ liệu
+circle c as Tròn
+order --> db : ghi
+log -.-> db
+=== block2
+block
+columns 5
+block order as Đơn hàng
+space
+block pay as Thanh toán
+space
+block ship as Giao hàng
+order --> pay : gọi
+pay --> ship
+=== em
+eventModel
+title Giỏ hàng
+screen Trang món ăn
+command Thêm vào giỏ | món, số lượng
+event Giỏ hàng: Đã thêm món @them
+view Giỏ hàng hiện tại
+screen Xem giỏ
+command Đặt hàng
+event Đơn hàng: Đã đặt @dat
+processor Gửi bếp
+view Danh sách đơn @ds
+@dat --> @ds
+=== vs
+valueStream
+title Từ đơn đến ly trà
+supplier Vườn trà : giao hàng tuần
+customer Khách : 120 ly mỗi ngày
+wait Trà trong kho : 2d
+step Nhận đơn : 1m
+  - 1 người
+wait Hàng chờ : 5m
+step Pha chế : 3m #fde68a
+  - 2 người
+  - Lỗi 2%
+wait 2m
+step Giao món : 30s

@@ -1,0 +1,188 @@
+=== 1
+sequence
+title Đặt hàng
+actor User as Người dùng
+participant App as Ứng dụng web
+participant Pay as Dịch vụ thanh toán #dbeafe
+User --> App: Thanh toán
+App --> Pay: Trừ tiền trên thẻ
+if [thành công]
+Pay reply: Biên lai
+App reply: Đã xác nhận đơn
+loop [3 lần]
+App: Thử lại
+end
+else [bị từ chối]
+Pay reply: Lý do
+App reply: Chọn thẻ khác
+endif
+if [cần biên lai]
+App --> User send: Gửi biên lai qua email
+endif
+=== 2
+sequence
+numbers
+actor User as Người dùng
+box Cửa hàng #dbeafe
+participant App as Ứng dụng web
+participant API as Dịch vụ đơn hàng
+end
+database DB as Kho
+participant Job as Việc xuất file
+User --> App: Mở giỏ hàng
+ref User, App: Đăng nhập
+App --> API: Lấy giá
+API: Tự kiểm tra
+API --> DB: Đọc
+DB reply: Xong
+API reply: Bảng giá
+note App, API: Lưu tạm trong 5 phút
+note DB: Bên phải #fde68a
+note left User: Trái
+note: Dưới dòng trên
+section Sau đó
+API --> Job create: Bắt đầu
+Job reply: File đã xong
+stop Job
+API --> DB lost: Mất
+wait: 5 phút sau
+API -.-> App: Hết
+=== 3
+sequence
+boundary B as Màn hình
+control C as Điều khiển
+entity E as Dữ liệu
+queue Q as Hàng đợi
+B --> C: a
+fork
+C --> E: b
+E reply: xong
+and
+E --> Q send: c
+join
+switch
+case [một]
+C: d
+case [hai]
+C: e
+else
+C: f
+endswitch
+wait
+=== gantt
+gantt
+title Mở quán trà
+start 2026-03-02
+exclude weekends
+columns task as Việc, start as Bắt đầu, end, who, done
+arrows
+mark 2026-03-12 to 2026-03-13 : Hội chợ #fde68a
+section Chuẩn bị
+An: Thuê mặt bằng [4d, done, 100%] @place
+Bình: Thiết kế quán [5d, active, 60%]
+note: Chờ chủ nhà duyệt
+section Thi công #dbeafe
+Dũng, An: Sửa chữa [6d, critical, 10%] @build
+An: Tuyển người [8d, after @place] #bbf7d0 @hire
+milestone: Khai trương [after @build @hire]
+=== gantt2
+!theme cerulean
+gantt
+: A [3w, from 2026-01-05]
+fork
+: B [4w, done]
+and
+: C [2w]
+: D
+join
+: E [from 2026-02-01, to 2026-05-02, active]
+=== timeline
+timeline
+title Lộ trình
+section Khám phá
+Quý 3/2024 : Phỏng vấn
+Quý 4/2024 : Bản mẫu đầu tiên
+section Phát triển #dbeafe
+Quý 1/2025 : Ra mắt
+Quý 3/2025 : Ứng dụng di động : API cho đối tác
+=== tl2
+!theme cerulean
+timeline TB
+section Khám phá
+2024 : Nghiên cứu : Bản mẫu
+2025 : Ra mắt
+section Sau
+2026 : API
+=== journey
+journey
+title Đi khám bệnh
+section Trước khi khám
+Bệnh nhân, Lễ tân: Đặt lịch [3]
+Bệnh nhân: Khai bệnh sử [2]
+section Khám
+Bệnh nhân, Lễ tân: Làm thủ tục [4]
+Bệnh nhân, Bác sĩ: Gặp bác sĩ [5]
+: Trả tiền [1]
+=== pert
+pert
+title Mở quán trà
+unit ngày
+: Tìm mặt bằng [5] @A
+fork
+An: Thiết kế [4]
+: Sửa chữa [5/7/12]
+and
+: Xin giấy phép [10, after @A]
+join
+: Khai trương [1] #fde68a
+=== git
+gitGraph
+commit Bản đầu tiên
+branch develop
+commit Thêm tìm kiếm
+commit Vá bảo mật @va
+checkout main
+cherry-pick @va
+commit
+merge develop [v1.0]
+commit Sửa gấp [v1.0.1] #orange
+revert @va
+=== git2
+!theme cerulean
+gitGraph TB
+commit Bản đầu tiên
+branch develop
+commit Thêm tìm kiếm
+branch x
+commit Vá bảo mật
+checkout main
+commit a
+merge develop Gộp [v1.0]
+=== timing
+timing
+title Mở một trang
+robust Web as Trình duyệt [Rảnh, Chờ, Xong]
+concise User as Người dùng
+clock Clk as Xung nhịp every 50
+binary En as Bật
+analog V as Điện áp from 0 to 5
+@0
+Web is Rảnh
+User is Rảnh
+En is low
+V is 0
+@100
+User --> Web : mở trang
+Web is Chờ #fde68a
+User is Chờ : ghi chú
+En is high
+V is 4
+@300
+Web --> User @+30 : trang chủ
+Web is Xong
+V is 1
+@330
+User is Đọc #bbf7d0
+En is low
+Web @100 <-> @300 : 200 ms
+highlight 100 to 300 : Đang tải #dbeafe

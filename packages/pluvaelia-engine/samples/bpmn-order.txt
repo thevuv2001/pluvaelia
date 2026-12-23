@@ -1,0 +1,18 @@
+bpmn LR
+title Đặt hàng trực tuyến
+pool Khach as "Khách hàng"
+pool Cty as "Công ty"
+lane Sales as "Bán hàng"
+lane Kho as "Kho"
+start Khach
+Khach user: Chọn món và đặt hàng @dat
+Sales receive: Nhận đơn hàng
+Sales if: Còn hàng?
+yes Kho manual: Đóng gói
+  Kho service: Tạo mã vận đơn
+  Kho send: Giao cho vận chuyển
+else Sales send: Báo hết hàng
+endif
+Khach message: Nhận thông báo @tin
+stop Khach
+@dat --> @tin

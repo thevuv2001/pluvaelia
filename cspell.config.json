@@ -1,0 +1,8 @@
+{
+  "version": "0.2",
+  "language": "en-US,en-GB",
+  "dictionaries": ["typescript", "node", "html", "css", "software-terms", "pluvaelia"],
+  "dictionaryDefinitions": [{ "name": "pluvaelia", "path": "./words.txt", "addWords": true }],
+  "ignorePaths": ["words.txt", "pnpm-lock.yaml", "licenses.txt", "LICENSE"],
+  "useGitignore": true
+}

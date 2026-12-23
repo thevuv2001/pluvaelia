@@ -1,0 +1,25 @@
+# What tools write
+node_modules/
+dist/
+coverage/
+.vercel/
+.eslintcache
+*.tsbuildinfo
+*.log
+
+# What belongs to one computer
+local/
+.env
+.env.*
+.npmrc
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Notes and tools of AI assistants
+/CLAUDE.md
+/AGENTS.md
+/.claude/
+/.mcp.json
+/.playwright-mcp/

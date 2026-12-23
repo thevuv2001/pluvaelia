@@ -1,0 +1,21 @@
+activity
+title Order handling
+lane Customer
+lane Sales
+lane Stock as Warehouse
+lane Acc as Accounting
+start Customer
+Customer: Place the order
+Sales: Check the order
+Sales if: Order valid?
+yes Stock: Check stock
+Stock if: In stock?
+yes Acc: Issue the invoice
+Stock: Pack and ship
+else Sales: Offer a replacement
+Customer: Choose a replacement
+endif
+else Customer: Receive the cancellation
+endif
+Customer: Receive the result
+stop Customer

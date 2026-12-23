@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy · Pluvaelia</title>
+    <meta
+      name="description"
+      content="What Pluvaelia Studio and the Pluvaelia image API do with your data."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pluvaelia" />
+    <meta property="og:title" content="Privacy · Pluvaelia" />
+    <meta
+      property="og:description"
+      content="What Pluvaelia Studio and the Pluvaelia image API do with your data."
+    />
+    <link rel="icon" type="image/svg+xml" href="../pluvaelia-icon.svg" />
+    <link rel="apple-touch-icon" href="../apple-touch-icon.png" />
+    <link rel="stylesheet" href="../studio/studio.css" />
+    <script>
+      document.documentElement.classList.toggle(
+        'dark',
+        localStorage.getItem('pluvaelia-studio-web-theme') === 'dark'
+      );
+    </script>
+    <script>
+      document.addEventListener('click', (event) => {
+        if (event.target.closest?.('[data-look]'))
+          localStorage.setItem(
+            'pluvaelia-studio-web-theme',
+            document.documentElement.classList.toggle('dark') ? 'dark' : 'light'
+          );
+      });
+    </script>
+  </head>
+  <body>
+    <a
+      href="#content"
+      class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-background focus:p-3"
+      >Skip to content</a
+    >
+    <header class="sticky top-0 z-30 h-14 w-full border-b bg-background">
+      <div class="flex h-full items-center gap-2 px-4 lg:px-6">
+        <a
+          href="../"
+          class="flex items-center gap-2 rounded-lg text-sm font-semibold outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
+          ><svg
+            viewBox="24 16 464 464"
+            fill="currentColor"
+            aria-hidden="true"
+            class="size-8 shrink-0"
+          >
+            <g transform="translate(256 252)">
+              <path d="M0 -24A155.9 155.9 0 0 1 0 -228A155.9 155.9 0 0 1 0 -24Z"></path>
+              <path
+                transform="rotate(110)"
+                d="M0 24C21.6 74.9 72 106.2 72 158A72 72 0 0 1 -72 158C-72 106.2 -21.6 74.9 0 24Z"
+              ></path>
+              <path
+                transform="rotate(-110)"
+                d="M0 24C21.6 74.9 72 106.2 72 158A72 72 0 0 1 -72 158C-72 106.2 -21.6 74.9 0 24Z"
+              ></path>
+              <path
+                transform="rotate(132)"
+                d="M0 -24A155.9 155.9 0 0 1 0 -228A155.9 155.9 0 0 1 0 -24Z"
+              ></path>
+              <path
+                transform="rotate(-132)"
+                d="M0 -24A155.9 155.9 0 0 1 0 -228A155.9 155.9 0 0 1 0 -24Z"
+              ></path>
+              <path
+                d="M0 24C12.6 82.5 42 147.8 42 178A42 42 0 0 1 -42 178C-42 147.8 -12.6 82.5 0 24Z"
+              ></path>
+            </g></svg
+          >Pluvaelia</a
+        >
+        <nav aria-label="Main" class="ml-6 flex gap-6 text-sm text-muted-foreground max-md:hidden">
+          <a
+            href="../docs/"
+            class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+            >Documentation</a
+          >
+        </nav>
+        <button
+          type="button"
+          tabindex="0"
+          data-slot="button"
+          data-look=""
+          aria-label="Switch between light and dark"
+          title="Switch between light and dark"
+          class="focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-4 group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg ml-auto"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-moon dark:hidden"
+            aria-hidden="true"
+          >
+            <path
+              d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+            ></path></svg
+          ><svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            class="lucide lucide-sun hidden dark:block"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2"></path>
+            <path d="M12 20v2"></path>
+            <path d="m4.93 4.93 1.41 1.41"></path>
+            <path d="m17.66 17.66 1.41 1.41"></path>
+            <path d="M2 12h2"></path>
+            <path d="M20 12h2"></path>
+            <path d="m6.34 17.66-1.41 1.41"></path>
+            <path d="m19.07 4.93-1.41 1.41"></path>
+          </svg></button
+        ><a
+          href="../studio/"
+          class="focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-lg border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-4 group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/80 h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-3.5"
+          ><span class="max-sm:hidden">Open Pluvaelia Studio</span
+          ><span class="sm:hidden">Open Studio</span></a
+        >
+        <details class="md:hidden">
+          <summary
+            aria-label="Menu"
+            class="focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-4 group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 hover:bg-muted hover:text-foreground dark:hover:bg-muted/50 aria-expanded:bg-muted aria-expanded:text-foreground size-7 rounded-[min(var(--radius-md),12px)] in-data-[slot=button-group]:rounded-lg list-none [&amp;::-webkit-details-marker]:hidden"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-menu"
+              aria-hidden="true"
+            >
+              <path d="M4 5h16"></path>
+              <path d="M4 12h16"></path>
+              <path d="M4 19h16"></path>
+            </svg>
+          </summary>
+          <nav
+            aria-label="Main"
+            class="absolute inset-x-0 top-full flex flex-col gap-4 border-b bg-background px-4 py-5 text-sm text-muted-foreground shadow-sm"
+          >
+            <a
+              href="../docs/"
+              class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+              >Documentation</a
+            >
+          </nav>
+        </details>
+      </div>
+    </header>
+    <main id="content" class="mx-auto w-full max-w-6xl px-4 py-12 lg:px-8 lg:py-16">
+      <article class="mx-auto max-w-2xl">
+        <h1 class="text-3xl font-semibold tracking-tight">Privacy</h1>
+        <p class="mt-2 text-sm text-muted-foreground">Last changed on 23 December 2026</p>
+        <p class="mt-6 leading-relaxed">
+          Pluvaelia Studio draws in your browser. It has no accounts, no advertising, no analytics
+          and no cookies.
+        </p>
+        <div class="mt-8 overflow-x-auto rounded-lg border">
+          <table class="w-full min-w-lg text-left text-sm">
+            <thead class="bg-muted/50">
+              <tr>
+                <th scope="col" class="px-4 py-2.5 font-medium">Data</th>
+                <th scope="col" class="px-4 py-2.5 font-medium">What it is for</th>
+                <th scope="col" class="px-4 py-2.5 font-medium">How long it is kept</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="border-t align-top">
+                <td class="px-4 py-2.5 leading-relaxed">Your diagram and settings</td>
+                <td class="px-4 py-2.5 leading-relaxed">
+                  To open them again; they stay in your browser
+                </td>
+                <td class="px-4 py-2.5 leading-relaxed">Until you clear them</td>
+              </tr>
+              <tr class="border-t align-top">
+                <td class="px-4 py-2.5 leading-relaxed">Code sent to the image API</td>
+                <td class="px-4 py-2.5 leading-relaxed">To draw the picture</td>
+                <td class="px-4 py-2.5 leading-relaxed">
+                  In memory for a short time; a picture with its own address up to one year
+                </td>
+              </tr>
+              <tr class="border-t align-top">
+                <td class="px-4 py-2.5 leading-relaxed">IP address, page, time, browser</td>
+                <td class="px-4 py-2.5 leading-relaxed">
+                  To deliver the site, find errors and stop abuse
+                </td>
+                <td class="px-4 py-2.5 leading-relaxed">
+                  As long as the hosting provider keeps its logs
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <section class="mt-10">
+          <h2 class="text-lg font-semibold tracking-tight">What stays in your browser</h2>
+          <div class="mt-2 space-y-3 text-sm leading-relaxed text-muted-foreground">
+            <p>
+              Your diagram, its name and your settings (appearance, panels) are kept in the local
+              storage of your browser. They are not sent to us. Clear the data of this site in your
+              browser to delete them.
+            </p>
+          </div>
+        </section>
+        <section class="mt-10">
+          <h2 class="text-lg font-semibold tracking-tight">What is sent to the image API</h2>
+          <div class="mt-2 space-y-3 text-sm leading-relaxed text-muted-foreground">
+            <p>
+              Diagram code reaches our server only when you or your program ask the image API for a
+              picture, for example when you copy the address of a picture in Pluvaelia Studio:
+            </p>
+            <ul class="list-disc space-y-2 pl-5">
+              <li>
+                The server draws the picture and may keep it, with the code it was drawn from, in
+                memory for a short time, so that the same request is answered faster.
+              </li>
+              <li>
+                A picture with an address of its own holds the whole diagram code in that address.
+                Our cache and our hosting provider may keep the picture for up to one year, and
+                browsers for up to one day. Anyone who has the address can read the code.
+              </li>
+            </ul>
+            <p>
+              Do not put passwords, keys or personal data into diagrams that you send to the image
+              API.
+            </p>
+          </div>
+        </section>
+        <section class="mt-10">
+          <h2 class="text-lg font-semibold tracking-tight">Server logs</h2>
+          <div class="mt-2 space-y-3 text-sm leading-relaxed text-muted-foreground">
+            <p>
+              Like every website, our servers and our hosting provider receive your IP address, the
+              address you ask for, the time and the name of your browser. This is used to deliver
+              the site, to find errors and to stop abuse.
+            </p>
+          </div>
+        </section>
+        <section class="mt-10">
+          <h2 class="text-lg font-semibold tracking-tight">Other websites</h2>
+          <div class="mt-2 space-y-3 text-sm leading-relaxed text-muted-foreground">
+            <p>
+              Fonts, icons and emoji come from this site. If the code of a diagram names a picture
+              on another website, your browser loads it from there, and that website sees your
+              visit.
+            </p>
+          </div>
+        </section>
+        <section class="mt-10">
+          <h2 class="text-lg font-semibold tracking-tight">Your rights</h2>
+          <div class="mt-2 space-y-3 text-sm leading-relaxed text-muted-foreground">
+            <p>
+              We do not sell personal data and do not make profiles of people. Depending on where
+              you live, you may ask what personal data we hold about you, and ask us to correct or
+              delete it.
+            </p>
+          </div>
+        </section>
+        <section class="mt-10">
+          <h2 class="text-lg font-semibold tracking-tight">Changes</h2>
+          <div class="mt-2 space-y-3 text-sm leading-relaxed text-muted-foreground">
+            <p>If this page changes, the date at the top changes with it.</p>
+          </div>
+        </section>
+      </article>
+    </main>
+    <footer class="border-t text-sm">
+      <div class="mx-auto px-4 lg:px-8 max-w-6xl grid gap-8 py-10 sm:grid-cols-3">
+        <nav aria-label="Product">
+          <h2 class="font-semibold">Product</h2>
+          <ul class="mt-3 space-y-2 text-muted-foreground">
+            <li>
+              <a
+                href="../"
+                class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
+                >Home</a
+              >
+            </li>
+            <li>
+              <a
+                href="../studio/"
+                class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
+                >Pluvaelia Studio</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <nav aria-label="Documentation">
+          <h2 class="font-semibold">Documentation</h2>
+          <ul class="mt-3 space-y-2 text-muted-foreground">
+            <li>
+              <a
+                href="../docs/"
+                class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
+                >Documentation</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <nav aria-label="Legal">
+          <h2 class="font-semibold">Legal</h2>
+          <ul class="mt-3 space-y-2 text-muted-foreground">
+            <li>
+              <a
+                href="../privacy/"
+                class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
+                >Privacy</a
+              >
+            </li>
+            <li>
+              <a
+                href="../terms/"
+                class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
+                >Terms</a
+              >
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </footer>
+  </body>
+</html>

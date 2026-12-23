@@ -1,0 +1,88 @@
+=== table
+table
+title Ai làm việc gì
+| Việc | An | Bình | Chi |
+| Thiết kế | R | A | C |
+| Xây dựng | A | R | C |
+| Kiểm thử | I | C | R |
+mark R : Người làm
+mark A : Người chịu trách nhiệm
+mark C : Người góp ý
+mark I : Người được báo
+=== table2
+!theme cerulean
+table
+| Nơi | Diện tích | Tiền thuê | Nhận xét |
+| :-- | --: | --: | :-: |
+| Trung tâm | 40 | 20 triệu | Quá nhỏ |
+| Bờ sông | 85 | 16 triệu | **Tốt nhất** #bbf7d0 |
+| Nhà ga | 60 | 24 triệu | Quá đắt #fecaca |
+=== heat
+heatmap
+title Lượt khách theo buổi
+|  | T2 | T3 | T4 | T5 | T6 | T7 | CN |
+| Sáng | 20 | 25 | 22 | 30 | 45 | 80 | 90 |
+| Trưa | 60 | 58 | 61 | 63 | 70 | 75 | 72 |
+| Tối | 35 |  | 38 | 44 | 95 | 120 | 110 |
+=== heat2
+!theme cerulean
+heatmap
+unit %
+| | A | B |
+| x | 1 | 5 |
+| y | 9 | 3 |
+=== swot
+swot
+title Quán trà
+strengths as Điểm mạnh #bbf7d0
+- Trà từ vườn nhà
+- Nhiều khách quen
+weaknesses as Điểm yếu
+- Mặt bằng nhỏ
+opportunities
+- Văn phòng mới mở bên cạnh
+threats #fecaca
+- Chuỗi lớn sắp mở gần đó
+=== canvas
+businessCanvas
+title Quán trà
+partners as Đối tác
+- Vườn trà
+activities as Hoạt động
+- Pha chế
+value as Giá trị
+- Trà tươi trong năm phút
+- Chỗ ngồi yên tĩnh để làm việc
+channels
+- Tại quán
+costs as Chi phí
+- Mặt bằng và lương
+=== story
+storyMap
+title Ứng dụng đặt trà
+releases Bản đầu, Bản sau
+Tìm món
+  Xem menu
+    Danh sách món [Bản đầu]
+    Ảnh món [Bản đầu]
+    Lọc theo giá [Bản sau]
+  Tìm kiếm
+    Tìm theo tên [Bản sau]
+Đặt món
+  Giỏ hàng
+    Thêm món [Bản đầu]
+  Thanh toán
+    Quét QR [Bản sau] #fde68a
+Nhận món
+  Theo dõi đơn
+    Khác
+=== kanban
+kanban
+Cần làm
+  An: Viết tài liệu [low]
+  Thêm kiểm thử
+Đang làm [1] #fde68a
+  Bình: Làm trang tìm kiếm [WEB-12, high]
+  X [very high]
+Xong
+  Nối API [WEB-9]

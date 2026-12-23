@@ -1,0 +1,16 @@
+activity LR
+title Leave request
+lane Emp as Employee #dbeafe
+lane Lead as Team lead
+lane HR
+start Emp as play
+Emp: Send the leave request @send
+Lead if: Approve?
+yes HR: Update the timesheet
+HR if: Longer than a week?
+yes Lead: Arrange a stand-in
+endif
+else Emp: Change the dates >>@send
+endif
+Emp pill: Receive the result
+stop Emp as check

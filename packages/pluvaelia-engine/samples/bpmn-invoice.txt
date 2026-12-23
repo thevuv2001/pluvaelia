@@ -1,0 +1,22 @@
+bpmn
+title Duyệt hóa đơn
+lane KT as "Kế toán"
+lane QL as "Quản lý"
+start KT as message
+KT user: Nhập hóa đơn @nhap
+KT rule: Kiểm tra định mức
+KT if: Vượt định mức?
+yes QL user: Xem xét
+QL if: Đồng ý?
+yes
+else KT manual: Sửa hóa đơn >>@nhap
+endif
+endif
+KT fork
+KT service: Ghi sổ
+and
+KT send: Báo nhà cung cấp
+join
+KT timer: Đến hạn trả
+KT service: Chuyển khoản
+stop KT as terminate

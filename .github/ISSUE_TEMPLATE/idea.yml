@@ -1,0 +1,20 @@
+name: Idea
+description: A type of diagram, a piece of syntax or a feature that is missing
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you want to draw or do?
+    validations:
+      required: true
+  - type: textarea
+    id: syntax
+    attributes:
+      label: How could the code look?
+      render: text
+  - type: textarea
+    id: standard
+    attributes:
+      label: Standard or example
+      description: A link to the notation, or a picture of such a diagram.

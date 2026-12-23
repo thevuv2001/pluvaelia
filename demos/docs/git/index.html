@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Git graph · Pluvaelia</title>
+    <meta name="description" content="A Git graph shows commits, branches and merges." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pluvaelia" />
+    <meta property="og:title" content="Git graph · Pluvaelia" />
+    <meta property="og:description" content="A Git graph shows commits, branches and merges." />
+    <link rel="icon" type="image/svg+xml" href="../../pluvaelia-icon.svg" />
+    <link rel="apple-touch-icon" href="../../apple-touch-icon.png" />
+    <link rel="modulepreload" href="../../studio/vendor.js" />
+    <script>
+      const dark = ['dark', 'toi', 'muc', 'reu', 'silver-core', 'cyan-wave', 'violet-echo'];
+      document.documentElement.classList.toggle(
+        'dark',
+        dark.includes(localStorage.getItem('pluvaelia-studio-web-theme'))
+      );
+    </script>
+    <link rel="stylesheet" href="../../studio/studio.css" />
+  </head>
+  <body>
+    <div id="app" data-page="docs" data-root="../../"></div>
+    <noscript
+      >This page needs JavaScript. <a href="../../">Read about Pluvaelia</a> without it.</noscript
+    >
+    <script type="module" src="../../studio/studio.js"></script>
+  </body>
+</html>

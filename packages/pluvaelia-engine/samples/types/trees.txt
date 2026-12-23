@@ -1,0 +1,151 @@
+=== org
+orgChart
+title Công ty Trà Xanh
+Lan | Giám đốc | lan@example.com
+  An | Kỹ thuật
+    Bình | Trang web
+    Chi | Ứng dụng
+  Dũng | Bán hàng #fde68a
+    Em | Quận 1
+    Giang | Quận 3
+    Hà | Quận 5
+    Khoa | Quận 7
+  Mai | Tài chính
+=== wbs
+wbs
+title Mở quán trà
+autonumber
+Quán trà
+  Mặt bằng | Phụ trách: An | Hạn: 20/03
+    Thuê nhà @rent
+    Sửa chữa @fix
+      Sơn tường
+      Điện nước
+  Thực đơn #fde68a
+    Bảng giá
+  Nhân sự
+    Tuyển người @hire
+@rent --> @fix
+@fix -.-> @hire : cần trước
+=== orgLR
+orgChart LR
+Lan | Giám đốc
+  An | Kỹ thuật
+    Bình
+    Chi
+  Dũng
+=== mindmap
+!theme cerulean
+mindmap
+Ra mắt sản phẩm
+  Sản phẩm
+    Tính năng
+      Tìm kiếm
+      Báo cáo
+    Giá bán
+  Tiếp thị #orange
+    Website
+    Bản tin
+  Hỗ trợ
+    Trung tâm trợ giúp
+  Pháp lý
+=== mindmap plain
+mindmap
+Ý chính
+  Một
+    a
+    b
+  Hai
+=== tree
+treeView
+shop/ : Dự án
+  src/
+    index.ts : Điểm vào #fde68a
+    orders.ts : Quy tắc đơn hàng
+  docs/
+    bắt đầu.md
+  package.json
+=== fish
+fishbone
+title Vì sao trễ
+Giao hàng trễ
+  Con người
+    Thiếu tài xế
+    Chưa đào tạo
+  Quy trình
+    Duyệt đơn chậm
+  Xe
+    Hay hỏng
+      Không bảo dưỡng
+      Xe cũ
+    Thiếu xe
+  Thời tiết
+    Mưa lớn
+  Kho
+=== fault
+faultTree
+title Nguồn điện phòng máy
+Phòng máy mất điện [and]
+  Điện lưới mất : 0.02
+  Nguồn dự phòng hỏng [or]
+    Máy phát không chạy [or]
+      Hết dầu : 0.01
+      Ắc quy đề hỏng : 0.03
+    Hai bộ lưu điện hỏng [2/3]
+      Bộ 1 : 5%
+      Bộ 2 : 5%
+      Bộ 3 : 5%
+=== decision
+decisionTree
+title Mở quán ở đâu
+unit triệu
+Mở quán ở đâu?
+  Trung tâm : -300
+    Đông khách (60%) : 900
+    Vắng khách (40%) : 200
+  Ngoại ô : -100
+    Đông khách (50%) : 400
+    Vắng khách (50%) : 150
+  Chưa mở : 0
+=== q
+decisionTree
+Ứng dụng không mở được
+  Ứng dụng khác vẫn mở
+    Cập nhật ứng dụng
+    Cài lại
+  Không ứng dụng nào mở
+    Khởi động lại máy
+=== json
+json
+title Đơn hàng
+highlight khách / tên
+highlight tổng #orange
+{
+  "mã": "DH-102",
+  "khách": {
+    "tên": "An <b> *x*",
+    "điện thoại": ["0901", "0902"]
+  },
+  "đã trả": true,
+  "trống": {},
+  "tổng": 75000
+}
+=== yaml
+yaml
+title Cấu hình
+highlight services / web / image
+# ghi chú
+services:
+  web:
+    image: nginx # x
+    ports: [80, "443"]
+    env:
+      - name: A
+        value: 1
+      - B
+  db:
+    image: postgres:15
+    run: |
+      echo a
+      echo b
+empty:

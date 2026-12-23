@@ -1,0 +1,67 @@
+=== e
+ebnf
+title Số thập phân
+decimal = [ "-" ] digit+ [ fraction ]
+fraction = "." digit+
+digit = "0" | "1" | "2"
+  | "3" | "4".."9"
+email = local "@" domain ;
+local = ( ALPHA | DIGIT | "." )+
+domain = label { "." label }
+code = 3 * digit ? chữ hoa ?
+=== r
+regex
+title Số điện thoại
+(\+84|0)[35789]\d{8}
+^[a-z_]\w*(?=;)x{2,}?$
+=== r2
+!theme cerulean
+regex
+words on
+\d{4}-\d{2,3} [^a-c]*
+=== w1
+wireframe
+title Màn hình đăng nhập
+window Đăng nhập {
+  input Email : an@example.com
+  password Mật khẩu : 123456
+  select Vai trò : Nhân viên
+  check Ghi nhớ tôi : on
+  row {
+    button Huỷ
+    button Đăng nhập #dbeafe
+    link Quên mật khẩu
+  }
+}
+=== w2
+wireframe
+window Dự án {
+  menu Tệp | Sửa | Trợ giúp : Sửa
+  tabs Tệp tin | Cài đặt
+  row {
+    group Thư mục {
+      tree {
+        Dự án
+          Tài liệu
+            Hợp đồng
+          Ảnh
+      }
+    }
+    column {
+      search Tìm file
+      | Tên | Cỡ | Ngày |
+      | hop-dong.pdf | 1,2 MB | 03/01 |
+      | logo.png | 80 KB | 12/02 |
+      progress Dung lượng : 40%
+      slider Cỡ chữ : 70%
+      area Ghi chú : Viết ở đây
+    }
+  }
+  divider
+  heading Tùy chọn
+  radio Sáng : on
+  radio Tối
+  switch Thông báo : on
+  switch Âm thanh
+  image Ảnh bìa
+}

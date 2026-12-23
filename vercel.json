@@ -1,0 +1,6 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "corepack enable && pnpm install --frozen-lockfile --ignore-scripts && pnpm rebuild esbuild",
+  "buildCommand": "pnpm build:vercel"
+}

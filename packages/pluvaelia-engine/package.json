@@ -1,0 +1,12 @@
+{
+  "name": "@pluvaelia/engine",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Pluvaelia engine: one reader, one model, shared layouts and one drawing standard for every diagram type.",
+  "type": "module",
+  "license": "MIT",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

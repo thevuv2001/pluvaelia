@@ -1,0 +1,15 @@
+activity LR
+title Mạng liên kết tự do
+flow off
+: Trang web @web
+: API @api
+database: Kho chính @db
+database: Bản sao @copy
+: Hàng đợi @queue
+: Gửi thư @mail
+@web --> @api : HTTPS
+@api --> @db
+@api --> @queue
+@queue --> @mail
+@db -.-> @copy : mỗi đêm
+@mail -.-> @web : báo lỗi

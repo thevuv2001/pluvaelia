@@ -1,0 +1,129 @@
+=== q
+quadrantChart
+title Giá trị và công sức
+x Ít công sức --> Nhiều công sức
+y Giá trị thấp --> Giá trị cao
+top-right as Lên kế hoạch
+top-left as Làm trước #bbf7d0
+bottom-left as Làm khi rảnh
+bottom-right as Tránh
+Sửa lỗi đăng nhập : (0.2, 0.85)
+Sửa lỗi khác : (0.24, 0.83)
+Thiết kế lại trang chủ : (0.75, 0.7) #b45309
+Đổi tên phần cài đặt : (0.25, 0.25)
+Sát : (0.99, 0.5)
+=== sankey
+!theme cerulean
+sankey
+unit tr
+Doanh thu --> Chi phí : 60
+Doanh thu --> Lợi nhuận : 40
+Chi phí --> Lương : 35
+Chi phí --> Thuê nhà : 25 #fecaca
+Lợi nhuận #22c55e
+=== s2
+sankey
+Khách vào --> Trang sản phẩm : 70
+Khách vào --> Rời trang : 30
+Trang sản phẩm --> Giỏ hàng : 30
+Trang sản phẩm --> Rời trang : 40
+Giỏ hàng --> Đặt hàng : 22
+Giỏ hàng --> Rời trang : 8
+=== funnel
+funnelChart
+title Từ ghé thăm đến trả phí
+unit người
+Xem trang : 12000
+Tạo tài khoản : 7400
+Vẽ sơ đồ : 4100 #fde68a
+Trả phí : 300
+=== wf
+waterfallChart
+title Lợi nhuận quý
+unit tr
+Doanh thu : 900
+Nguyên liệu : -280
+Lương : -310
+total Trước tiền thuê
+Mặt bằng : -120
+Hỗ trợ : 40
+total Lợi nhuận #22c55e
+=== tm
+!theme cerulean
+treemap
+title Ngân sách
+unit tr
+Vận hành
+  Lương : 70
+  Thiết bị : 20
+Tiếp thị #fde68a
+  Quảng cáo : 40
+  Sự kiện : 10
+  Nhỏ : 1
+=== tm2
+treemap
+A
+  Lương : 70
+  B
+    c : 10
+    d : 20
+E : 30
+=== v2
+venn
+title Thiết kế sản phẩm
+A as Thiết kế #fde68a
+- Nghiên cứu
+B as Kỹ thuật #93c5fd
+- Kiểm thử
+A & B as Làm bản mẫu
+=== v3
+!theme cerulean
+venn
+A as Nhanh
+B as Rẻ
+C as Tốt
+A & B as Kém
+B & C as Lâu
+A & C as Đắt
+A & B & C as Mơ
+=== v4
+venn
+A
+B
+C
+D
+A & B as ab
+A & B & C & D as all
+B & D as bd
+A & D as ad
+=== w
+wardley
+title Quán trà
+anchor guest as Khách : (0.63, 0.95)
+component cup as Ly trà : (0.61, 0.79)
+component water as Nước nóng : (0.80, 0.52)
+component kettle as Ấm đun [mua] : (0.35, 0.43) to 0.62 inertia
+component power as Điện : (0.70, 0.10) #fde68a
+guest --> cup
+cup --> water
+water --> kettle
+kettle --> power : cần
+note (0.03, 0.9) : Nên mua ấm sẵn
+=== c
+cynefin
+title Xử lý sự cố
+complex
+- Tìm nguyên nhân gốc
+complicated #dbeafe
+- Phân tích hiệu năng
+- Tối ưu truy vấn
+clear
+- Khởi động lại dịch vụ
+chaotic as Rối
+- Gọi trực ngay
+confusion
+- Lỗi chưa rõ
+chaotic --> complex : Đã ổn định
+complex --> complicated : Hiểu ra
+clear --> chaotic : Chủ quan
+confusion --> complex : a

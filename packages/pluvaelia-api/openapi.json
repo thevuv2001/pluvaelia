@@ -1,0 +1,495 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Pluvaelia Image API",
+    "version": "1.1.0",
+    "summary": "Send diagram code, get an image back.",
+    "description": "Takes diagram code in Pluvaelia syntax and returns a PNG, SVG, JPEG or WebP image. Images are drawn with the engine and the themes of Pluvaelia Studio."
+  },
+  "servers": [
+    {
+      "url": "/api/v1",
+      "description": "The server of this page"
+    }
+  ],
+  "security": [
+    {},
+    {
+      "apiKey": []
+    }
+  ],
+  "tags": [
+    {
+      "name": "Images",
+      "description": "Create images from diagram code."
+    },
+    {
+      "name": "System",
+      "description": "Check the server and get the machine-readable document."
+    }
+  ],
+  "paths": {
+    "/images": {
+      "post": {
+        "operationId": "createImage",
+        "tags": ["Images"],
+        "summary": "Create an image from code",
+        "description": "Draws a diagram and returns the image file itself in the response body, not a link. The server keeps the latest images in memory for a while, to return them at once, and writes nothing to disk.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImageRequest"
+              },
+              "examples": {
+                "activity": {
+                  "summary": "Activity diagram, PNG",
+                  "value": {
+                    "code": "activity\ntitle Order a drink\nlane Guest\nlane Staff as Barista\nstart Guest\nGuest: Choose a drink\nStaff: Make the coffee\nstop Guest",
+                    "format": "png"
+                  }
+                },
+                "bpmn": {
+                  "summary": "BPMN, SVG, cerulean theme",
+                  "value": {
+                    "code": "bpmn LR\nstart\nuser: Receive order\nif: In stock?\nyes manual: Ship it\nelse send: Tell the customer\nendif\nstop",
+                    "format": "svg",
+                    "theme": "cerulean"
+                  }
+                },
+                "sequence": {
+                  "summary": "Sequence diagram, transparent background",
+                  "value": {
+                    "code": "sequence\nactor C as Customer\nparticipant W as Website\nC --> W: Place order\nW reply: Order number",
+                    "format": "png",
+                    "scale": 3,
+                    "background": "transparent"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The image file, in the format chosen in `format`.",
+            "content": {
+              "image/png": {},
+              "image/svg+xml": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "image/jpeg": {},
+              "image/webp": {}
+            }
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "413": {
+            "$ref": "#/components/responses/BodyTooLarge"
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "422": {
+            "$ref": "#/components/responses/DiagramError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Busy"
+          },
+          "504": {
+            "$ref": "#/components/responses/Timeout"
+          }
+        }
+      }
+    },
+    "/images/{code}.{format}": {
+      "get": {
+        "operationId": "getImage",
+        "tags": ["Images"],
+        "summary": "Get an image by its address",
+        "description": "The address holds the code itself, so it works in an `<img>` tag, a README or a wiki. The same address always gives the same image, so browsers and CDNs can keep it and it is not drawn again.",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "description": "Diagram code, compressed with raw deflate and written in base64url.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "format",
+            "in": "path",
+            "required": true,
+            "description": "Format of the returned image.",
+            "schema": {
+              "$ref": "#/components/schemas/ImageRequest/properties/format"
+            }
+          },
+          {
+            "name": "theme",
+            "in": "query",
+            "description": "Theme of the diagram. When left out, the `!theme` line in the code decides, and without that line it is `plain`. This value wins when both are given.",
+            "schema": {
+              "$ref": "#/components/schemas/ImageRequest/properties/theme"
+            }
+          },
+          {
+            "name": "scale",
+            "in": "query",
+            "description": "Scale of PNG, JPEG and WebP images. 2 doubles the width and the height. SVG does not use it.",
+            "schema": {
+              "$ref": "#/components/schemas/ImageRequest/properties/scale"
+            }
+          },
+          {
+            "name": "background",
+            "in": "query",
+            "description": "Background color as `#rrggbb`, or `transparent`. When left out, the paper color of the theme is used. JPEG cannot be transparent, so it uses the paper color.",
+            "schema": {
+              "$ref": "#/components/schemas/ImageRequest/properties/background"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The image file, in the format chosen in `format`.",
+            "content": {
+              "image/png": {},
+              "image/svg+xml": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "image/jpeg": {},
+              "image/webp": {}
+            },
+            "headers": {
+              "ETag": {
+                "schema": {
+                  "type": "string"
+                },
+                "description": "Name of this image. Send it back in `If-None-Match` to ask whether the image has changed."
+              }
+            }
+          },
+          "304": {
+            "description": "The image is the same as the one with the `ETag` that was sent."
+          },
+          "400": {
+            "$ref": "#/components/responses/InvalidRequest"
+          },
+          "401": {
+            "$ref": "#/components/responses/Unauthorized"
+          },
+          "422": {
+            "$ref": "#/components/responses/DiagramError"
+          },
+          "500": {
+            "$ref": "#/components/responses/InternalError"
+          },
+          "503": {
+            "$ref": "#/components/responses/Busy"
+          },
+          "504": {
+            "$ref": "#/components/responses/Timeout"
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "operationId": "getHealth",
+        "tags": ["System"],
+        "summary": "Check the server",
+        "description": "Tells whether the server is ready to draw.",
+        "security": [{}],
+        "responses": {
+          "200": {
+            "description": "Ready.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          },
+          "503": {
+            "$ref": "#/components/responses/Busy"
+          }
+        }
+      }
+    },
+    "/openapi.json": {
+      "get": {
+        "operationId": "getOpenApi",
+        "tags": ["System"],
+        "summary": "Get the OpenAPI document",
+        "description": "Returns this document, to load into Postman, Swagger UI or a code generator.",
+        "security": [{}],
+        "responses": {
+          "200": {
+            "description": "The OpenAPI 3.1 document.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "apiKey": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "Needed only when the server has keys. Send the key in the header `Authorization: Bearer <key>`."
+      }
+    },
+    "schemas": {
+      "ImageRequest": {
+        "type": "object",
+        "required": ["code"],
+        "additionalProperties": false,
+        "properties": {
+          "code": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50000,
+            "description": "Diagram code, the same as in Pluvaelia Studio. It may contain a `!theme` line."
+          },
+          "format": {
+            "type": "string",
+            "enum": ["png", "svg", "jpeg", "webp"],
+            "default": "png",
+            "description": "Format of the returned image."
+          },
+          "theme": {
+            "type": "string",
+            "enum": [
+              "plain",
+              "cerulean",
+              "materia",
+              "sandstone",
+              "blueprint",
+              "superhero",
+              "hacker",
+              "united",
+              "sketchy"
+            ],
+            "description": "Theme of the diagram. When left out, the `!theme` line in the code decides, and without that line it is `plain`. This value wins when both are given."
+          },
+          "scale": {
+            "type": "number",
+            "minimum": 0.5,
+            "maximum": 4,
+            "default": 2,
+            "description": "Scale of PNG, JPEG and WebP images. 2 doubles the width and the height. SVG does not use it."
+          },
+          "background": {
+            "type": "string",
+            "pattern": "^(transparent|#[0-9a-fA-F]{6})$",
+            "description": "Background color as `#rrggbb`, or `transparent`. When left out, the paper color of the theme is used. JPEG cannot be transparent, so it uses the paper color."
+          }
+        }
+      },
+      "Problem": {
+        "type": "object",
+        "description": "An error in the form of RFC 9457 (Problem Details).",
+        "required": ["title", "status", "code"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Name of the error, for people."
+          },
+          "status": {
+            "type": "integer",
+            "description": "HTTP status code."
+          },
+          "code": {
+            "type": "string",
+            "enum": [
+              "invalid_request",
+              "unauthorized",
+              "not_found",
+              "method_not_allowed",
+              "body_too_large",
+              "unsupported_media_type",
+              "diagram_error",
+              "image_too_large",
+              "internal_error",
+              "busy",
+              "timeout"
+            ],
+            "description": "Fixed error code, for programs."
+          },
+          "detail": {
+            "type": "string",
+            "description": "What went wrong, such as the line with the syntax error."
+          },
+          "errors": {
+            "type": "array",
+            "description": "Every wrong field. Only `invalid_request` has it.",
+            "items": {
+              "type": "object",
+              "required": ["field", "message"],
+              "properties": {
+                "field": {
+                  "type": "string",
+                  "description": "Name of the wrong field."
+                },
+                "message": {
+                  "type": "string",
+                  "description": "Why it is wrong."
+                }
+              }
+            }
+          }
+        }
+      },
+      "Health": {
+        "type": "object",
+        "required": ["status"],
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "ok",
+            "description": "Always `ok` when the server is ready."
+          }
+        }
+      }
+    },
+    "responses": {
+      "InvalidRequest": {
+        "description": "Wrong request: broken JSON, no `code`, or a value that is not allowed.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "title": "Invalid request",
+              "status": 400,
+              "code": "invalid_request",
+              "detail": "format: must be one of png, svg, jpeg, webp",
+              "errors": [
+                {
+                  "field": "format",
+                  "message": "must be one of png, svg, jpeg, webp"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "Unauthorized": {
+        "description": "The API key is missing or wrong.",
+        "headers": {
+          "WWW-Authenticate": {
+            "schema": {
+              "type": "string"
+            },
+            "description": "Always `Bearer`."
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "BodyTooLarge": {
+        "description": "The request body is larger than 256 KB.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "UnsupportedMediaType": {
+        "description": "The `Content-Type` header is not `application/json`.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "DiagramError": {
+        "description": "Could not draw: the code has a syntax error (`diagram_error`) or the image is too large (`image_too_large`).",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            },
+            "example": {
+              "title": "The diagram could not be drawn",
+              "status": 422,
+              "code": "diagram_error",
+              "detail": "Parse error on line 2: ..."
+            }
+          }
+        }
+      },
+      "InternalError": {
+        "description": "An error on the server.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Busy": {
+        "description": "The server is busy or not ready. Try again after the number of seconds in `Retry-After`.",
+        "headers": {
+          "Retry-After": {
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Seconds to wait."
+          }
+        },
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      },
+      "Timeout": {
+        "description": "Drawing took too long and was stopped.",
+        "content": {
+          "application/problem+json": {
+            "schema": {
+              "$ref": "#/components/schemas/Problem"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,27 @@
+activity
+title Xử lý hồ sơ
+start
+input: Nhận hồ sơ @nhan
+: Kiểm tra giấy tờ
+switch: Loại hồ sơ?
+case Mới
+  : Tạo mã hồ sơ
+  database: Lưu vào kho
+case Bổ sung
+  : Tìm hồ sơ cũ
+case Khẩn
+  : Báo trưởng nhóm #fde68a
+  : Mở luồng ưu tiên
+endswitch
+if: Đủ giấy tờ?
+yes document: In phiếu hẹn
+else : Gửi yêu cầu bổ sung >>@nhan
+endif
+group Trả kết quả
+  fork
+    : Gửi email
+  and
+    : Nhắn tin
+  join
+end
+stop
