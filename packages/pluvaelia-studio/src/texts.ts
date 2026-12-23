@@ -6,6 +6,8 @@ export const texts = {
     menu: 'Menu',
     home: 'Home',
     docs: 'Documentation',
+    guides: 'Guides',
+    types: 'Diagram types',
     contact: 'Contact',
     privacy: 'Privacy',
     terms: 'Terms',

@@ -1,3 +1,4 @@
+import { ArrowRightIcon } from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import { texts } from '@/texts';
 import { drawDiagram, placeDrawing } from '@/lib/engine';
@@ -18,15 +19,16 @@ function GuideCard({ guide }: { guide: Guide }) {
   return (
     <a
       {...docsLink(guide.id)}
-      className="group flex flex-col overflow-hidden rounded-xl border outline-none hover:border-foreground/30 focus-visible:ring-3 focus-visible:ring-ring/50"
+      className="group flex flex-col overflow-hidden rounded-2xl border bg-card outline-none hover:border-foreground/30 focus-visible:ring-3 focus-visible:ring-ring/50"
     >
       <span
         ref={host}
         aria-hidden="true"
         className="drawing drawing--card flex h-44 items-center justify-center bg-white p-4"
       />
-      <span className="border-t px-4 py-3 text-sm font-medium group-hover:underline">
+      <span className="flex items-center justify-between border-t px-4 py-3 text-sm font-medium">
         {guide.title}
+        <ArrowRightIcon className="size-4 text-muted-foreground transition-transform group-hover:translate-x-0.5 group-hover:text-brand" />
       </span>
     </a>
   );
@@ -38,7 +40,7 @@ export function DocsHome() {
   return (
     <Page title={t.shell.docs} lead={t.shell.docsLead}>
       <section>
-        <h2 className="text-lg font-semibold tracking-tight">{t.shell.common}</h2>
+        <h2 className="text-2xl font-semibold tracking-tight">{t.shell.common}</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {common.map((id) => (
             <GuideCard key={id} guide={guideById(id)!} />
@@ -46,21 +48,24 @@ export function DocsHome() {
         </div>
       </section>
       <section>
-        <h2 className="text-lg font-semibold tracking-tight">{t.shell.all}</h2>
-        <dl className="mt-4 divide-y border-y">
+        <h2 className="text-2xl font-semibold tracking-tight">{t.shell.all}</h2>
+        <dl className="mt-4 grid gap-4 md:grid-cols-2">
           {docsSections(t).map((section) => (
-            <div key={section.id} className="grid gap-x-8 gap-y-2 py-4 md:grid-cols-[14rem_1fr]">
-              <dt className="flex items-start gap-2 text-sm font-medium">
-                <section.icon className="mt-0.5 size-4 shrink-0 text-muted-foreground" />
+            <div
+              key={section.id}
+              className="rounded-2xl border bg-brand/6 p-5 md:last:odd:col-span-2"
+            >
+              <dt className="flex items-center gap-2 font-semibold">
+                <section.icon className="size-4 shrink-0 text-brand" />
                 {section.title}
               </dt>
-              <dd>
+              <dd className="mt-3">
                 <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
                   {section.entries.map((entry) => (
                     <li key={entry.href}>
                       <a
                         {...docsLink(entry.href)}
-                        className="rounded-sm underline-offset-4 outline-none hover:text-foreground hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
+                        className="rounded-sm underline-offset-4 outline-none hover:text-brand hover:underline focus-visible:ring-3 focus-visible:ring-ring/50"
                       >
                         {entry.title}
                       </a>

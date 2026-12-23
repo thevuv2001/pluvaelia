@@ -1,11 +1,13 @@
 /* The front page, the privacy page and the terms as plain HTML. They have an address of their own and need no
    script, so that search engines and people who check the company can read them. */
 import { renderToStaticMarkup } from 'react-dom/server';
+import { render } from '../../../pluvaelia-engine/src/index.js';
 import { docsPages } from '@/lib/docs-pages';
 import { guideById, menuGroups } from '@/lib/guides';
 import { keys } from '@/lib/store';
 import type { Company, PageName } from './pages';
-import { company, pageNames, pathOf, pictures, SitePage } from './pages';
+import { company, pageNames, pathOf, SitePage } from './pages';
+import { addressed, coverTheme, covers, mistake, samples } from './samples';
 import { siteTexts } from './texts';
 
 const website = company.website.replace(/\/+$/, '');
@@ -75,6 +77,11 @@ const moved = (to: string) =>
     </html>
   );
 
+/** What the engine really says about the mistake on the front page. */
+const message = render(mistake)
+  .problems.map(({ line, message: text }) => `Line ${line}: ${text}`)
+  .join(' ');
+
 function draw(page: PageName) {
   const path = pathOf(page);
   const up = path ? '../' : './';
@@ -105,10 +112,16 @@ function draw(page: PageName) {
         <link rel="stylesheet" href={`${up}studio/studio.css`} />
         <script dangerouslySetInnerHTML={{ __html: darkLook }} />
         <script dangerouslySetInnerHTML={{ __html: lookSwitch }} />
-        {path === '' && <script dangerouslySetInnerHTML={{ __html: oldAddresses }} />}
+        {page === 'home' && (
+          <>
+            <script dangerouslySetInnerHTML={{ __html: oldAddresses }} />
+            <link rel="modulepreload" href="studio/engine.js" />
+            <script type="module" src="studio/home.js" />
+          </>
+        )}
       </head>
       <body>
-        <SitePage page={page} up={up} groups={menuGroups()} />
+        <SitePage page={page} up={up} groups={menuGroups()} message={message} />
       </body>
     </html>
   );
@@ -157,10 +170,9 @@ ${urls}
 
 /** The code of every picture on the front page, by the name of its file. */
 export function pictureCodes() {
-  const codes: Record<string, string> = {};
-  for (const { id, theme } of [{ id: 'activity', theme: 'plain' }, ...pictures]) {
-    const { code } = guideById(id)!.sections.find((section) => section.code)!;
-    codes[id] = `!theme ${theme}\n${code}`;
+  const codes: Record<string, string> = { activity: samples[0].code, address: addressed };
+  for (const id of Object.values(covers)) {
+    codes[id] = `!theme ${coverTheme}\n${guideById(id)!.sections[0].code}`;
   }
   return codes;
 }

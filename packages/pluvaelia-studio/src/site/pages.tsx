@@ -1,12 +1,10 @@
 import type { ReactNode } from 'react';
-import { buttonVariants } from '@/components/ui/button';
 import type { menuGroups } from '@/lib/guides';
 import { cn } from '@/lib/utils';
-import { OutlineMark } from '@/shell/brand';
 import { siteLink as link, SiteFooter, SiteHeader } from '@/shell/site-frame';
-import { docsPath } from '@/lib/docs-pages';
 import { texts } from '@/texts';
 import facts from './company.json';
+import { Home } from './home';
 import type { Part, SiteTexts } from './texts';
 import { siteTexts } from './texts';
 
@@ -29,15 +27,6 @@ export const company: Company = facts;
 export const pageNames = ['home', 'privacy', 'terms'] as const;
 export type PageName = (typeof pageNames)[number];
 
-/** Guides whose first example is a picture on the front page, and the theme of each picture.
-    "node scripts/build-site.mjs --pictures" draws them. */
-export const pictures = [
-  { id: 'bpmn-workflow', theme: 'cerulean' },
-  { id: 'er', theme: 'plain' },
-  { id: 'org', theme: 'materia' },
-  { id: 'swot', theme: 'sandstone' },
-];
-
 export const pathOf = (page: PageName) => (page === 'home' ? '' : `${page}/`);
 
 interface PageProps {
@@ -56,7 +45,7 @@ function Shell({ page, up, children }: PageProps & { page: PageName; children: R
         {texts.shell.skip}
       </a>
       <SiteHeader here={page} up={up} />
-      <main id="content" className="mx-auto w-full max-w-6xl px-4 py-12 lg:px-8 lg:py-16">
+      <main id="content" className="mx-auto w-full max-w-6xl px-4 py-10 lg:px-8 lg:py-16">
         {children}
       </main>
       <SiteFooter here={page} up={up} />
@@ -78,19 +67,8 @@ function Body({ body }: { body: Part['body'] }) {
   );
 }
 
-/** A heading with a short text, on the front page. */
-function Fact({ part }: { part: Part }) {
-  return (
-    <section>
-      <h2 className={heading}>{part.title}</h2>
-      <div className="mt-2 max-w-prose text-sm leading-relaxed text-muted-foreground">
-        <Body body={part.body} />
-      </div>
-    </section>
-  );
-}
-
-function Contact({ t }: { t: SiteTexts['home'] }) {
+/** Nothing, when company.json is empty. */
+function contactOf(t: SiteTexts['home']): ReactNode {
   const rows: [string, ReactNode][] = [
     [t.company, company.name],
     [t.address, company.address],
@@ -134,103 +112,17 @@ function Contact({ t }: { t: SiteTexts['home'] }) {
   );
 }
 
-interface HomeProps extends PageProps {
+interface SiteProps extends PageProps {
   groups: ReturnType<typeof menuGroups>;
-}
-
-function Home({ up, groups }: HomeProps) {
-  const t = siteTexts.home;
-  const guides = groups.flatMap((group) => group.guides);
-  return (
-    <Shell page="home" up={up}>
-      <div className="grid items-center gap-10 lg:grid-cols-[5fr_6fr] lg:gap-14">
-        <div>
-          <OutlineMark className="mb-6 -ml-1" />
-          <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-            {t.heading}
-          </h1>
-          <p className="mt-5 max-w-prose leading-relaxed text-muted-foreground">{t.lead}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <a href={`${up}studio/`} className={buttonVariants({ size: 'lg' })}>
-              {t.open}
-            </a>
-            <a href={`${up}docs/`} className={buttonVariants({ size: 'lg', variant: 'outline' })}>
-              {t.guides}
-            </a>
-          </div>
-        </div>
-        <img
-          src={`${up}site/activity.png`}
-          alt={t.cover}
-          className="mx-auto max-h-[34rem] max-w-full rounded-xl border bg-white p-4"
-        />
-      </div>
-
-      <div className="mt-20 grid gap-x-14 gap-y-10 sm:grid-cols-2">
-        {t.works.map((part) => (
-          <Fact key={part.title} part={part} />
-        ))}
-      </div>
-
-      <section className="mt-20">
-        <h2 className="text-2xl font-semibold tracking-tight">{t.pictures.title}</h2>
-        <p className="mt-2 text-sm text-muted-foreground">{t.pictures.lead}</p>
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          {pictures.map(({ id }) => (
-            <a key={id} href={`${up}${docsPath(id)}`} className="group rounded-xl border bg-card">
-              <span className="flex h-80 items-center justify-center rounded-t-xl bg-white p-5">
-                <img
-                  src={`${up}site/${id}.png`}
-                  alt=""
-                  loading="lazy"
-                  className="max-h-full max-w-full object-contain"
-                />
-              </span>
-              <span className="block border-t px-4 py-3 text-sm font-medium group-hover:underline">
-                {guides.find((guide) => guide.id === id)!.title}
-              </span>
-            </a>
-          ))}
-        </div>
-      </section>
-
-      <section className="mt-20">
-        <h2 className="text-2xl font-semibold tracking-tight">{t.typesTitle}</h2>
-        <p className="mt-2 text-sm text-muted-foreground">{t.typesLead}</p>
-        <div className="mt-6 gap-x-10 sm:columns-2 lg:columns-4">
-          {groups.map((group) => (
-            <div key={group.id} className="mb-8 break-inside-avoid">
-              <h3 className="text-sm font-semibold">{texts.groups[group.id]}</h3>
-              <ul className="mt-2 space-y-1.5 text-sm text-muted-foreground">
-                {group.guides.map((guide) => (
-                  <li key={guide.id}>
-                    <a href={`${up}${docsPath(guide.id)}`} className={link}>
-                      {guide.title}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      <div className="mt-12 grid gap-x-14 gap-y-10 border-t pt-12 sm:grid-cols-2">
-        {t.facts.map((part) => (
-          <Fact key={part.title} part={part} />
-        ))}
-        <Contact t={t} />
-      </div>
-    </Shell>
-  );
+  message: string;
 }
 
 /** What is kept, why and for how long, at a glance. */
 function DataTable({ table: { head, rows } }: { table: SiteTexts['privacy']['table'] }) {
   return (
-    <div className="mt-8 overflow-x-auto rounded-lg border">
+    <div className="overflow-x-auto rounded-2xl border">
       <table className="w-full min-w-lg text-left text-sm">
-        <thead className="bg-muted/50">
+        <thead className="bg-brand/6">
           <tr>
             {head.map((name) => (
               <th key={name} scope="col" className="px-4 py-2.5 font-medium">
@@ -255,6 +147,9 @@ function DataTable({ table: { head, rows } }: { table: SiteTexts['privacy']['tab
   );
 }
 
+const anchor = (title: string) => title.toLowerCase().replace(/[^a-z]+/g, '-');
+
+/** A page to read: what is on it stays in sight on the left. */
 function Legal({ page, up }: PageProps & { page: 'privacy' | 'terms' }) {
   const t = siteTexts;
   const parts = [
@@ -264,23 +159,43 @@ function Legal({ page, up }: PageProps & { page: 'privacy' | 'terms' }) {
   ];
   return (
     <Shell page={page} up={up}>
-      <article className="mx-auto max-w-2xl">
-        <h1 className="text-3xl font-semibold tracking-tight">{t[page].title}</h1>
-        <p className="mt-2 text-sm text-muted-foreground">{t.dated}</p>
-        <p className="mt-6 leading-relaxed">{t[page].lead}</p>
-        {page === 'privacy' && <DataTable table={t.privacy.table} />}
-        {parts.map((part) => (
-          <section key={part.title} className="mt-10">
-            <h2 className={heading}>{part.title}</h2>
-            <div className="mt-2 space-y-3 text-sm leading-relaxed text-muted-foreground">
-              <Body body={part.body} />
-            </div>
-          </section>
-        ))}
-      </article>
+      <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">{t[page].title}</h1>
+      <p className="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">{t[page].lead}</p>
+      <p className="mt-3 text-sm text-muted-foreground">{t.dated}</p>
+      <div className="mt-12 grid gap-10 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-14">
+        <nav aria-label={t.contents} className="self-start lg:sticky lg:top-24">
+          <h2 className="text-sm font-semibold">{t.contents}</h2>
+          <ul className="mt-3 space-y-2 text-sm text-muted-foreground">
+            {parts.map(({ title }) => (
+              <li key={title}>
+                <a href={`#${anchor(title)}`} className={link}>
+                  {title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+        <article className="max-w-2xl space-y-10">
+          {page === 'privacy' && <DataTable table={t.privacy.table} />}
+          {parts.map((part) => (
+            <section key={part.title} id={anchor(part.title)} className="scroll-mt-24">
+              <h2 className={heading}>{part.title}</h2>
+              <div className="mt-2 space-y-3 leading-relaxed text-muted-foreground">
+                <Body body={part.body} />
+              </div>
+            </section>
+          ))}
+        </article>
+      </div>
     </Shell>
   );
 }
 
-export const SitePage = ({ page, ...props }: HomeProps & { page: PageName }) =>
-  page === 'home' ? <Home {...props} /> : <Legal page={page} {...props} />;
+export const SitePage = ({ page, up, groups, message }: SiteProps & { page: PageName }) =>
+  page === 'home' ? (
+    <Shell page="home" up={up}>
+      <Home up={up} groups={groups} message={message} contact={contactOf(siteTexts.home)} />
+    </Shell>
+  ) : (
+    <Legal page={page} up={up} />
+  );

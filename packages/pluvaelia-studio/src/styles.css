@@ -71,6 +71,8 @@
 :root {
   color-scheme: light;
   --radius: 0.625rem;
+  /* The one color of the site. The editor stays grey, so that only the diagram has color. */
+  --brand: #0f766e;
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
   --card: oklch(1 0 0);
@@ -110,6 +112,7 @@
 
 .dark {
   color-scheme: dark;
+  --brand: #5eead4;
   --background: oklch(0.145 0 0);
   --foreground: oklch(0.985 0 0);
   --card: oklch(0.205 0 0);
@@ -175,6 +178,7 @@
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
+  --color-brand: var(--brand);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);

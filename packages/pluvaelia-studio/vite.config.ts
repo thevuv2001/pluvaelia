@@ -102,13 +102,21 @@ export default defineConfig(({ command }) => ({
     target: ['chrome121', 'firefox123', 'safari17.4'],
     // The Studio folder is served without a build step, so file names stay the same between builds.
     rollupOptions: {
-      input: join(here, 'src/main.tsx'),
+      input: { studio: join(here, 'src/main.tsx'), home: join(here, 'src/home.ts') },
       output: {
-        entryFileNames: 'studio.js',
+        entryFileNames: '[name].js',
         chunkFileNames: '[name].js',
         assetFileNames: (asset) =>
           asset.names[0]?.endsWith('.css') ? 'studio.css' : 'fonts/[name][extname]',
-        manualChunks: (id) => (id.includes('node_modules') ? 'vendor' : undefined),
+        // The front page needs the engine, and nothing else of Studio.
+        manualChunks: (id) => {
+          if (id.includes('node_modules')) return 'vendor';
+          return /pluvaelia-engine|src\/(?:core\/(?:pluvaelia|theme-line|themes)|lib\/(?:engine|highlight|store)|texts)\./.test(
+            id
+          )
+            ? 'engine'
+            : undefined;
+        },
       },
     },
     chunkSizeWarningLimit: 900,

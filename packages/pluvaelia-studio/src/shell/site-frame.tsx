@@ -22,8 +22,14 @@ interface FrameProps {
 export const siteLink =
   'rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50';
 
-/* The pages docs/api/ and docs/skill/ still open by address. They are not listed until they are redone. */
-const docsLinks = ({ up = './' }: FrameProps): [Place, string][] => [['docs', `${up}docs/`]];
+/** Every link of the bar: its name, its address, and the place it stands for.
+    The pages docs/api/ and docs/skill/ still open by address. They are not listed until they are redone. */
+const links = ({ up = './' }: FrameProps): { name: string; href: string; place?: Place }[] => [
+  { name: texts.site.docs, href: `${up}docs/`, place: 'docs' },
+  { name: texts.site.types, href: `${up}#types` },
+  { name: texts.shell.themes, href: `${up}docs/themes/` },
+  ...(company.source ? [{ name: 'GitHub', href: company.source }] : []),
+];
 
 /** `onLook` changes the look. A page without React listens for clicks on `data-look` instead. */
 export function SiteHeader({
@@ -32,9 +38,9 @@ export function SiteHeader({
 }: FrameProps & { onLook?: (button: HTMLElement) => void }) {
   const { site, shell } = texts;
   const { here, up = './' } = frame;
-  const links = docsLinks(frame).map(([place, href]) => (
+  const items = links(frame).map(({ name, href, place }) => (
     <a
-      key={place}
+      key={href}
       href={href}
       aria-current={place === here ? 'page' : undefined}
       className={cn(
@@ -42,14 +48,9 @@ export function SiteHeader({
         'aria-[current=page]:font-medium aria-[current=page]:text-foreground'
       )}
     >
-      {site[place]}
+      {name}
     </a>
   ));
-  const source = company.source && (
-    <a href={company.source} className={siteLink}>
-      GitHub
-    </a>
-  );
   return (
     <header className="sticky top-0 z-30 h-14 w-full border-b bg-background">
       <div className="flex h-full items-center gap-2 px-4 lg:px-6">
@@ -64,8 +65,7 @@ export function SiteHeader({
           aria-label={site.main}
           className="ml-6 flex gap-6 text-sm text-muted-foreground max-md:hidden"
         >
-          {links}
-          {source}
+          {items}
         </nav>
         <Button
           variant="ghost"
@@ -98,8 +98,7 @@ export function SiteHeader({
             onClick={(event) => event.currentTarget.closest('details')?.removeAttribute('open')}
             className="absolute inset-x-0 top-full flex flex-col gap-4 border-b bg-background px-4 py-5 text-sm text-muted-foreground shadow-sm"
           >
-            {links}
-            {source}
+            {items}
           </nav>
         </details>
       </div>
@@ -141,7 +140,11 @@ export function SiteFooter(frame: FrameProps) {
         />
         <Column
           title={site.docs}
-          links={docsLinks(frame).map(([place, href]) => [site[place], href])}
+          links={[
+            [site.guides, `${up}docs/`],
+            [site.types, `${up}#types`],
+            [texts.shell.themes, `${up}docs/themes/`],
+          ]}
         />
         <Column
           title={site.legal}

@@ -8,16 +8,30 @@ export interface SiteTexts {
   home: {
     title: string;
     description: string;
-    heading: string;
+    /** The second part has the color of the brand. */
+    heading: [string, string];
     lead: string;
     open: string;
     guides: string;
+    source: string;
+    copy: string;
+    copied: string;
     cover: string;
-    works: Part[];
+    play: {
+      label: string;
+      examples: string;
+      edit: string;
+      code: string;
+      ready: string;
+      drawn: (time: string) => string;
+      open: string;
+      themes: string;
+    };
     typesTitle: string;
     typesLead: string;
-    pictures: { title: string; lead: string };
-    facts: Part[];
+    /** The numbers themselves are counted in home.tsx, in this order. */
+    numbers: { title: string; text: string }[];
+    features: { errors: Part; address: Part; own: Part };
     contact: string;
     company: string;
     address: string;
@@ -25,6 +39,8 @@ export interface SiteTexts {
     profiles: string;
   };
   dated: string;
+  /** The list of what is on a page to read. */
+  contents: string;
   privacy: {
     title: string;
     description: string;
@@ -44,43 +60,54 @@ export const siteTexts: SiteTexts = {
     title: 'Pluvaelia: diagrams as code',
     description:
       'Write a few lines of text and get a clean diagram: UML, BPMN, C4, ER, Gantt, charts and more. Works in the browser, without an account.',
-    heading: 'Write text, get a diagram',
-    lead: 'Pluvaelia turns a few lines of text into a finished diagram. The text lives next to your code or your documents, so a diagram is changed, reviewed and compared like any other text.',
+    heading: ['Write text,', 'get a diagram.'],
+    lead: 'A diagram in Pluvaelia is a few lines of text next to your code or your documents, so it is changed, reviewed and compared like any other text.',
     open: 'Open Pluvaelia Studio',
     guides: 'See the guides',
+    source: 'See the code on GitHub',
+    copy: 'Copy',
+    copied: 'Copied',
     cover: 'An activity diagram of an order, drawn by Pluvaelia',
-    works: [
-      {
-        title: 'One look for every type',
-        body: [
-          'Every diagram uses the same lines, arrows, fonts and colors. Pick one of nine themes and all of them follow, on screen and in the exported picture.',
-        ],
-      },
-      {
-        title: 'An editor in the browser',
-        body: [
-          'Pluvaelia Studio draws while you type, has buttons for the parts of every type, and exports PNG, SVG and code. Your browser does the drawing, and your work stays in your browser.',
-        ],
-      },
-    ],
-    typesTitle: 'Diagram types',
-    typesLead: 'Every name opens its guide, with examples you can change.',
-    pictures: {
-      title: 'Drawn by Pluvaelia',
-      lead: 'These pictures come straight from the engine.',
+    play: {
+      label: 'Try it',
+      examples: 'Examples',
+      edit: 'Change the text and watch the diagram follow',
+      code: 'Pluvaelia code',
+      ready: 'Your browser draws it. Nothing is sent to a server.',
+      drawn: (time) => `Drawn in ${time} ms by your browser. Nothing is sent to a server.`,
+      open: 'Continue in Studio',
+      themes: 'Theme',
     },
-    facts: [
-      {
-        title: 'Price',
-        body: ['Pluvaelia Studio is free to use today and needs no account.'],
-      },
-      {
-        title: 'Open source',
+    typesTitle: 'One syntax for every type',
+    typesLead:
+      'Learn it once and draw all of these, with the same lines, arrows and fonts. Every name opens its guide.',
+    numbers: [
+      { title: 'guides', text: 'Each has examples that open in the editor.' },
+      { title: 'themes', text: 'Each fits every type of diagram.' },
+      { title: 'picture formats', text: 'SVG, PNG, JPEG and WebP from the image API.' },
+      { title: 'packages in the engine', text: 'It is written from the ground up, in TypeScript.' },
+    ],
+    features: {
+      errors: {
+        title: 'A mistake names its line',
         body: [
-          'The engine, Pluvaelia Studio and the image API are available under the MIT license. Everyone may read the code, change it and run it on their own server.',
+          'You do not have to guess why nothing is drawn. The message says which line is wrong and what is missing.',
         ],
       },
-    ],
+      address: {
+        title: 'Every diagram can have an address',
+        body: [
+          'Put it into a README, a wiki or a web page like any other picture. The code is inside the address, so there is no file to keep. In Studio, open File and choose Image address.',
+        ],
+      },
+      own: {
+        title: 'Free, open and yours to run',
+        body: [
+          'Pluvaelia Studio is free to use today and needs no account. The engine, Studio and the image API are available under the MIT license.',
+          'With these lines, Studio and the image API run on your own computer.',
+        ],
+      },
+    },
     contact: 'Contact',
     company: 'Company',
     address: 'Address',
@@ -88,6 +115,7 @@ export const siteTexts: SiteTexts = {
     profiles: 'Profiles',
   },
   dated: 'Last changed on 23 December 2026',
+  contents: 'On this page',
   privacy: {
     title: 'Privacy',
     description: 'What Pluvaelia Studio and the Pluvaelia image API do with your data.',

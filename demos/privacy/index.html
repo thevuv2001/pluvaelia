@@ -81,8 +81,16 @@
             class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:font-medium aria-[current=page]:text-foreground"
             >Documentation</a
           ><a
+            href="../#types"
+            class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+            >Diagram types</a
+          ><a
+            href="../docs/themes/"
+            class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+            >Diagram themes</a
+          ><a
             href="https://github.com/thevuv2001/pluvaelia"
-            class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
+            class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:font-medium aria-[current=page]:text-foreground"
             >GitHub</a
           >
         </nav>
@@ -172,129 +180,186 @@
               class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:font-medium aria-[current=page]:text-foreground"
               >Documentation</a
             ><a
+              href="../#types"
+              class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+              >Diagram types</a
+            ><a
+              href="../docs/themes/"
+              class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+              >Diagram themes</a
+            ><a
               href="https://github.com/thevuv2001/pluvaelia"
-              class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
+              class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:font-medium aria-[current=page]:text-foreground"
               >GitHub</a
             >
           </nav>
         </details>
       </div>
     </header>
-    <main id="content" class="mx-auto w-full max-w-6xl px-4 py-12 lg:px-8 lg:py-16">
-      <article class="mx-auto max-w-2xl">
-        <h1 class="text-3xl font-semibold tracking-tight">Privacy</h1>
-        <p class="mt-2 text-sm text-muted-foreground">Last changed on 23 December 2026</p>
-        <p class="mt-6 leading-relaxed">
-          Pluvaelia Studio draws in your browser. It has no accounts, no advertising, no analytics
-          and no cookies.
-        </p>
-        <div class="mt-8 overflow-x-auto rounded-lg border">
-          <table class="w-full min-w-lg text-left text-sm">
-            <thead class="bg-muted/50">
-              <tr>
-                <th scope="col" class="px-4 py-2.5 font-medium">Data</th>
-                <th scope="col" class="px-4 py-2.5 font-medium">What it is for</th>
-                <th scope="col" class="px-4 py-2.5 font-medium">How long it is kept</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="border-t align-top">
-                <td class="px-4 py-2.5 leading-relaxed">Your diagram and settings</td>
-                <td class="px-4 py-2.5 leading-relaxed">
-                  To open them again; they stay in your browser
-                </td>
-                <td class="px-4 py-2.5 leading-relaxed">Until you clear them</td>
-              </tr>
-              <tr class="border-t align-top">
-                <td class="px-4 py-2.5 leading-relaxed">Code sent to the image API</td>
-                <td class="px-4 py-2.5 leading-relaxed">To draw the picture</td>
-                <td class="px-4 py-2.5 leading-relaxed">
-                  In memory for a short time; a picture with its own address up to one year
-                </td>
-              </tr>
-              <tr class="border-t align-top">
-                <td class="px-4 py-2.5 leading-relaxed">IP address, page, time, browser</td>
-                <td class="px-4 py-2.5 leading-relaxed">
-                  To deliver the site, find errors and stop abuse
-                </td>
-                <td class="px-4 py-2.5 leading-relaxed">
-                  As long as the hosting provider keeps its logs
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <section class="mt-10">
-          <h2 class="text-lg font-semibold tracking-tight">What stays in your browser</h2>
-          <div class="mt-2 space-y-3 text-sm leading-relaxed text-muted-foreground">
-            <p>
-              Your diagram, its name and your settings (appearance, panels) are kept in the local
-              storage of your browser. They are not sent to us. Clear the data of this site in your
-              browser to delete them.
-            </p>
+    <main id="content" class="mx-auto w-full max-w-6xl px-4 py-10 lg:px-8 lg:py-16">
+      <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">Privacy</h1>
+      <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
+        Pluvaelia Studio draws in your browser. It has no accounts, no advertising, no analytics and
+        no cookies.
+      </p>
+      <p class="mt-3 text-sm text-muted-foreground">Last changed on 23 December 2026</p>
+      <div class="mt-12 grid gap-10 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-14">
+        <nav aria-label="On this page" class="self-start lg:sticky lg:top-24">
+          <h2 class="text-sm font-semibold">On this page</h2>
+          <ul class="mt-3 space-y-2 text-sm text-muted-foreground">
+            <li>
+              <a
+                href="#what-stays-in-your-browser"
+                class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
+                >What stays in your browser</a
+              >
+            </li>
+            <li>
+              <a
+                href="#what-is-sent-to-the-image-api"
+                class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
+                >What is sent to the image API</a
+              >
+            </li>
+            <li>
+              <a
+                href="#server-logs"
+                class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
+                >Server logs</a
+              >
+            </li>
+            <li>
+              <a
+                href="#other-websites"
+                class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
+                >Other websites</a
+              >
+            </li>
+            <li>
+              <a
+                href="#your-rights"
+                class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
+                >Your rights</a
+              >
+            </li>
+            <li>
+              <a
+                href="#changes"
+                class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
+                >Changes</a
+              >
+            </li>
+          </ul>
+        </nav>
+        <article class="max-w-2xl space-y-10">
+          <div class="overflow-x-auto rounded-2xl border">
+            <table class="w-full min-w-lg text-left text-sm">
+              <thead class="bg-brand/6">
+                <tr>
+                  <th scope="col" class="px-4 py-2.5 font-medium">Data</th>
+                  <th scope="col" class="px-4 py-2.5 font-medium">What it is for</th>
+                  <th scope="col" class="px-4 py-2.5 font-medium">How long it is kept</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="border-t align-top">
+                  <td class="px-4 py-2.5 leading-relaxed">Your diagram and settings</td>
+                  <td class="px-4 py-2.5 leading-relaxed">
+                    To open them again; they stay in your browser
+                  </td>
+                  <td class="px-4 py-2.5 leading-relaxed">Until you clear them</td>
+                </tr>
+                <tr class="border-t align-top">
+                  <td class="px-4 py-2.5 leading-relaxed">Code sent to the image API</td>
+                  <td class="px-4 py-2.5 leading-relaxed">To draw the picture</td>
+                  <td class="px-4 py-2.5 leading-relaxed">
+                    In memory for a short time; a picture with its own address up to one year
+                  </td>
+                </tr>
+                <tr class="border-t align-top">
+                  <td class="px-4 py-2.5 leading-relaxed">IP address, page, time, browser</td>
+                  <td class="px-4 py-2.5 leading-relaxed">
+                    To deliver the site, find errors and stop abuse
+                  </td>
+                  <td class="px-4 py-2.5 leading-relaxed">
+                    As long as the hosting provider keeps its logs
+                  </td>
+                </tr>
+              </tbody>
+            </table>
           </div>
-        </section>
-        <section class="mt-10">
-          <h2 class="text-lg font-semibold tracking-tight">What is sent to the image API</h2>
-          <div class="mt-2 space-y-3 text-sm leading-relaxed text-muted-foreground">
-            <p>
-              Diagram code reaches our server only when you or your program ask the image API for a
-              picture, for example when you copy the address of a picture in Pluvaelia Studio:
-            </p>
-            <ul class="list-disc space-y-2 pl-5">
-              <li>
-                The server draws the picture and may keep it, with the code it was drawn from, in
-                memory for a short time, so that the same request is answered faster.
-              </li>
-              <li>
-                A picture with an address of its own holds the whole diagram code in that address.
-                Our cache and our hosting provider may keep the picture for up to one year, and
-                browsers for up to one day. Anyone who has the address can read the code.
-              </li>
-            </ul>
-            <p>
-              Do not put passwords, keys or personal data into diagrams that you send to the image
-              API.
-            </p>
-          </div>
-        </section>
-        <section class="mt-10">
-          <h2 class="text-lg font-semibold tracking-tight">Server logs</h2>
-          <div class="mt-2 space-y-3 text-sm leading-relaxed text-muted-foreground">
-            <p>
-              Like every website, our servers and our hosting provider receive your IP address, the
-              address you ask for, the time and the name of your browser. This is used to deliver
-              the site, to find errors and to stop abuse.
-            </p>
-          </div>
-        </section>
-        <section class="mt-10">
-          <h2 class="text-lg font-semibold tracking-tight">Other websites</h2>
-          <div class="mt-2 space-y-3 text-sm leading-relaxed text-muted-foreground">
-            <p>
-              Fonts, icons and emoji come from this site. If the code of a diagram names a picture
-              on another website, your browser loads it from there, and that website sees your
-              visit.
-            </p>
-          </div>
-        </section>
-        <section class="mt-10">
-          <h2 class="text-lg font-semibold tracking-tight">Your rights</h2>
-          <div class="mt-2 space-y-3 text-sm leading-relaxed text-muted-foreground">
-            <p>
-              We do not sell personal data and do not make profiles of people. Depending on where
-              you live, you may ask what personal data we hold about you, and ask us to correct or
-              delete it.
-            </p>
-          </div>
-        </section>
-        <section class="mt-10">
-          <h2 class="text-lg font-semibold tracking-tight">Changes</h2>
-          <div class="mt-2 space-y-3 text-sm leading-relaxed text-muted-foreground">
-            <p>If this page changes, the date at the top changes with it.</p>
-          </div>
-        </section>
-      </article>
+          <section id="what-stays-in-your-browser" class="scroll-mt-24">
+            <h2 class="text-lg font-semibold tracking-tight">What stays in your browser</h2>
+            <div class="mt-2 space-y-3 leading-relaxed text-muted-foreground">
+              <p>
+                Your diagram, its name and your settings (appearance, panels) are kept in the local
+                storage of your browser. They are not sent to us. Clear the data of this site in
+                your browser to delete them.
+              </p>
+            </div>
+          </section>
+          <section id="what-is-sent-to-the-image-api" class="scroll-mt-24">
+            <h2 class="text-lg font-semibold tracking-tight">What is sent to the image API</h2>
+            <div class="mt-2 space-y-3 leading-relaxed text-muted-foreground">
+              <p>
+                Diagram code reaches our server only when you or your program ask the image API for
+                a picture, for example when you copy the address of a picture in Pluvaelia Studio:
+              </p>
+              <ul class="list-disc space-y-2 pl-5">
+                <li>
+                  The server draws the picture and may keep it, with the code it was drawn from, in
+                  memory for a short time, so that the same request is answered faster.
+                </li>
+                <li>
+                  A picture with an address of its own holds the whole diagram code in that address.
+                  Our cache and our hosting provider may keep the picture for up to one year, and
+                  browsers for up to one day. Anyone who has the address can read the code.
+                </li>
+              </ul>
+              <p>
+                Do not put passwords, keys or personal data into diagrams that you send to the image
+                API.
+              </p>
+            </div>
+          </section>
+          <section id="server-logs" class="scroll-mt-24">
+            <h2 class="text-lg font-semibold tracking-tight">Server logs</h2>
+            <div class="mt-2 space-y-3 leading-relaxed text-muted-foreground">
+              <p>
+                Like every website, our servers and our hosting provider receive your IP address,
+                the address you ask for, the time and the name of your browser. This is used to
+                deliver the site, to find errors and to stop abuse.
+              </p>
+            </div>
+          </section>
+          <section id="other-websites" class="scroll-mt-24">
+            <h2 class="text-lg font-semibold tracking-tight">Other websites</h2>
+            <div class="mt-2 space-y-3 leading-relaxed text-muted-foreground">
+              <p>
+                Fonts, icons and emoji come from this site. If the code of a diagram names a picture
+                on another website, your browser loads it from there, and that website sees your
+                visit.
+              </p>
+            </div>
+          </section>
+          <section id="your-rights" class="scroll-mt-24">
+            <h2 class="text-lg font-semibold tracking-tight">Your rights</h2>
+            <div class="mt-2 space-y-3 leading-relaxed text-muted-foreground">
+              <p>
+                We do not sell personal data and do not make profiles of people. Depending on where
+                you live, you may ask what personal data we hold about you, and ask us to correct or
+                delete it.
+              </p>
+            </div>
+          </section>
+          <section id="changes" class="scroll-mt-24">
+            <h2 class="text-lg font-semibold tracking-tight">Changes</h2>
+            <div class="mt-2 space-y-3 leading-relaxed text-muted-foreground">
+              <p>If this page changes, the date at the top changes with it.</p>
+            </div>
+          </section>
+        </article>
+      </div>
     </main>
     <footer class="border-t text-sm">
       <div class="mx-auto px-4 lg:px-8 max-w-6xl grid gap-8 py-10 sm:grid-cols-3">
@@ -331,7 +396,21 @@
               <a
                 href="../docs/"
                 class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                >Documentation</a
+                >Guides</a
+              >
+            </li>
+            <li>
+              <a
+                href="../#types"
+                class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
+                >Diagram types</a
+              >
+            </li>
+            <li>
+              <a
+                href="../docs/themes/"
+                class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
+                >Diagram themes</a
               >
             </li>
           </ul>

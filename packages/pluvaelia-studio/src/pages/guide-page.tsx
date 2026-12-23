@@ -48,7 +48,7 @@ function Section({ section, kind }: { section: GuideSection; kind: string }) {
   return (
     <section className="flex flex-col gap-4">
       <div>
-        <h2 className="text-lg font-semibold tracking-tight">{section.title}</h2>
+        <h2 className="text-xl font-semibold tracking-tight">{section.title}</h2>
         <GuideText
           text={section.text}
           className="mt-1.5 max-w-3xl gap-2 text-sm leading-relaxed text-muted-foreground"
@@ -101,7 +101,7 @@ function Related({ guide }: { guide: Guide }) {
   const next = guide.related.map(guideById).filter((item): item is Guide => Boolean(item));
   return (
     <section className="border-t pt-8">
-      <h2 className="text-lg font-semibold tracking-tight">{related}</h2>
+      <h2 className="text-xl font-semibold tracking-tight">{related}</h2>
       <div className="mt-4 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         {next.map((item) => (
           <Item key={item.id} variant="outline" render={<a {...docsLink(item.id)} />}>
@@ -149,7 +149,7 @@ export function GuidePage({ id }: { id: string }) {
   const group = menuGroups().find((item) => item.guides.includes(guide))?.id;
   return (
     <Page group={group ? t.groups[group] : t.shell.guides} title={guide.title} lead={guide.blurb}>
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-6 rounded-2xl border bg-brand/6 p-5 sm:p-6 lg:grid-cols-2">
         <div>
           <h2 className="text-sm font-medium">{t.guide.uses}</h2>
           <ul className="mt-2 flex list-disc flex-col gap-1 pl-5 text-sm leading-relaxed text-muted-foreground">

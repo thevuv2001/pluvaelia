@@ -74,8 +74,8 @@ export function Page({
         </Breadcrumb>
       </div>
       <article className="mx-auto w-full max-w-7xl px-4 py-6 lg:px-8">
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-        <p className="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground">{lead}</p>
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{title}</h1>
+        <p className="mt-3 max-w-3xl leading-relaxed text-muted-foreground">{lead}</p>
         <div className="mt-8 flex flex-col gap-10">{children}</div>
       </article>
     </>

@@ -18,6 +18,7 @@
     />
     <link rel="icon" type="image/svg+xml" href="./pluvaelia-icon.svg" />
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <link rel="modulepreload" href="studio/engine.js" />
     <link rel="stylesheet" href="./studio/studio.css" />
     <script>
       document.documentElement.classList.toggle(
@@ -39,6 +40,7 @@
         location.replace('docs/' + location.hash);
       else if (location.hash === '#try') location.replace('studio/');
     </script>
+    <script type="module" src="studio/home.js"></script>
   </head>
   <body>
     <a
@@ -87,8 +89,16 @@
             class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:font-medium aria-[current=page]:text-foreground"
             >Documentation</a
           ><a
+            href="./#types"
+            class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+            >Diagram types</a
+          ><a
+            href="./docs/themes/"
+            class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+            >Diagram themes</a
+          ><a
             href="https://github.com/thevuv2001/pluvaelia"
-            class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
+            class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:font-medium aria-[current=page]:text-foreground"
             >GitHub</a
           >
         </nav>
@@ -178,686 +188,1232 @@
               class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:font-medium aria-[current=page]:text-foreground"
               >Documentation</a
             ><a
+              href="./#types"
+              class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+              >Diagram types</a
+            ><a
+              href="./docs/themes/"
+              class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:font-medium aria-[current=page]:text-foreground"
+              >Diagram themes</a
+            ><a
               href="https://github.com/thevuv2001/pluvaelia"
-              class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
+              class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 aria-[current=page]:font-medium aria-[current=page]:text-foreground"
               >GitHub</a
             >
           </nav>
         </details>
       </div>
     </header>
-    <main id="content" class="mx-auto w-full max-w-6xl px-4 py-12 lg:px-8 lg:py-16">
-      <div class="grid items-center gap-10 lg:grid-cols-[5fr_6fr] lg:gap-14">
+    <main id="content" class="mx-auto w-full max-w-6xl px-4 py-10 lg:px-8 lg:py-16">
+      <div class="grid gap-6 lg:grid-cols-[7fr_5fr] lg:items-end lg:gap-14">
+        <h1 class="text-5xl leading-[1.05] font-semibold tracking-tight text-balance sm:text-6xl">
+          Write text, <span class="block text-brand">get a diagram.</span>
+        </h1>
         <div>
-          <svg
-            viewBox="24 16 464 464"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="20"
-            stroke-linejoin="round"
-            aria-hidden="true"
-            class="size-20 shrink-0 mb-6 -ml-1"
-          >
-            <g transform="translate(256 250)">
-              <path d="M0 -46A128.6 128.6 0 0 1 0 -218A128.6 128.6 0 0 1 0 -46Z"></path>
-              <path
-                transform="rotate(108)"
-                d="M0 46C16.2 92.4 54 129.1 54 168A54 54 0 0 1 -54 168C-54 129.1 -16.2 92.4 0 46Z"
-              ></path>
-              <path
-                transform="rotate(-108)"
-                d="M0 46C16.2 92.4 54 129.1 54 168A54 54 0 0 1 -54 168C-54 129.1 -16.2 92.4 0 46Z"
-              ></path>
-              <path
-                transform="rotate(130)"
-                d="M0 -46A128.6 128.6 0 0 1 0 -218A128.6 128.6 0 0 1 0 -46Z"
-              ></path>
-              <path
-                transform="rotate(-130)"
-                d="M0 -46A128.6 128.6 0 0 1 0 -218A128.6 128.6 0 0 1 0 -46Z"
-              ></path>
-              <path
-                d="M0 46C9.3 98.8 31 162.7 31 185A31 31 0 0 1 -31 185C-31 162.7 -9.3 98.8 0 46Z"
-              ></path>
-            </g>
-          </svg>
-          <h1 class="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-            Write text, get a diagram
-          </h1>
-          <p class="mt-5 max-w-prose leading-relaxed text-muted-foreground">
-            Pluvaelia turns a few lines of text into a finished diagram. The text lives next to your
-            code or your documents, so a diagram is changed, reviewed and compared like any other
-            text.
+          <p class="max-w-prose leading-relaxed text-muted-foreground">
+            A diagram in Pluvaelia is a few lines of text next to your code or your documents, so it
+            is changed, reviewed and compared like any other text.
           </p>
-          <div class="mt-8 flex flex-wrap gap-3">
+          <div class="mt-5 flex flex-wrap gap-3">
             <a
               href="./studio/"
               class="focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-lg border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-4 group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 bg-primary text-primary-foreground hover:bg-primary/80 h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2"
               >Open Pluvaelia Studio</a
             ><a
               href="./docs/"
-              class="focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-lg border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-4 group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border-border bg-background hover:bg-muted hover:text-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 aria-expanded:bg-muted aria-expanded:text-foreground h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2"
+              class="focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-lg border bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-4 group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border-border bg-background hover:bg-muted hover:text-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 aria-expanded:bg-muted aria-expanded:text-foreground h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2"
               >See the guides</a
             >
           </div>
         </div>
-        <img
-          src="./site/activity.png"
-          alt="An activity diagram of an order, drawn by Pluvaelia"
-          class="mx-auto max-h-[34rem] max-w-full rounded-xl border bg-white p-4"
-        />
       </div>
-      <div class="mt-20 grid gap-x-14 gap-y-10 sm:grid-cols-2">
-        <section>
-          <h2 class="text-lg font-semibold tracking-tight">One look for every type</h2>
-          <div class="mt-2 max-w-prose text-sm leading-relaxed text-muted-foreground">
-            <p>
-              Every diagram uses the same lines, arrows, fonts and colors. Pick one of nine themes
-              and all of them follow, on screen and in the exported picture.
+      <section
+        data-play=""
+        aria-label="Try it"
+        class="rounded-2xl border bg-brand/6 mt-10 p-2 sm:p-4"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div
+            role="group"
+            aria-label="Examples"
+            class="no-scrollbar flex max-w-full gap-1 overflow-x-auto rounded-full border bg-card p-1"
+          >
+            <button
+              type="button"
+              data-sample="activity"
+              aria-pressed="true"
+              class="shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+            >
+              Activity</button
+            ><button
+              type="button"
+              data-sample="sequence"
+              aria-pressed="false"
+              class="shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+            >
+              Sequence</button
+            ><button
+              type="button"
+              data-sample="er"
+              aria-pressed="false"
+              class="shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+            >
+              Entity relationship</button
+            ><button
+              type="button"
+              data-sample="gantt"
+              aria-pressed="false"
+              class="shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+            >
+              Gantt</button
+            ><button
+              type="button"
+              data-sample="chart"
+              aria-pressed="false"
+              class="shrink-0 cursor-pointer rounded-full px-3.5 py-1.5 text-sm text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:bg-primary aria-pressed:text-primary-foreground"
+            >
+              Chart
+            </button>
+          </div>
+          <a
+            href="./studio/"
+            data-open=""
+            class="focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 border bg-clip-padding font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border-border bg-background hover:bg-muted hover:text-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 aria-expanded:bg-muted aria-expanded:text-foreground h-7 gap-1 rounded-[min(var(--radius-md),12px)] px-2.5 text-[0.8rem] in-data-[slot=button-group]:rounded-lg has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-3.5"
+            >Continue in Studio<svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-arrow-right"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path></svg
+          ></a>
+        </div>
+        <div class="mt-3 grid gap-3 lg:h-[30rem] lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+          <div class="flex min-h-0 flex-col overflow-hidden rounded-xl border bg-card">
+            <p
+              class="flex h-10 shrink-0 items-center gap-2 border-b px-4 text-xs text-muted-foreground"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-pencil size-3.5"
+                aria-hidden="true"
+              >
+                <path
+                  d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"
+                ></path>
+                <path d="m15 5 4 4"></path></svg
+              >Change the text and watch the diagram follow
+            </p>
+            <div class="flex min-h-64 flex-1 overflow-auto py-3">
+              <div
+                data-numbers=""
+                aria-hidden="true"
+                class="code-type sticky left-0 z-10 w-11 shrink-0 bg-card pr-3 text-right text-muted-foreground/60 select-none"
+              >
+                <div>1</div>
+                <div>2</div>
+                <div>3</div>
+                <div>4</div>
+                <div>5</div>
+                <div>6</div>
+                <div>7</div>
+                <div>8</div>
+                <div>9</div>
+                <div>10</div>
+                <div>11</div>
+                <div>12</div>
+                <div>13</div>
+              </div>
+              <div class="relative min-w-0 flex-1 *:min-w-max">
+                <pre
+                  data-under=""
+                  aria-hidden="true"
+                  class="code-type pr-4"
+                ><div class="code-line"><span class="tok-keyword">activity</span></div><div class="code-line"><span class="tok-keyword">title</span> Order a drink</div><div class="code-line"><span class="tok-keyword">start</span></div><div class="code-line">Guest: Choose a drink</div><div class="code-line">Staff: Check the stock</div><div class="code-line"><span class="tok-keyword">if</span>: In stock?</div><div class="code-line"><span class="tok-keyword">yes</span></div><div class="code-line">Staff: Make the drink</div><div class="code-line"><span class="tok-keyword">else</span></div><div class="code-line">Guest: Choose another drink</div><div class="code-line"><span class="tok-keyword">endif</span></div><div class="code-line">Guest: Pay</div><div class="code-line"><span class="tok-keyword">stop</span></div></pre>
+                <textarea
+                  data-code=""
+                  spellcheck="false"
+                  autocapitalize="off"
+                  autocomplete="off"
+                  aria-label="Pluvaelia code"
+                  class="code-type code-input absolute inset-0 size-full resize-none overflow-hidden bg-transparent whitespace-pre outline-none"
+                >
+activity
+title Order a drink
+start
+Guest: Choose a drink
+Staff: Check the stock
+if: In stock?
+yes
+Staff: Make the drink
+else
+Guest: Choose another drink
+endif
+Guest: Pay
+stop</textarea
+                >
+              </div>
+            </div>
+            <p
+              data-status=""
+              role="status"
+              class="min-h-10 shrink-0 border-t px-4 py-2.5 text-xs text-muted-foreground data-error:text-destructive"
+            >
+              Your browser draws it. Nothing is sent to a server.
             </p>
           </div>
-        </section>
-        <section>
-          <h2 class="text-lg font-semibold tracking-tight">An editor in the browser</h2>
-          <div class="mt-2 max-w-prose text-sm leading-relaxed text-muted-foreground">
-            <p>
-              Pluvaelia Studio draws while you type, has buttons for the parts of every type, and
-              exports PNG, SVG and code. Your browser does the drawing, and your work stays in your
-              browser.
-            </p>
+          <div
+            data-picture=""
+            class="drawing drawing--card flex h-96 items-center justify-center overflow-hidden rounded-xl border bg-[var(--paper,#fff)] p-5 transition-opacity data-stale:opacity-40 lg:h-auto"
+          >
+            <img
+              src="./site/activity.png"
+              alt="An activity diagram of an order, drawn by Pluvaelia"
+              class="max-h-full max-w-full object-contain"
+            />
           </div>
-        </section>
-      </div>
-      <section class="mt-20">
-        <h2 class="text-2xl font-semibold tracking-tight">Drawn by Pluvaelia</h2>
-        <p class="mt-2 text-sm text-muted-foreground">
-          These pictures come straight from the engine.
-        </p>
-        <div class="mt-6 grid gap-6 md:grid-cols-2">
-          <a href="./docs/bpmn-workflow/" class="group rounded-xl border bg-card"
-            ><span class="flex h-80 items-center justify-center rounded-t-xl bg-white p-5"
+        </div>
+        <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+          <h2 class="text-sm font-medium">Theme</h2>
+          <div class="flex flex-wrap gap-1.5">
+            <button
+              type="button"
+              data-theme="plain"
+              aria-pressed="true"
+              class="flex cursor-pointer items-center gap-2 rounded-lg border bg-card py-1 pr-2.5 pl-1 text-xs outline-none hover:border-foreground/30 focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-brand aria-pressed:ring-1 aria-pressed:ring-brand"
+            >
+              <span
+                aria-hidden="true"
+                class="flex h-5 w-16 shrink-0 items-center justify-center gap-1 rounded-md border"
+                style="background: #ffffff"
+                ><i
+                  class="size-2.5 rounded-full border"
+                  style="background: #ffffff; border-color: #111111"
+                ></i
+                ><i
+                  class="size-2.5 rounded-full border"
+                  style="background: #f1f1f1; border-color: #111111"
+                ></i
+                ><i
+                  class="size-2.5 rounded-full border"
+                  style="background: #e3e3e3; border-color: #111111"
+                ></i></span
+              >plain</button
+            ><button
+              type="button"
+              data-theme="cerulean"
+              aria-pressed="false"
+              class="flex cursor-pointer items-center gap-2 rounded-lg border bg-card py-1 pr-2.5 pl-1 text-xs outline-none hover:border-foreground/30 focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-brand aria-pressed:ring-1 aria-pressed:ring-brand"
+            >
+              <span
+                aria-hidden="true"
+                class="flex h-5 w-16 shrink-0 items-center justify-center gap-1 rounded-md border"
+                style="background: #ffffff"
+                ><i
+                  class="size-2.5 rounded-full border"
+                  style="background: #2fa4e7; border-color: #2fa4e7"
+                ></i
+                ><i
+                  class="size-2.5 rounded-full border"
+                  style="background: #73a839; border-color: #2fa4e7"
+                ></i
+                ><i
+                  class="size-2.5 rounded-full border"
+                  style="background: #fd7e14; border-color: #2fa4e7"
+                ></i></span
+              >cerulean</button
+            ><button
+              type="button"
+              data-theme="materia"
+              aria-pressed="false"
+              class="flex cursor-pointer items-center gap-2 rounded-lg border bg-card py-1 pr-2.5 pl-1 text-xs outline-none hover:border-foreground/30 focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-brand aria-pressed:ring-1 aria-pressed:ring-brand"
+            >
+              <span
+                aria-hidden="true"
+                class="flex h-5 w-16 shrink-0 items-center justify-center gap-1 rounded-md border"
+                style="background: #ffffff"
+                ><i
+                  class="size-2.5 rounded-full border"
+                  style="background: #2196f3; border-color: #2196f3"
+                ></i
+                ><i
+                  class="size-2.5 rounded-full border"
+                  style="background: #4caf50; border-color: #2196f3"
+                ></i
+                ><i
+                  class="size-2.5 rounded-full border"
+                  style="background: #ff9800; border-color: #2196f3"
+                ></i></span
+              >materia</button
+            ><button
+              type="button"
+              data-theme="sandstone"
+              aria-pressed="false"
+              class="flex cursor-pointer items-center gap-2 rounded-lg border bg-card py-1 pr-2.5 pl-1 text-xs outline-none hover:border-foreground/30 focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-brand aria-pressed:ring-1 aria-pressed:ring-brand"
+            >
+              <span
+                aria-hidden="true"
+                class="flex h-5 w-16 shrink-0 items-center justify-center gap-1 rounded-md border"
+                style="background: #f8f5f0"
+                ><i
+                  class="size-2.5 rounded-full border"
+                  style="background: #325d88; border-color: #325d88"
+                ></i
+                ><i
+                  class="size-2.5 rounded-full border"
+                  style="background: #93c54b; border-color: #325d88"
+                ></i
+                ><i
+                  class="size-2.5 rounded-full border"
+                  style="background: #f47c3c; border-color: #325d88"
+                ></i></span
+              >sandstone</button
+            ><button
+              type="button"
+              data-theme="blueprint"
+              aria-pressed="false"
+              class="flex cursor-pointer items-center gap-2 rounded-lg border bg-card py-1 pr-2.5 pl-1 text-xs outline-none hover:border-foreground/30 focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-brand aria-pressed:ring-1 aria-pressed:ring-brand"
+            >
+              <span
+                aria-hidden="true"
+                class="flex h-5 w-16 shrink-0 items-center justify-center gap-1 rounded-md border"
+                style="background: #003153"
+                ><i
+                  class="size-2.5 rounded-full border"
+                  style="background: #d9d3d0; border-color: #d9d3d0"
+                ></i
+                ><i
+                  class="size-2.5 rounded-full border"
+                  style="background: #8ecae6; border-color: #d9d3d0"
+                ></i
+                ><i
+                  class="size-2.5 rounded-full border"
+                  style="background: #ffffff; border-color: #d9d3d0"
+                ></i></span
+              >blueprint</button
+            ><button
+              type="button"
+              data-theme="superhero"
+              aria-pressed="false"
+              class="flex cursor-pointer items-center gap-2 rounded-lg border bg-card py-1 pr-2.5 pl-1 text-xs outline-none hover:border-foreground/30 focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-brand aria-pressed:ring-1 aria-pressed:ring-brand"
+            >
+              <span
+                aria-hidden="true"
+                class="flex h-5 w-16 shrink-0 items-center justify-center gap-1 rounded-md border"
+                style="background: #2b3e50"
+                ><i
+                  class="size-2.5 rounded-full border"
+                  style="background: #df691a; border-color: #df691a"
+                ></i
+                ><i
+                  class="size-2.5 rounded-full border"
+                  style="background: #5cb85c; border-color: #df691a"
+                ></i
+                ><i
+                  class="size-2.5 rounded-full border"
+                  style="background: #5bc0de; border-color: #df691a"
+                ></i></span
+              >superhero</button
+            ><button
+              type="button"
+              data-theme="hacker"
+              aria-pressed="false"
+              class="flex cursor-pointer items-center gap-2 rounded-lg border bg-card py-1 pr-2.5 pl-1 text-xs outline-none hover:border-foreground/30 focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-brand aria-pressed:ring-1 aria-pressed:ring-brand"
+            >
+              <span
+                aria-hidden="true"
+                class="flex h-5 w-16 shrink-0 items-center justify-center gap-1 rounded-md border"
+                style="background: #151515"
+                ><i
+                  class="size-2.5 rounded-full border"
+                  style="background: #b5e853; border-color: #b5e853"
+                ></i
+                ><i
+                  class="size-2.5 rounded-full border"
+                  style="background: #6a9fb5; border-color: #b5e853"
+                ></i
+                ><i
+                  class="size-2.5 rounded-full border"
+                  style="background: #f4bf75; border-color: #b5e853"
+                ></i></span
+              >hacker</button
+            ><button
+              type="button"
+              data-theme="united"
+              aria-pressed="false"
+              class="flex cursor-pointer items-center gap-2 rounded-lg border bg-card py-1 pr-2.5 pl-1 text-xs outline-none hover:border-foreground/30 focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-brand aria-pressed:ring-1 aria-pressed:ring-brand"
+            >
+              <span
+                aria-hidden="true"
+                class="flex h-5 w-16 shrink-0 items-center justify-center gap-1 rounded-md border"
+                style="background: #ffffff"
+                ><i
+                  class="size-2.5 rounded-full border"
+                  style="background: #e95420; border-color: #e95420"
+                ></i
+                ><i
+                  class="size-2.5 rounded-full border"
+                  style="background: #38b44a; border-color: #e95420"
+                ></i
+                ><i
+                  class="size-2.5 rounded-full border"
+                  style="background: #efb73e; border-color: #e95420"
+                ></i></span
+              >united</button
+            ><button
+              type="button"
+              data-theme="sketchy"
+              aria-pressed="false"
+              class="flex cursor-pointer items-center gap-2 rounded-lg border bg-card py-1 pr-2.5 pl-1 text-xs outline-none hover:border-foreground/30 focus-visible:ring-3 focus-visible:ring-ring/50 aria-pressed:border-brand aria-pressed:ring-1 aria-pressed:ring-brand"
+            >
+              <span
+                aria-hidden="true"
+                class="flex h-5 w-16 shrink-0 items-center justify-center gap-1 rounded-md border"
+                style="background: #ffffff"
+                ><i
+                  class="size-2.5 rounded-full border"
+                  style="background: #ffffff; border-color: #111111"
+                ></i
+                ><i
+                  class="size-2.5 rounded-full border"
+                  style="background: #f1f1f1; border-color: #111111"
+                ></i
+                ><i
+                  class="size-2.5 rounded-full border"
+                  style="background: #e3e3e3; border-color: #111111"
+                ></i></span
+              >sketchy
+            </button>
+          </div>
+        </div>
+      </section>
+      <div class="mt-24">
+        <div id="types" class="scroll-mt-24">
+          <h2 class="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
+            One syntax for every type
+          </h2>
+          <p class="mt-2 max-w-prose text-muted-foreground">
+            Learn it once and draw all of these, with the same lines, arrows and fonts. Every name
+            opens its guide.
+          </p>
+        </div>
+        <ul class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <li class="flex flex-col overflow-hidden rounded-2xl border bg-card">
+            <a
+              href="./docs/class/"
+              tabindex="-1"
+              aria-hidden="true"
+              class="flex h-44 items-center justify-center border-b bg-white p-4"
+              ><img
+                src="./site/class.png"
+                alt=""
+                loading="lazy"
+                class="max-h-full max-w-full object-contain"
+            /></a>
+            <div class="p-4">
+              <h3 class="font-semibold">UML structure</h3>
+              <ul class="mt-2 flex flex-wrap gap-x-3 gap-y-1.5 text-sm text-muted-foreground">
+                <li>
+                  <a
+                    href="./docs/class/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Class</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/object/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Object</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/package/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Package</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/component/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Component</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/deployment/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Deployment</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li class="flex flex-col overflow-hidden rounded-2xl border bg-card">
+            <a
+              href="./docs/state/"
+              tabindex="-1"
+              aria-hidden="true"
+              class="flex h-44 items-center justify-center border-b bg-white p-4"
+              ><img
+                src="./site/state.png"
+                alt=""
+                loading="lazy"
+                class="max-h-full max-w-full object-contain"
+            /></a>
+            <div class="p-4">
+              <h3 class="font-semibold">UML behavior</h3>
+              <ul class="mt-2 flex flex-wrap gap-x-3 gap-y-1.5 text-sm text-muted-foreground">
+                <li>
+                  <a
+                    href="./docs/usecase/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Use case</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/activity/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Activity</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/state/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >State machine</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/sequence/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Sequence</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/timing/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Timing</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li class="flex flex-col overflow-hidden rounded-2xl border bg-card">
+            <a
+              href="./docs/bpmn-workflow/"
+              tabindex="-1"
+              aria-hidden="true"
+              class="flex h-44 items-center justify-center border-b bg-white p-4"
               ><img
                 src="./site/bpmn-workflow.png"
                 alt=""
                 loading="lazy"
-                class="max-h-full max-w-full object-contain" /></span
-            ><span class="block border-t px-4 py-3 text-sm font-medium group-hover:underline"
-              >BPMN</span
-            ></a
-          ><a href="./docs/er/" class="group rounded-xl border bg-card"
-            ><span class="flex h-80 items-center justify-center rounded-t-xl bg-white p-5"
+                class="max-h-full max-w-full object-contain"
+            /></a>
+            <div class="p-4">
+              <h3 class="font-semibold">Process flows</h3>
+              <ul class="mt-2 flex flex-wrap gap-x-3 gap-y-1.5 text-sm text-muted-foreground">
+                <li>
+                  <a
+                    href="./docs/bpmn-workflow/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >BPMN</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/journey/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >User journey</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/agentflow/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >AI agents</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li class="flex flex-col overflow-hidden rounded-2xl border bg-card">
+            <a
+              href="./docs/er/"
+              tabindex="-1"
+              aria-hidden="true"
+              class="flex h-44 items-center justify-center border-b bg-white p-4"
               ><img
                 src="./site/er.png"
                 alt=""
                 loading="lazy"
-                class="max-h-full max-w-full object-contain" /></span
-            ><span class="block border-t px-4 py-3 text-sm font-medium group-hover:underline"
-              >Entity relationship</span
-            ></a
-          ><a href="./docs/org/" class="group rounded-xl border bg-card"
-            ><span class="flex h-80 items-center justify-center rounded-t-xl bg-white p-5"
+                class="max-h-full max-w-full object-contain"
+            /></a>
+            <div class="p-4">
+              <h3 class="font-semibold">Data and architecture</h3>
+              <ul class="mt-2 flex flex-wrap gap-x-3 gap-y-1.5 text-sm text-muted-foreground">
+                <li>
+                  <a
+                    href="./docs/er/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Entity relationship</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/dfd/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Data flow</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/c4/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >C4</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/architecture/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Architecture</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/archimate/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >ArchiMate</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/network/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Network</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/block/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Block</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/packet/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Packet</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/json/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >JSON</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/yaml/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >YAML</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/requirement/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Requirement</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/eventmodeling/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Event modeling</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li class="flex flex-col overflow-hidden rounded-2xl border bg-card">
+            <a
+              href="./docs/gantt/"
+              tabindex="-1"
+              aria-hidden="true"
+              class="flex h-44 items-center justify-center border-b bg-white p-4"
               ><img
-                src="./site/org.png"
+                src="./site/gantt.png"
                 alt=""
                 loading="lazy"
-                class="max-h-full max-w-full object-contain" /></span
-            ><span class="block border-t px-4 py-3 text-sm font-medium group-hover:underline"
-              >Organization chart</span
-            ></a
-          ><a href="./docs/swot/" class="group rounded-xl border bg-card"
-            ><span class="flex h-80 items-center justify-center rounded-t-xl bg-white p-5"
+                class="max-h-full max-w-full object-contain"
+            /></a>
+            <div class="p-4">
+              <h3 class="font-semibold">Planning</h3>
+              <ul class="mt-2 flex flex-wrap gap-x-3 gap-y-1.5 text-sm text-muted-foreground">
+                <li>
+                  <a
+                    href="./docs/gantt/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Gantt</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/pert/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >PERT and critical path</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/wbs/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Work breakdown</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/org/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Organization chart</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/storymap/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >User story map</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/timeline/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Timeline</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/git/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Git graph</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/kanban/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Kanban</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li class="flex flex-col overflow-hidden rounded-2xl border bg-card">
+            <a
+              href="./docs/swot/"
+              tabindex="-1"
+              aria-hidden="true"
+              class="flex h-44 items-center justify-center border-b bg-white p-4"
               ><img
                 src="./site/swot.png"
                 alt=""
                 loading="lazy"
-                class="max-h-full max-w-full object-contain" /></span
-            ><span class="block border-t px-4 py-3 text-sm font-medium group-hover:underline"
-              >SWOT</span
-            ></a
-          >
+                class="max-h-full max-w-full object-contain"
+            /></a>
+            <div class="p-4">
+              <h3 class="font-semibold">Business and analysis</h3>
+              <ul class="mt-2 flex flex-wrap gap-x-3 gap-y-1.5 text-sm text-muted-foreground">
+                <li>
+                  <a
+                    href="./docs/swot/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >SWOT</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/canvas/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Business model canvas</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/table/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Table and RACI</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/decisiontree/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Decision tree</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/fishbone/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Fishbone</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/faulttree/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Fault tree</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/valuestream/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Value stream map</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/wardley/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Wardley map</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/cynefin/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Cynefin</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li class="flex flex-col overflow-hidden rounded-2xl border bg-card">
+            <a
+              href="./docs/chart-line/"
+              tabindex="-1"
+              aria-hidden="true"
+              class="flex h-44 items-center justify-center border-b bg-white p-4"
+              ><img
+                src="./site/chart-line.png"
+                alt=""
+                loading="lazy"
+                class="max-h-full max-w-full object-contain"
+            /></a>
+            <div class="p-4">
+              <h3 class="font-semibold">Charts</h3>
+              <ul class="mt-2 flex flex-wrap gap-x-3 gap-y-1.5 text-sm text-muted-foreground">
+                <li>
+                  <a
+                    href="./docs/chart-bar/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Bar</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/chart-horizontal-bar/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Horizontal bar</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/chart-stacked-bar/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Stacked bar</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/chart-line/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Line</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/chart-area/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Area</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/chart-mixed/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Mixed</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/chart-pie/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Pie</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/chart-doughnut/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Doughnut</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/chart-polar/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Polar area</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/chart-radar/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Radar chart</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/chart-scatter/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Scatter</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/chart-bubble/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Bubble</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/chart-axis/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Chart axes and values</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/chart-color/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Chart colors</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/quadrant/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Quadrant</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/sankey/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Sankey</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/funnel/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Funnel</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/waterfall/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Waterfall chart</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/heatmap/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Heatmap</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/treemap/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Treemap</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </li>
+          <li class="flex flex-col overflow-hidden rounded-2xl border bg-card">
+            <a
+              href="./docs/mindmap/"
+              tabindex="-1"
+              aria-hidden="true"
+              class="flex h-44 items-center justify-center border-b bg-white p-4"
+              ><img
+                src="./site/mindmap.png"
+                alt=""
+                loading="lazy"
+                class="max-h-full max-w-full object-contain"
+            /></a>
+            <div class="p-4">
+              <h3 class="font-semibold">Ideas and grammars</h3>
+              <ul class="mt-2 flex flex-wrap gap-x-3 gap-y-1.5 text-sm text-muted-foreground">
+                <li>
+                  <a
+                    href="./docs/mindmap/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Mind map</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/wireframe/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Wireframe</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/tree/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Tree view</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/venn/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Venn</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/ebnf/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >EBNF</a
+                  >
+                </li>
+                <li>
+                  <a
+                    href="./docs/regex/"
+                    class="rounded-sm outline-none hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50 hover:text-brand"
+                    >Regular expression</a
+                  >
+                </li>
+              </ul>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <dl class="mt-20 grid overflow-hidden rounded-2xl border sm:grid-cols-2 lg:grid-cols-4">
+        <div class="-mt-px -ml-px flex flex-col border-t border-l p-6">
+          <dt class="order-2 mt-1 font-medium">guides</dt>
+          <dd class="order-1 text-4xl font-semibold tracking-tight text-brand tabular-nums">68</dd>
+          <dd class="order-3 mt-1 text-sm leading-relaxed text-muted-foreground">
+            Each has examples that open in the editor.
+          </dd>
         </div>
-      </section>
-      <section class="mt-20">
-        <h2 class="text-2xl font-semibold tracking-tight">Diagram types</h2>
-        <p class="mt-2 text-sm text-muted-foreground">
-          Every name opens its guide, with examples you can change.
-        </p>
-        <div class="mt-6 gap-x-10 sm:columns-2 lg:columns-4">
-          <div class="mb-8 break-inside-avoid">
-            <h3 class="text-sm font-semibold">UML structure</h3>
-            <ul class="mt-2 space-y-1.5 text-sm text-muted-foreground">
-              <li>
-                <a
-                  href="./docs/class/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Class</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/object/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Object</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/package/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Package</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/component/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Component</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/deployment/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Deployment</a
-                >
-              </li>
-            </ul>
-          </div>
-          <div class="mb-8 break-inside-avoid">
-            <h3 class="text-sm font-semibold">UML behavior</h3>
-            <ul class="mt-2 space-y-1.5 text-sm text-muted-foreground">
-              <li>
-                <a
-                  href="./docs/usecase/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Use case</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/activity/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Activity</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/state/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >State machine</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/sequence/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Sequence</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/timing/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Timing</a
-                >
-              </li>
-            </ul>
-          </div>
-          <div class="mb-8 break-inside-avoid">
-            <h3 class="text-sm font-semibold">Process flows</h3>
-            <ul class="mt-2 space-y-1.5 text-sm text-muted-foreground">
-              <li>
-                <a
-                  href="./docs/bpmn-workflow/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >BPMN</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/journey/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >User journey</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/agentflow/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >AI agents</a
-                >
-              </li>
-            </ul>
-          </div>
-          <div class="mb-8 break-inside-avoid">
-            <h3 class="text-sm font-semibold">Data and architecture</h3>
-            <ul class="mt-2 space-y-1.5 text-sm text-muted-foreground">
-              <li>
-                <a
-                  href="./docs/er/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Entity relationship</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/dfd/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Data flow</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/c4/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >C4</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/architecture/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Architecture</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/archimate/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >ArchiMate</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/network/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Network</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/block/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Block</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/packet/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Packet</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/json/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >JSON</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/yaml/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >YAML</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/requirement/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Requirement</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/eventmodeling/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Event modeling</a
-                >
-              </li>
-            </ul>
-          </div>
-          <div class="mb-8 break-inside-avoid">
-            <h3 class="text-sm font-semibold">Planning</h3>
-            <ul class="mt-2 space-y-1.5 text-sm text-muted-foreground">
-              <li>
-                <a
-                  href="./docs/gantt/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Gantt</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/pert/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >PERT and critical path</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/wbs/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Work breakdown</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/org/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Organization chart</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/storymap/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >User story map</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/timeline/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Timeline</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/git/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Git graph</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/kanban/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Kanban</a
-                >
-              </li>
-            </ul>
-          </div>
-          <div class="mb-8 break-inside-avoid">
-            <h3 class="text-sm font-semibold">Business and analysis</h3>
-            <ul class="mt-2 space-y-1.5 text-sm text-muted-foreground">
-              <li>
-                <a
-                  href="./docs/swot/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >SWOT</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/canvas/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Business model canvas</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/table/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Table and RACI</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/decisiontree/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Decision tree</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/fishbone/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Fishbone</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/faulttree/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Fault tree</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/valuestream/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Value stream map</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/wardley/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Wardley map</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/cynefin/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Cynefin</a
-                >
-              </li>
-            </ul>
-          </div>
-          <div class="mb-8 break-inside-avoid">
-            <h3 class="text-sm font-semibold">Charts</h3>
-            <ul class="mt-2 space-y-1.5 text-sm text-muted-foreground">
-              <li>
-                <a
-                  href="./docs/chart-bar/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Bar</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/chart-horizontal-bar/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Horizontal bar</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/chart-stacked-bar/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Stacked bar</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/chart-line/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Line</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/chart-area/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Area</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/chart-mixed/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Mixed</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/chart-pie/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Pie</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/chart-doughnut/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Doughnut</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/chart-polar/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Polar area</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/chart-radar/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Radar chart</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/chart-scatter/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Scatter</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/chart-bubble/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Bubble</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/chart-axis/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Chart axes and values</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/chart-color/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Chart colors</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/quadrant/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Quadrant</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/sankey/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Sankey</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/funnel/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Funnel</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/waterfall/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Waterfall chart</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/heatmap/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Heatmap</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/treemap/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Treemap</a
-                >
-              </li>
-            </ul>
-          </div>
-          <div class="mb-8 break-inside-avoid">
-            <h3 class="text-sm font-semibold">Ideas and grammars</h3>
-            <ul class="mt-2 space-y-1.5 text-sm text-muted-foreground">
-              <li>
-                <a
-                  href="./docs/mindmap/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Mind map</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/wireframe/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Wireframe</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/tree/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Tree view</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/venn/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Venn</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/ebnf/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >EBNF</a
-                >
-              </li>
-              <li>
-                <a
-                  href="./docs/regex/"
-                  class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                  >Regular expression</a
-                >
-              </li>
-            </ul>
-          </div>
+        <div class="-mt-px -ml-px flex flex-col border-t border-l p-6">
+          <dt class="order-2 mt-1 font-medium">themes</dt>
+          <dd class="order-1 text-4xl font-semibold tracking-tight text-brand tabular-nums">9</dd>
+          <dd class="order-3 mt-1 text-sm leading-relaxed text-muted-foreground">
+            Each fits every type of diagram.
+          </dd>
         </div>
-      </section>
-      <div class="mt-12 grid gap-x-14 gap-y-10 border-t pt-12 sm:grid-cols-2">
-        <section>
-          <h2 class="text-lg font-semibold tracking-tight">Price</h2>
-          <div class="mt-2 max-w-prose text-sm leading-relaxed text-muted-foreground">
-            <p>Pluvaelia Studio is free to use today and needs no account.</p>
-          </div>
-        </section>
-        <section>
-          <h2 class="text-lg font-semibold tracking-tight">Open source</h2>
-          <div class="mt-2 max-w-prose text-sm leading-relaxed text-muted-foreground">
-            <p>
-              The engine, Pluvaelia Studio and the image API are available under the MIT license.
-              Everyone may read the code, change it and run it on their own server.
+        <div class="-mt-px -ml-px flex flex-col border-t border-l p-6">
+          <dt class="order-2 mt-1 font-medium">picture formats</dt>
+          <dd class="order-1 text-4xl font-semibold tracking-tight text-brand tabular-nums">4</dd>
+          <dd class="order-3 mt-1 text-sm leading-relaxed text-muted-foreground">
+            SVG, PNG, JPEG and WebP from the image API.
+          </dd>
+        </div>
+        <div class="-mt-px -ml-px flex flex-col border-t border-l p-6">
+          <dt class="order-2 mt-1 font-medium">packages in the engine</dt>
+          <dd class="order-1 text-4xl font-semibold tracking-tight text-brand tabular-nums">0</dd>
+          <dd class="order-3 mt-1 text-sm leading-relaxed text-muted-foreground">
+            It is written from the ground up, in TypeScript.
+          </dd>
+        </div>
+      </dl>
+      <div class="mt-20 grid gap-5 lg:grid-cols-2">
+        <section class="rounded-2xl border bg-brand/6 flex min-w-0 flex-col p-5 sm:p-7">
+          <h2 class="text-xl font-semibold tracking-tight">A mistake names its line</h2>
+          <p class="mt-2 mb-6 text-sm leading-relaxed text-muted-foreground">
+            You do not have to guess why nothing is drawn. The message says which line is wrong and
+            what is missing.
+          </p>
+          <div class="flex flex-1 flex-col gap-3">
+            <pre
+              class="code-type overflow-x-auto rounded-xl border bg-card p-4 flex-1"
+            ><div class="code-line"><span class="tok-keyword">activity</span></div><div class="code-line"><span class="tok-keyword">start</span></div><div class="code-line">: Check the order</div><div class="code-line"><span class="tok-keyword">if</span>: Paid?</div><div class="code-line"><span class="tok-keyword">yes</span></div><div class="code-line">: Send the parcel</div><div class="code-line"><span class="tok-keyword">stop</span></div></pre>
+            <p
+              class="flex items-start gap-2 rounded-xl border bg-card px-4 py-3 font-mono text-xs leading-relaxed text-destructive"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-triangle-alert mt-0.5 size-3.5 shrink-0"
+                aria-hidden="true"
+              >
+                <path
+                  d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"
+                ></path>
+                <path d="M12 9v4"></path>
+                <path d="M12 17h.01"></path></svg
+              >Line 4: This if has no endif.
             </p>
           </div>
         </section>
+        <section class="rounded-2xl border bg-brand/6 flex min-w-0 flex-col p-5 sm:p-7">
+          <h2 class="text-xl font-semibold tracking-tight">Every diagram can have an address</h2>
+          <p class="mt-2 mb-6 text-sm leading-relaxed text-muted-foreground">
+            Put it into a README, a wiki or a web page like any other picture. The code is inside
+            the address, so there is no file to keep. In Studio, open File and choose Image address.
+          </p>
+          <div class="flex flex-1 flex-col gap-3">
+            <div class="flex h-48 items-center justify-center rounded-xl border bg-white p-4">
+              <img
+                src="./site/address.png"
+                alt=""
+                loading="lazy"
+                class="max-h-full max-w-full object-contain"
+              />
+            </div>
+            <p
+              data-address="/api/v1"
+              class="line-clamp-3 rounded-xl border bg-card px-4 py-3 font-mono text-xs leading-relaxed break-all"
+            >
+              ![Release](https://…/api/v1/images/….svg)
+            </p>
+            <button
+              type="button"
+              data-copy=""
+              hidden=""
+              class="inline-flex cursor-pointer items-center gap-1.5 rounded-md text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 self-start [&amp;[hidden]]:hidden"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                class="lucide lucide-copy size-3.5"
+                aria-hidden="true"
+              >
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg
+              ><span>Copy</span>
+            </button>
+          </div>
+        </section>
       </div>
+      <section class="mt-24 grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
+        <div>
+          <h2 class="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">
+            Free, open and yours to run
+          </h2>
+          <p class="mt-3 max-w-prose leading-relaxed text-muted-foreground">
+            Pluvaelia Studio is free to use today and needs no account. The engine, Studio and the
+            image API are available under the MIT license.
+          </p>
+          <p class="mt-3 max-w-prose leading-relaxed text-muted-foreground">
+            With these lines, Studio and the image API run on your own computer.
+          </p>
+          <a
+            href="https://github.com/thevuv2001/pluvaelia"
+            class="focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-lg border bg-clip-padding text-sm font-medium focus-visible:ring-3 aria-invalid:ring-3 active:not-aria-[haspopup]:translate-y-px [&amp;_svg:not([class*=&#x27;size-&#x27;])]:size-4 group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap transition-all outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&amp;_svg]:pointer-events-none [&amp;_svg]:shrink-0 border-border bg-background hover:bg-muted hover:text-foreground dark:bg-input/30 dark:border-input dark:hover:bg-input/50 aria-expanded:bg-muted aria-expanded:text-foreground h-9 gap-1.5 px-2.5 has-data-[icon=inline-end]:pr-2 has-data-[icon=inline-start]:pl-2 mt-6"
+            >See the code on GitHub<svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-arrow-right"
+              aria-hidden="true"
+            >
+              <path d="M5 12h14"></path>
+              <path d="m12 5 7 7-7 7"></path></svg
+          ></a>
+        </div>
+        <div class="flex min-w-0 flex-col gap-3">
+          <pre class="code-type overflow-x-auto rounded-xl border bg-card p-4">
+git clone https://github.com/thevuv2001/pluvaelia
+cd pluvaelia
+pnpm install
+pnpm build:api
+pnpm start:api</pre
+          >
+          <button
+            type="button"
+            data-copy=""
+            hidden=""
+            class="inline-flex cursor-pointer items-center gap-1.5 rounded-md text-xs text-muted-foreground outline-none hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 self-start [&amp;[hidden]]:hidden"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="lucide lucide-copy size-3.5"
+              aria-hidden="true"
+            >
+              <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+              <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg
+            ><span>Copy</span>
+          </button>
+        </div>
+      </section>
     </main>
     <footer class="border-t text-sm">
       <div class="mx-auto px-4 lg:px-8 max-w-6xl grid gap-8 py-10 sm:grid-cols-3">
@@ -894,7 +1450,21 @@
               <a
                 href="./docs/"
                 class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
-                >Documentation</a
+                >Guides</a
+              >
+            </li>
+            <li>
+              <a
+                href="./#types"
+                class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
+                >Diagram types</a
+              >
+            </li>
+            <li>
+              <a
+                href="./docs/themes/"
+                class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
+                >Diagram themes</a
               >
             </li>
           </ul>
