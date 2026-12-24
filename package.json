@@ -1,5 +1,5 @@
 {
-  "name": "pluvaelia",
+  "name": "pluvaelia-repository",
   "private": true,
   "version": "0.0.0",
   "description": "Text to diagrams: one engine and one syntax for UML, BPMN, C4, ER, Gantt, charts and more.",
@@ -27,12 +27,14 @@
     "chart"
   ],
   "scripts": {
-    "build": "pnpm build:studio && pnpm build:api",
+    "build": "pnpm build:studio && pnpm build:api && pnpm build:npm",
     "build:studio": "pnpm --filter @pluvaelia/studio build",
     "build:api": "pnpm --filter @pluvaelia/api build",
+    "build:npm": "pnpm --filter pluvaelia build",
     "build:vercel": "pnpm build:api && node packages/pluvaelia-api/scripts/build-vercel.mjs",
     "build:skill": "node scripts/build-pluvaelia-skill.mjs",
     "check:skill": "node scripts/check-pluvaelia-skill.mjs",
+    "check:npm": "pnpm --filter pluvaelia check",
     "start:api": "node packages/pluvaelia-api/dist/server.mjs --static demos",
     "dev:studio": "pnpm --filter @pluvaelia/studio dev",
     "typecheck": "pnpm -r typecheck",

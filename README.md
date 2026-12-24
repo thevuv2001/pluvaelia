@@ -20,12 +20,13 @@ stop
 
 ## What is in this repository
 
-| Part             | Folder                                                     | What it does                                                      |
-| ---------------- | ---------------------------------------------------------- | ----------------------------------------------------------------- |
-| Pluvaelia engine | [`packages/pluvaelia-engine`](./packages/pluvaelia-engine) | Reads the code and draws every diagram type                       |
-| Pluvaelia Studio | [`packages/pluvaelia-studio`](./packages/pluvaelia-studio) | The editor, with a guide and examples for every diagram type      |
-| Image API        | [`packages/pluvaelia-api`](./packages/pluvaelia-api)       | Takes text, returns SVG, PNG, JPEG or WebP                        |
-| AI skill         | [`demos/skill`](./demos/skill)                             | Teaches an AI assistant to write diagrams that Pluvaelia can draw |
+| Part             | Folder                                                     | What it does                                                         |
+| ---------------- | ---------------------------------------------------------- | -------------------------------------------------------------------- |
+| Pluvaelia engine | [`packages/pluvaelia-engine`](./packages/pluvaelia-engine) | Reads the code and draws every diagram type                          |
+| Package for npm  | [`packages/pluvaelia`](./packages/pluvaelia)               | The engine for other projects: a library, a `<script>` and a command |
+| Pluvaelia Studio | [`packages/pluvaelia-studio`](./packages/pluvaelia-studio) | The editor, with a guide and examples for every diagram type         |
+| Image API        | [`packages/pluvaelia-api`](./packages/pluvaelia-api)       | Takes text, returns SVG, PNG, JPEG or WebP                           |
+| AI skill         | [`demos/skill`](./demos/skill)                             | Teaches an AI assistant to write diagrams that Pluvaelia can draw    |
 
 ## What Pluvaelia does
 

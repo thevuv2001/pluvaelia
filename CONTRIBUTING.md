@@ -16,7 +16,7 @@ browser.
 
 ```sh
 pnpm install
-pnpm build           # Studio, the site pages and the image API
+pnpm build           # Studio, the site pages, the image API and the npm package
 pnpm start:api       # all of it on http://localhost:8090
 ```
 
@@ -27,6 +27,7 @@ While you work on Studio, `pnpm dev:studio` shows each change at once.
 | You want to change                       | Look in                                                              |
 | ---------------------------------------- | -------------------------------------------------------------------- |
 | How code is read, or how a type is drawn | [`packages/pluvaelia-engine`](./packages/pluvaelia-engine/README.md) |
+| What npm gets: library, script, command  | [`packages/pluvaelia`](./packages/pluvaelia/README.md)               |
 | The editor, the guides or the site pages | [`packages/pluvaelia-studio`](./packages/pluvaelia-studio/README.md) |
 | The image API                            | [`packages/pluvaelia-api`](./packages/pluvaelia-api/README.md)       |
 | What AI assistants learn                 | [`demos/skill`](./demos/skill), and `scripts/`                       |
@@ -47,6 +48,7 @@ pnpm test
 pnpm typecheck
 pnpm lint            # pnpm lint:fix repairs what it can
 pnpm check:skill     # draws every example of the AI skill
+pnpm check:npm       # installs the npm package into an empty project and uses it
 ```
 
 If `check:skill` finds no browser, run `pnpm exec playwright install chromium`.

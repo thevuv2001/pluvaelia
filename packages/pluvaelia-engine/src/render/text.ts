@@ -39,7 +39,7 @@ const letterWidth = (letter: string): number => {
 };
 
 /** Works without a browser. A bold letter is about three percent wider. */
-const estimate: Measure = (text, size, { bold, code }) => {
+export const estimate: Measure = (text, size, { bold, code }) => {
   let sum = 0;
   for (const letter of text) {
     sum += code ? 60 : letterWidth(letter);

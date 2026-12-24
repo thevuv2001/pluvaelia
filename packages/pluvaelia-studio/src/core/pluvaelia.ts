@@ -6,7 +6,7 @@ import type { DiagramTheme } from './themes.js';
 const isGrey = (colors: string[]) =>
   colors.every((color) => /^#(..)\1\1$/.test(color.toLowerCase()));
 
-const colorsOf = ({ fontFamily, series, ...theme }: DiagramTheme): Theme => ({
+export const colorsOf = ({ fontFamily, series, ...theme }: DiagramTheme): Theme => ({
   paper: theme.paper,
   ink: theme.ink,
   border: theme.border,
@@ -22,7 +22,7 @@ let canvas: CanvasRenderingContext2D | null | undefined;
 const widths = new Map<string, number>();
 
 /** Asks the browser, so boxes fit the font that it really has. */
-const measureWith =
+export const measureWith =
   (family: string): Measure =>
   (text, size, style) => {
     const font = fontOf(style, size, family);

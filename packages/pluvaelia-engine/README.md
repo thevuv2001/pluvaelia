@@ -18,7 +18,8 @@ two, braces or indentation say what belongs to what, and `!theme`, `title`, `leg
 lines around a drawing are the same everywhere. `activity` took over from the flowchart,
 `chart` holds every chart, and `er` draws one code as tables or in the notation of Chen.
 
-Studio and the image API use it through `packages/pluvaelia-studio/src/core/pluvaelia.ts`.
+Studio and the image API use it through `packages/pluvaelia-studio/src/core/pluvaelia.ts`. Other
+projects get it from npm as `pluvaelia`, built in `packages/pluvaelia`.
 
 ## Files
 

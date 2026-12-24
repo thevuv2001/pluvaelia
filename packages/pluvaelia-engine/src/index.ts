@@ -26,7 +26,7 @@ import { themeOf } from './render/theme.js';
 export { defineDiagram, describe, PluvaeliaError, typeOf } from './core/diagram.js';
 export type { Problem } from './core/source.js';
 export type { Measure, TextStyle } from './render/text.js';
-export { fontOf } from './render/text.js';
+export { estimate, fontOf } from './render/text.js';
 export type { Theme } from './render/theme.js';
 
 export interface Picture {

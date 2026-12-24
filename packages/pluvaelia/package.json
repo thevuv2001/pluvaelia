@@ -1,0 +1,62 @@
+{
+  "name": "pluvaelia",
+  "version": "0.1.0",
+  "description": "Diagrams as code: one syntax for UML, BPMN, C4, ER, Gantt, charts and more. Text in, SVG out.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/thevuv2001/pluvaelia#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/thevuv2001/pluvaelia.git",
+    "directory": "packages/pluvaelia"
+  },
+  "bugs": "https://github.com/thevuv2001/pluvaelia/issues",
+  "keywords": [
+    "diagram",
+    "diagrams-as-code",
+    "uml",
+    "bpmn",
+    "c4",
+    "sequence diagram",
+    "er diagram",
+    "gantt",
+    "chart",
+    "svg"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "pluvaelia": "dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./page": {
+      "types": "./dist/page.d.ts",
+      "default": "./dist/page.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "unpkg": "./dist/pluvaelia.min.js",
+  "jsdelivr": "./dist/pluvaelia.min.js",
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc --noEmit && node build.mjs",
+    "check": "node scripts/check-package.mjs",
+    "prepack": "node build.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.21",
+    "dts-bundle-generator": "^9.5.1",
+    "esbuild": "^0.28.1"
+  }
+}
