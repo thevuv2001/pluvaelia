@@ -39,8 +39,8 @@ carries the same list.
 The themes are plain, cerulean, materia, sandstone, blueprint, superhero, hacker, united and sketchy.
 A line `!theme cerulean` at the top of the code picks one too.
 
-A diagram of many hundreds of things takes seconds. Draw code from strangers in a worker or a process
-that you can stop.
+A diagram of more than a thousand things can take seconds. Draw code from strangers in a
+worker or a process that you can stop.
 
 ## On a page
 

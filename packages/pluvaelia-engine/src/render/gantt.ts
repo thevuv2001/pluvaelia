@@ -536,10 +536,11 @@ export const drawGantt = (gantt: Gantt, frame: Frame, theme: Theme): Content => 
     return mark(task.line, found.join(''));
   });
   const arrows: string[] = [];
+  const drawn = new Set(visible);
   const waits = gantt.waits.filter(
     ({ from: source, to: goal }) =>
-      visible.includes(source) &&
-      visible.includes(goal) &&
+      drawn.has(source) &&
+      drawn.has(goal) &&
       // Bars that touch in one row need no arrow.
       ((source.row ?? source) !== (goal.row ?? goal) || x(goal.start) - x(source.end) > 20)
   );

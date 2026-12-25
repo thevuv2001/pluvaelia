@@ -640,6 +640,19 @@ const drawLines = (
     })
   );
   uprights.sort((a, b) => a.x - b.x);
+  /** The first of them to the right of a place. */
+  const firstBehind = (x: number) => {
+    let [from, to] = [0, uprights.length];
+    while (from < to) {
+      const middle = (from + to) >> 1;
+      if (uprights[middle].x > x) {
+        to = middle;
+      } else {
+        from = middle + 1;
+      }
+    }
+    return from;
+  };
   const fans = fansOf(flow);
   const meets = (a: number, b: number) =>
     !flow.isApart &&
@@ -664,15 +677,13 @@ const drawLines = (
       if (y1 === y2) {
         const way = Math.sign(x2 - x1);
         const [low, high] = [Math.min(x1, x2) + 7, Math.max(x1, x2) - 7];
-        const hops = uprights.filter(
-          (line) =>
-            line.edge !== i &&
-            line.x > low &&
-            line.x < high &&
-            line.low + 1 < y1 &&
-            line.high - 1 > y1 &&
-            !meets(line.edge, i)
-        );
+        const hops: typeof uprights = [];
+        for (let u = firstBehind(low); u < uprights.length && uprights[u].x < high; u++) {
+          const line = uprights[u];
+          if (line.edge !== i && line.low + 1 < y1 && line.high - 1 > y1 && !meets(line.edge, i)) {
+            hops.push(line);
+          }
+        }
         let before = Number.NaN;
         for (const { x } of way > 0 ? hops : hops.reverse()) {
           if (Math.abs(x - before) > 10 || Number.isNaN(before)) {

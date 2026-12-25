@@ -65,7 +65,15 @@ export const linkBars = (links: BarLink[], obstacles: Area[], left: number): Poi
       continue;
     }
     const right = from.x + from.width;
+    // Only what stands between the two rows can be in the way.
+    const top = Math.min(from.y, to.y) - GAP;
+    const bottom = Math.max(from.y + from.height, to.y + to.height) + GAP;
     const others = obstacles.filter((area) => area !== from && area !== to);
+    const between = others.filter(({ y, height }) => y < bottom && y + height > top);
+    const near = drawn.filter(
+      ({ link: other, way }) =>
+        other.from !== from && other.to !== to && way.bottom > top && way.top < bottom
+    );
     const columns = [
       right - Math.min(REACH, from.width / 2),
       right + REACH,
@@ -75,23 +83,30 @@ export const linkBars = (links: BarLink[], obstacles: Area[], left: number): Poi
     const isFree = (x: number) => x >= left + 2 && x <= to.x - REACH + 0.01;
     const free = columns.filter(isFree);
     const costOf = (way: Way): number => {
-      const hits = others.filter(
+      const hits = between.filter(
         ({ x, y, width, height }) =>
           way.x > x - 2 && way.x < x + width + 2 && way.bottom > y && way.top < y + height
       ).length;
-      const shared = drawn.filter(
-        ({ link: other, way: { x, top, bottom } }) =>
-          other.from !== from &&
-          other.to !== to &&
-          Math.abs(x - way.x) < 4 &&
-          bottom > way.top &&
-          top < way.bottom
+      const shared = near.filter(
+        ({ way: { x, top, bottom } }) =>
+          Math.abs(x - way.x) < 4 && bottom > way.top && top < way.bottom
       ).length;
       return hits * 10_000 + shared * 1000 + way.points.length * 12 + lengthOf(way.points);
     };
-    const ways = (free.length > 0 ? free : [to.x - REACH]).map((x) => wayAt(link, x));
-    const way = ways.reduce((best, next) => (costOf(next) < costOf(best) - 0.01 ? next : best));
-    drawn.push({ link, way });
+    let way: Way | undefined;
+    let least = Number.POSITIVE_INFINITY;
+    for (const x of new Set(free.length > 0 ? free : [to.x - REACH])) {
+      // The part behind the upright one is too long already.
+      if (to.x - x > least) {
+        continue;
+      }
+      const next = wayAt(link, x);
+      const cost = costOf(next);
+      if (cost < least - 0.01) {
+        [way, least] = [next, cost];
+      }
+    }
+    drawn.push({ link, way: way! });
   }
   return drawn.map(({ way }) => way.points);
 };

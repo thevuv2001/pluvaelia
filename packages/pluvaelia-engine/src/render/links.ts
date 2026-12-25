@@ -1,4 +1,6 @@
 import type { Flow, FlowBox, LineEnd } from '../core/flow.js';
+import type { Box } from '../layout/crowd.js';
+import { Crowd } from '../layout/crowd.js';
 import type { Shape } from './shapes.js';
 import { drawText, layText, round } from './text.js';
 import type { Theme } from './theme.js';
@@ -94,16 +96,6 @@ export const selfLine = ([x, y]: Point, shape: Shape): Point[] => {
   ];
 };
 
-export interface Box {
-  left: number;
-  top: number;
-  right: number;
-  bottom: number;
-}
-
-const hits = (a: Box, b: Box) =>
-  a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
-
 /** Finds a place for the words of each line where they cover the least. */
 export const placeWords = (
   lines: Point[][],
@@ -121,7 +113,7 @@ export const placeWords = (
       };
     })
   );
-  const taken: Box[] = [];
+  const [others, things, taken] = [new Crowd(pieces), new Crowd(nodes), new Crowd()];
   return lines.map((line, index) => {
     const size = sizes[index];
     if (!size || line.length < 2) {
@@ -145,9 +137,9 @@ export const placeWords = (
           const top = isUpright ? y - height / 2 : side > 0 ? y - height - 3 : y + 3;
           const box = { left, top, right: left + width, bottom: top + height };
           const cost =
-            pieces.filter((piece) => hits(piece, box)).length * 10 +
-            nodes.filter((node) => hits(node, box)).length * 40 +
-            taken.filter((other) => hits(other, box)).length * 40 +
+            others.count(box) * 10 +
+            things.count(box) * 40 +
+            taken.count(box) * 40 +
             (isShort ? 6 : 0) +
             (1 - length / longest) * 4 +
             Math.abs(t - 0.5) * 5 +
@@ -158,7 +150,9 @@ export const placeWords = (
         }
       }
     }
-    taken.push(best!);
+    if (best) {
+      taken.add(best);
+    }
     return best;
   });
 };

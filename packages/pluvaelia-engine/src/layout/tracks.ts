@@ -79,9 +79,8 @@ export const assignTracks = (flow: Flow, paths: GridPoint[][], axis: 0 | 1): Tra
   for (const [channel, list] of runs) {
     const bundles: Run[] = [];
     for (const run of list.sort((a, b) => a.from - b.from)) {
-      const rail = bundles.find(
+      const rail = (flow.isApart ? [] : bundles).find(
         (known) =>
-          !flow.isApart &&
           (known.target === run.target || (run.fan >= 0 && known.fan === run.fan)) &&
           known.style === run.style &&
           touch(known, run)

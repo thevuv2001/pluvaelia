@@ -5,6 +5,12 @@ What people who use Pluvaelia will notice, newest first. The form follows
 
 ## Unreleased
 
+- Large diagrams are drawn much faster. 1,500 classes take about 2 seconds instead of 15, and a Gantt
+  chart of 1,500 tasks less than 1 instead of 24. In diagrams of several hundred things some lines
+  take another way than before; smaller ones look the same.
+
+## 0.1.0 - 2026-12-25
+
 The first public version.
 
 - **Pluvaelia engine**: one syntax for every type of diagram, among them UML, BPMN, C4, ER, Gantt, WBS,
