@@ -3,7 +3,7 @@
 What people who use Pluvaelia will notice, newest first. The form follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## Unreleased
+## 0.1.1 - 2026-12-25
 
 - Large diagrams are drawn much faster. 1,500 classes take about 2 seconds instead of 15, and a Gantt
   chart of 1,500 tasks less than 1 instead of 24. In diagrams of several hundred things some lines

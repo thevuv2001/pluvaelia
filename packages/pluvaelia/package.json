@@ -1,6 +1,6 @@
 {
   "name": "pluvaelia",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Diagrams as code: one syntax for UML, BPMN, C4, ER, Gantt, charts and more. Text in, SVG out.",
   "type": "module",
   "license": "MIT",
