@@ -8,12 +8,14 @@ import { Home } from './home';
 import type { Part, SiteTexts } from './texts';
 import { siteTexts } from './texts';
 
-/** What the company says about itself. The pages leave out what is empty. */
+/** What the person or company behind the site says about itself. The pages leave out what is empty. */
 export interface Company {
   /** The address of the site, such as https://pluvaelia.example. Search engines and previews need it. */
   website: string;
   /** The page of the source code. */
   source: string;
+  /** The page of the package on npm. */
+  npm: string;
   name: string;
   address: string;
   email: string;
@@ -70,7 +72,7 @@ function Body({ body }: { body: Part['body'] }) {
 /** Nothing, when company.json is empty. */
 function contactOf(t: SiteTexts['home']): ReactNode {
   const rows: [string, ReactNode][] = [
-    [t.company, company.name],
+    [t.maker, company.name],
     [t.address, company.address],
     [
       t.email,
@@ -100,7 +102,7 @@ function contactOf(t: SiteTexts['home']): ReactNode {
   return (
     <section id="contact">
       <h2 className={heading}>{t.contact}</h2>
-      <dl className="mt-3 space-y-3 text-sm leading-relaxed">
+      <dl className="mt-4 flex flex-wrap gap-x-14 gap-y-4 text-sm leading-relaxed">
         {known.map(([name, value]) => (
           <div key={name}>
             <dt className="text-muted-foreground">{name}</dt>

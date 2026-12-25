@@ -5,6 +5,7 @@ import { flowGuides } from './flow';
 import { formattingGuides } from './formatting';
 import { moreGuides } from './more';
 import { planningGuides } from './planning';
+import { startGuides } from './start';
 import { systemGuides } from './systems';
 import { umlBehaviorGuides } from './uml-behavior';
 import { umlStructureGuides } from './uml-structure';
@@ -14,6 +15,7 @@ export type { Guide, GuideSection, GuideTable } from './types';
 
 /** The guide pages of every diagram type. */
 export const guides: Guide[] = [
+  ...startGuides,
   ...formattingGuides,
   ...umlStructureGuides,
   ...umlBehaviorGuides,

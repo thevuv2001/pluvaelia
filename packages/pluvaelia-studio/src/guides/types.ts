@@ -12,6 +12,8 @@ export interface GuideSection {
   title: string;
   text: string;
   code?: string;
+  /** Text that is no diagram, such as JavaScript or a command. It is shown, not drawn. */
+  snippets?: { title: string; code: string }[];
   /** The drawing is wide, so it gets the full width below the code. */
   wide?: boolean;
   table?: GuideTable;

@@ -49,15 +49,16 @@ same addresses. The former addresses `/docs.html#guide/er` and `/studio.html` le
 Fill in `src/site/company.json` before you publish the site, then build again. A page leaves out
 what is empty, and the build lists it:
 
-| Field      | What it is for                                                               |
-| ---------- | ---------------------------------------------------------------------------- |
-| `website`  | `https://…` of the site: preview pictures, `sitemap.xml` and canonical links |
-| `source`   | The page of the source code, linked at the top and the bottom of the site    |
-| `name`     | The legal name of the company                                                |
-| `address`  | Its registered address                                                       |
-| `email`    | The address for questions, best on the domain of the site                    |
-| `law`      | The country whose law the terms follow                                       |
-| `profiles` | A list of pages of the company, such as LinkedIn                             |
+| Field      | What it is for                                                                                                                                         |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `website`  | `https://…` of the site: preview pictures, `sitemap.xml` and canonical links. On Vercel it can stay empty: the build there asks Vercel for the address |
+| `source`   | The page of the source code, linked at the top and the bottom of the site                                                                              |
+| `npm`      | The page of the package on npm, linked in the same places                                                                                              |
+| `name`     | The name of the person or company behind the site                                                                                                      |
+| `address`  | Their registered address                                                                                                                               |
+| `email`    | The address for questions, best on the domain of the site                                                                                              |
+| `law`      | The country whose law the terms follow                                                                                                                 |
+| `profiles` | A list of their pages, such as LinkedIn                                                                                                                |
 
 The texts describe what the software does. When it starts to do more with data, such as accounts or
 analytics, change `src/site/texts.ts` and the date in it.

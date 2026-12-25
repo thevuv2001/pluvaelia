@@ -38,6 +38,8 @@ export const docsSections = ({ shell, groups }: Texts): Section[] => [
     title: shell.guides,
     icon: BookOpenIcon,
     entries: [
+      { href: '#guide/start', title: guideById('start')!.title },
+      { href: '#guide/install', title: guideById('install')!.title },
       { href: '#guide/format', title: guideById('format')!.title },
       { href: '#guide/blocks', title: guideById('blocks')!.title },
       { href: '#guide/frame', title: guideById('frame')!.title },

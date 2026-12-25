@@ -4,13 +4,6 @@ import { useEffect, useRef, useState } from 'react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/reui/alert';
 import { Badge } from '@/components/reui/badge';
 import {
-  CodeBlock,
-  CodeBlockContent,
-  CodeBlockCopyButton,
-  CodeBlockHeader,
-  CodeBlockTitle,
-} from '@/components/reui/code-block/code-block';
-import {
   Frame,
   FrameDescription,
   FrameHeader,
@@ -45,7 +38,7 @@ import { apiBase, spec } from '@/lib/api-spec';
 import { saveBlob } from '@/lib/export';
 import { imageAddress } from '@/lib/image-address';
 import { cn } from '@/lib/utils';
-import { Page } from './page';
+import { Page, PlainCode } from './page';
 
 const imagesUrl = new URL(`${apiBase}/images`, location.origin).href;
 
@@ -78,24 +71,6 @@ function Section({ title, note, children }: { title: string; note?: string; chil
   );
 }
 
-function Code({ code, title }: { code: string; title: string }) {
-  const { copyCode, copied } = texts.page;
-  const lines = code
-    .split('\n')
-    .map((text, index) => ({ number: index + 1, text, tokens: [{ content: text }] }));
-  return (
-    <CodeBlock code={code} lines={lines} label={title}>
-      <CodeBlockHeader>
-        <CodeBlockTitle>{title}</CodeBlockTitle>
-        <CodeBlockCopyButton className="ml-auto" labels={{ copy: copyCode, copied }} />
-      </CodeBlockHeader>
-      <div className="min-h-0 min-w-0 flex-1 overflow-auto">
-        <CodeBlockContent />
-      </div>
-    </CodeBlock>
-  );
-}
-
 function RequestCode({ request }: { request: Example }) {
   const [picture, setPicture] = useState('');
   const wanted = JSON.stringify(request);
@@ -120,7 +95,7 @@ function RequestCode({ request }: { request: Example }) {
       </TabsList>
       {samples.map((sample) => (
         <TabsContent key={sample.id} value={sample.id} className="min-w-0">
-          <Code code={sample.code} title={sample.title} />
+          <PlainCode code={sample.code} title={sample.title} />
         </TabsContent>
       ))}
     </Tabs>
@@ -551,7 +526,7 @@ export function ApiPage() {
         ))}
       </Section>
       <Section title={api.key} note={spec.security}>
-        <Code title="Header" code={`Authorization: Bearer <${api.keySample}>`} />
+        <PlainCode title="Header" code={`Authorization: Bearer <${api.keySample}>`} />
       </Section>
       <Section title={api.errors} note={api.errorsNote}>
         <Frame spacing="sm" className="min-w-0">

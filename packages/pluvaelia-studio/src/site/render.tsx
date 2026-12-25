@@ -11,7 +11,9 @@ import { company, pageNames, pathOf, SitePage } from './pages';
 import { addressed, coverTheme, covers, mistake, samples } from './samples';
 import { siteTexts } from './texts';
 
-const website = company.website.replace(/\/+$/, '');
+/** On Vercel the site knows its address by itself, so company.json can leave it out. */
+const onVercel = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const website = (company.website || (onVercel ? `https://${onVercel}` : '')).replace(/\/+$/, '');
 
 /** Before the site had a front page, Studio was at this address and named its pages after "#". */
 const oldAddresses = `if(/^#(guide|themes|skill|api)/.test(location.hash))location.replace('docs/'+location.hash);else if(location.hash==='#try')location.replace('studio/')`;
@@ -28,6 +30,25 @@ interface AppPage {
   description: string;
 }
 
+/** What a chat or a social network shows when somebody shares the page. */
+const Preview = ({ path, name, description }: Omit<AppPage, 'page'>) => (
+  <>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Pluvaelia" />
+    <meta property="og:title" content={name} />
+    <meta property="og:description" content={description} />
+    {/* These need the full address of the site. */}
+    {website && (
+      <>
+        <meta property="og:url" content={`${website}/${path}`} />
+        <meta property="og:image" content={`${website}/site/cover.png`} />
+        <meta name="twitter:card" content="summary_large_image" />
+        <link rel="canonical" href={`${website}/${path}`} />
+      </>
+    )}
+  </>
+);
+
 /** A page of the documentation or the editor. The script fills it. */
 function drawApp({ page, path, name, description }: AppPage) {
   const up = '../'.repeat(path.split('/').length - 1);
@@ -40,11 +61,7 @@ function drawApp({ page, path, name, description }: AppPage) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>{name}</title>
         <meta name="description" content={description} />
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="Pluvaelia" />
-        <meta property="og:title" content={name} />
-        <meta property="og:description" content={description} />
-        {website && <link rel="canonical" href={`${website}/${path}`} />}
+        <Preview path={path} name={name} description={description} />
         <link rel="icon" type="image/svg+xml" href={`${up}pluvaelia-icon.svg`} />
         <link rel="apple-touch-icon" href={`${up}apple-touch-icon.png`} />
         <script dangerouslySetInnerHTML={{ __html: look }} />
@@ -95,19 +112,7 @@ function draw(page: PageName) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>{name}</title>
         <meta name="description" content={description} />
-        <meta property="og:type" content="website" />
-        <meta property="og:site_name" content="Pluvaelia" />
-        <meta property="og:title" content={name} />
-        <meta property="og:description" content={description} />
-        {/* These need the full address of the site. */}
-        {website && (
-          <>
-            <meta property="og:url" content={`${website}/${path}`} />
-            <meta property="og:image" content={`${website}/site/cover.png`} />
-            <meta name="twitter:card" content="summary_large_image" />
-            <link rel="canonical" href={`${website}/${path}`} />
-          </>
-        )}
+        <Preview path={path} name={name} description={description} />
         <link rel="icon" type="image/svg+xml" href={`${up}pluvaelia-icon.svg`} />
         <link rel="apple-touch-icon" href={`${up}apple-touch-icon.png`} />
         <link rel="stylesheet" href={`${up}studio/studio.css`} />

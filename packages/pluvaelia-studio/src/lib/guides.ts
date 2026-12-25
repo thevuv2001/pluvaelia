@@ -20,7 +20,7 @@ export const guideById = (id: string) => guides.find((guide) => guide.id === (al
 
 const firstGuide = 'format';
 /** Guides about every type, whose examples say nothing about their own. */
-const general = [firstGuide, 'blocks', 'frame'];
+const general = ['start', 'install', firstGuide, 'blocks', 'frame'];
 export const starterCode = () => guideById(firstGuide)!.sections[0].code;
 
 /** Whether the code is still the sample that Studio opens with. */

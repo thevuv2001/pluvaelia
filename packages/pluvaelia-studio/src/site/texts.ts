@@ -31,9 +31,18 @@ export interface SiteTexts {
     typesLead: string;
     /** The numbers themselves are counted in home.tsx, in this order. */
     numbers: { title: string; text: string }[];
+    /** Where the package draws. The code of each is in samples.ts. */
+    waysTitle: string;
+    waysLead: string;
+    ways: { code: Part; page: Part; terminal: Part };
+    waysMore: string;
     features: { errors: Part; address: Part; own: Part };
+    questionsTitle: string;
+    questions: Part[];
+    npm: string;
     contact: string;
-    company: string;
+    /** Before the name in company.json. */
+    maker: string;
     address: string;
     email: string;
     profiles: string;
@@ -87,6 +96,24 @@ export const siteTexts: SiteTexts = {
       { title: 'picture formats', text: 'SVG, PNG, JPEG and WebP from the image API.' },
       { title: 'packages in the engine', text: 'It is written from the ground up, in TypeScript.' },
     ],
+    waysTitle: 'Use it where you work',
+    waysLead:
+      'Studio needs only a browser. For your own project there is a package on npm, which needs no other package.',
+    ways: {
+      code: {
+        title: 'In code',
+        body: ['Text goes in, SVG comes out. Works in Node.js, without a browser.'],
+      },
+      page: {
+        title: 'On a web page',
+        body: ['One script tag draws every diagram on the page.'],
+      },
+      terminal: {
+        title: 'In the terminal',
+        body: ['Turns files into pictures, also when your documentation is built.'],
+      },
+    },
+    waysMore: 'Read how to use the package',
     features: {
       errors: {
         title: 'A mistake names its line',
@@ -103,18 +130,56 @@ export const siteTexts: SiteTexts = {
       own: {
         title: 'Free, open and yours to run',
         body: [
-          'Pluvaelia Studio is free to use today and needs no account. The engine, Studio and the image API are available under the MIT license.',
+          'Pluvaelia Studio is free to use today and needs no account. The engine, Studio and the image API are available under the MIT license, and everyone can take part.',
           'With these lines, Studio and the image API run on your own computer.',
         ],
       },
     },
+    questionsTitle: 'Questions',
+    questions: [
+      {
+        title: 'What does it cost?',
+        body: [
+          'Nothing. Pluvaelia is open source under the MIT license, so you may use it at work and in products of your own. There is no account.',
+        ],
+      },
+      {
+        title: 'Who can see my diagrams?',
+        body: [
+          'Studio and the package draw on your own computer, and nothing is sent. Only when you ask for an image address does the code go to our server. The address holds the whole code, so share it only with people who may read it.',
+        ],
+      },
+      {
+        title: 'Can I paste Mermaid or PlantUML code?',
+        body: [
+          'No. Pluvaelia has a syntax of its own, the same for every type, and does not read other languages. The guides have an example of each type to begin with.',
+        ],
+      },
+      {
+        title: 'Which pictures can I get?',
+        body: [
+          'SVG and PNG from Studio, SVG from the package, and SVG, PNG, JPEG and WebP from the image API.',
+        ],
+      },
+      {
+        title: 'Where is my work saved?',
+        body: [
+          'In the browser you use. Download it as a .pluv file to keep it elsewhere: it is plain text, so Git shows what has changed.',
+        ],
+      },
+      {
+        title: 'Something is wrong or missing. Where do I say so?',
+        body: ['Open an issue on GitHub, or write to the address below.'],
+      },
+    ],
+    npm: 'See the package on npm',
     contact: 'Contact',
-    company: 'Company',
+    maker: 'Made by',
     address: 'Address',
     email: 'Email',
     profiles: 'Profiles',
   },
-  dated: 'Last changed on 23 December 2026',
+  dated: 'Last changed on 25 December 2026',
   contents: 'On this page',
   privacy: {
     title: 'Privacy',

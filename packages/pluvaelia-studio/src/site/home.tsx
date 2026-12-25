@@ -7,11 +7,12 @@ import { docsPath } from '@/lib/docs-pages';
 import type { menuGroups } from '@/lib/guides';
 import { highlightHtml } from '@/lib/highlight';
 import { cn } from '@/lib/utils';
+import { GitHubMark, NpmMark } from '@/shell/marks';
 import { siteLink as link } from '@/shell/site-frame';
 import { ThemeSwatches } from '@/shell/theme-swatches';
 import { texts } from '@/texts';
 import facts from './company.json';
-import { covers, mistake, samples } from './samples';
+import { covers, mistake, samples, ways } from './samples';
 import type { Part } from './texts';
 import { siteTexts } from './texts';
 
@@ -31,6 +32,9 @@ function Heading({ id, title, lead }: { id?: string; title: string; lead: string
     </div>
   );
 }
+
+const escapeHtml = (text: string) =>
+  text.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 
 function Code({ html, className }: { html: string; className?: string }) {
   return (
@@ -223,7 +227,7 @@ const button =
 
 /** Copies the text of the block above it. Shown once the script can do that. */
 const Copy = () => (
-  <button type="button" data-copy="" hidden className={cn(button, 'self-start [&[hidden]]:hidden')}>
+  <button type="button" data-copy="" hidden className={cn(button, 'w-fit [&[hidden]]:hidden')}>
     <CopyIcon className="size-3.5" />
     <span>{t.copy}</span>
   </button>
@@ -237,6 +241,50 @@ const commands = (source: string) =>
     'pnpm build:api',
     'pnpm start:api',
   ].join('\n');
+
+/** What the package on npm is for, with code to copy. */
+function Ways({ up }: { up: string }) {
+  return (
+    <div className="mt-24">
+      <Heading id="use" title={t.waysTitle} lead={t.waysLead} />
+      <div className="mt-8 grid gap-5 lg:grid-cols-2 lg:*:last:col-span-2">
+        {(['code', 'page', 'terminal'] as const).map((way) => (
+          <Feature key={way} part={t.ways[way]}>
+            <Code html={escapeHtml(ways[way])} className="flex-1" />
+            <Copy />
+          </Feature>
+        ))}
+      </div>
+      <a
+        href={up + docsPath('install')}
+        className={cn(buttonVariants({ size: 'lg', variant: 'outline' }), 'mt-6')}
+      >
+        {t.waysMore}
+        <ArrowRightIcon />
+      </a>
+    </div>
+  );
+}
+
+function Questions() {
+  return (
+    <section id="questions" className="mt-24 scroll-mt-24">
+      <h2 className={sectionTitle}>{t.questionsTitle}</h2>
+      <dl className="mt-8 grid gap-x-14 gap-y-8 md:grid-cols-2">
+        {t.questions.map(({ title, body }) => (
+          <div key={title}>
+            <dt className="font-medium">{title}</dt>
+            <dd className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+              {body.join(' ')}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  );
+}
+
+const install = 'npm install pluvaelia';
 
 export function Home({
   up,
@@ -270,6 +318,14 @@ export function Home({
               {t.guides}
             </a>
           </div>
+          {facts.npm && (
+            <div className="mt-5 flex items-center gap-3">
+              <code className="rounded-lg border bg-card px-3 py-1.5 font-mono text-sm">
+                {install}
+              </code>
+              <Copy />
+            </div>
+          )}
         </div>
       </div>
 
@@ -286,7 +342,9 @@ export function Home({
 
       <Numbers groups={groups} />
 
-      <div className="mt-20 grid gap-5 lg:grid-cols-2">
+      {facts.npm && <Ways up={up} />}
+
+      <div className="mt-24 grid gap-5 lg:grid-cols-2">
         <Feature part={errors}>
           <Code html={highlightHtml(mistake, 0, 0)} className="flex-1" />
           <p className="flex items-start gap-2 rounded-xl border bg-card px-4 py-3 font-mono text-xs leading-relaxed text-destructive">
@@ -324,15 +382,24 @@ export function Home({
               {text}
             </p>
           ))}
-          {facts.source && (
-            <a
-              href={facts.source}
-              className={cn(buttonVariants({ size: 'lg', variant: 'outline' }), 'mt-6')}
-            >
-              {t.source}
-              <ArrowRightIcon />
-            </a>
-          )}
+          <div className="mt-6 flex flex-wrap gap-3">
+            {[
+              { name: t.source, href: facts.source, Icon: GitHubMark },
+              { name: t.npm, href: facts.npm, Icon: NpmMark },
+            ].map(
+              ({ name, href, Icon }) =>
+                href && (
+                  <a
+                    key={href}
+                    href={href}
+                    className={cn(buttonVariants({ size: 'lg', variant: 'outline' }))}
+                  >
+                    <Icon />
+                    {name}
+                  </a>
+                )
+            )}
+          </div>
         </div>
         {facts.source && (
           <div className="flex min-w-0 flex-col gap-3">
@@ -341,6 +408,8 @@ export function Home({
           </div>
         )}
       </section>
+
+      <Questions />
 
       {contact && <div className="mt-20 border-t pt-12">{contact}</div>}
     </>

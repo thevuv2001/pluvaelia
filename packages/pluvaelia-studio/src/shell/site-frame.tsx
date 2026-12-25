@@ -4,6 +4,7 @@ import { cn } from '@/lib/utils';
 import company from '@/site/company.json';
 import { texts } from '@/texts';
 import { Mark } from './brand';
+import { GitHubMark, NpmMark } from './marks';
 
 /* The top and the bottom of the front page, the legal pages and the documentation. The first two are
    plain HTML without React, so nothing here may need more than a click handler. */
@@ -25,11 +26,33 @@ export const siteLink =
 /** Every link of the bar: its name, its address, and the place it stands for.
     The pages docs/api/ and docs/skill/ still open by address. They are not listed until they are redone. */
 const links = ({ up = './' }: FrameProps): { name: string; href: string; place?: Place }[] => [
+  { name: texts.site.start, href: `${up}docs/start/` },
   { name: texts.site.docs, href: `${up}docs/`, place: 'docs' },
   { name: texts.site.types, href: `${up}#types` },
   { name: texts.shell.themes, href: `${up}docs/themes/` },
-  ...(company.source ? [{ name: 'GitHub', href: company.source }] : []),
 ];
+
+/** Where the source code and the package are, each as its mark. */
+function Places() {
+  const { onGitHub, onNpm } = texts.site;
+  return [
+    { name: onGitHub, href: company.source, Icon: GitHubMark },
+    { name: onNpm, href: company.npm, Icon: NpmMark },
+  ].map(
+    ({ name, href, Icon }) =>
+      href && (
+        <a
+          key={href}
+          href={href}
+          aria-label={name}
+          title={name}
+          className={cn(buttonVariants({ variant: 'ghost', size: 'icon-sm' }))}
+        >
+          <Icon className="size-5" />
+        </a>
+      )
+  );
+}
 
 /** `onLook` changes the look. A page without React listens for clicks on `data-look` instead. */
 export function SiteHeader({
@@ -67,10 +90,13 @@ export function SiteHeader({
         >
           {items}
         </nav>
+        <div className="ml-auto flex gap-1 max-sm:hidden">
+          <Places />
+        </div>
         <Button
           variant="ghost"
           size="icon-sm"
-          className="ml-auto"
+          className="max-sm:ml-auto"
           data-look=""
           aria-label={shell.changeLook}
           title={shell.changeLook}
@@ -99,6 +125,9 @@ export function SiteHeader({
             className="absolute inset-x-0 top-full flex flex-col gap-4 border-b bg-background px-4 py-5 text-sm text-muted-foreground shadow-sm"
           >
             {items}
+            <span className="-ml-1.5 flex gap-1 sm:hidden">
+              <Places />
+            </span>
           </nav>
         </details>
       </div>
@@ -106,7 +135,9 @@ export function SiteHeader({
   );
 }
 
-function Column({ title, links }: { title: string; links: [string, string][] }) {
+type Links = [name: string, href: string][];
+
+function Column({ title, links }: { title: string; links: Links }) {
   return (
     <nav aria-label={title}>
       <h2 className="font-semibold">{title}</h2>
@@ -124,40 +155,68 @@ function Column({ title, links }: { title: string; links: [string, string][] }) 
 }
 
 export function SiteFooter(frame: FrameProps) {
-  const { site } = texts;
+  const { site, shell } = texts;
   const { up = './', inDocs } = frame;
+  const { source, name, email } = company;
   const width = cn('mx-auto px-4 lg:px-8', inDocs ? 'max-w-7xl' : 'max-w-6xl');
   return (
     <footer className="border-t text-sm">
-      <div className={cn(width, 'grid gap-8 py-10 sm:grid-cols-3')}>
+      <div
+        className={cn(
+          width,
+          'grid grid-cols-2 gap-x-6 gap-y-10 py-12 md:grid-cols-4 lg:grid-cols-[2fr_1fr_1fr_1fr_1fr]'
+        )}
+      >
+        <div className="col-span-full lg:col-span-1">
+          <p className="flex items-center gap-2 font-semibold">
+            <Mark />
+            Pluvaelia
+          </p>
+          <p className="mt-3 max-w-xs leading-relaxed text-muted-foreground">{site.tagline}</p>
+          <div className="mt-3 -ml-1.5 flex gap-1">
+            <Places />
+          </div>
+        </div>
         <Column
           title={site.product}
           links={[
             [site.home, up],
             ['Pluvaelia Studio', `${up}studio/`],
-            ...(company.source ? [['GitHub', company.source] as [string, string]] : []),
+            [shell.themes, `${up}docs/themes/`],
           ]}
         />
         <Column
           title={site.docs}
           links={[
-            [site.guides, `${up}docs/`],
-            [site.types, `${up}#types`],
-            [texts.shell.themes, `${up}docs/themes/`],
+            [site.start, `${up}docs/start/`],
+            [site.install, `${up}docs/install/`],
+            [site.types, `${up}docs/`],
           ]}
         />
+        {source && (
+          <Column
+            title={site.project}
+            links={[
+              [site.news, `${source}/blob/main/CHANGELOG.md`],
+              [site.report, `${source}/issues`],
+              [site.takePart, `${source}/blob/main/CONTRIBUTING.md`],
+            ]}
+          />
+        )}
         <Column
           title={site.legal}
           links={[
             [site.privacy, `${up}privacy/`],
             [site.terms, `${up}terms/`],
-            ...(company.email
-              ? [[site.contact, `mailto:${company.email}`] as [string, string]]
-              : []),
+            ...(email ? ([[site.contact, `mailto:${email}`]] satisfies Links) : []),
           ]}
         />
       </div>
-      {company.name && <p className={cn(width, 'pb-8 text-muted-foreground')}>{company.name}</p>}
+      {name && (
+        <p className={cn(width, 'pb-8 text-muted-foreground')}>
+          {site.madeBy} {name}. {site.license}
+        </p>
+      )}
     </footer>
   );
 }

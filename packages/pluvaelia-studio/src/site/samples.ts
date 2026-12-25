@@ -66,6 +66,28 @@ x: Mon, Tue, Wed, Thu, Fri
   },
 ];
 
+/** What the package on npm is used with, for the front page. */
+export const ways = {
+  code: `import { render } from 'pluvaelia';
+
+const { svg } = render(\`
+sequence
+User --> App: Pay
+App reply: Receipt
+\`);`,
+  page: `<pre class="pluvaelia">
+sequence
+User --> App: Pay
+App reply: Receipt
+</pre>
+<script
+  src="https://cdn.jsdelivr.net/npm/pluvaelia@0.1"
+></script>`,
+  terminal: `npx pluvaelia plan.pluv
+npx pluvaelia plan.pluv -t cerulean
+npx pluvaelia docs/*.pluv`,
+};
+
 /** A guide of each group whose first example is the picture of the group. */
 export const covers: Record<string, string> = {
   structure: 'class',

@@ -31,7 +31,7 @@
     "build:studio": "pnpm --filter @pluvaelia/studio build",
     "build:api": "pnpm --filter @pluvaelia/api build",
     "build:npm": "pnpm --filter pluvaelia build",
-    "build:vercel": "pnpm build:api && node packages/pluvaelia-api/scripts/build-vercel.mjs",
+    "build:vercel": "pnpm build:api && pnpm --filter @pluvaelia/studio build:site && node packages/pluvaelia-api/scripts/build-vercel.mjs",
     "build:skill": "node scripts/build-pluvaelia-skill.mjs",
     "check:skill": "node scripts/check-pluvaelia-skill.mjs",
     "check:npm": "pnpm --filter pluvaelia check",

@@ -112,6 +112,33 @@ export function DiagramCode({
   );
 }
 
+/** Code that is no diagram, such as JavaScript or a command, in the same block without colors. */
+export function PlainCode({
+  code,
+  title,
+  className,
+}: {
+  code: string;
+  title: string;
+  className?: string;
+}) {
+  const { copyCode, copied } = texts.page;
+  const lines = code
+    .split('\n')
+    .map((text, index) => ({ number: index + 1, text, tokens: [{ content: text }] }));
+  return (
+    <CodeBlock code={code} lines={lines} label={title} className={className}>
+      <CodeBlockHeader>
+        <CodeBlockTitle>{title}</CodeBlockTitle>
+        <CodeBlockCopyButton className="ml-auto" labels={{ copy: copyCode, copied }} />
+      </CodeBlockHeader>
+      <div className="min-h-0 min-w-0 flex-1 overflow-auto">
+        <CodeBlockContent />
+      </div>
+    </CodeBlock>
+  );
+}
+
 /** A sample diagram in a ReUI frame, drawn once it comes near the screen. */
 export function SampleDrawing({
   code,

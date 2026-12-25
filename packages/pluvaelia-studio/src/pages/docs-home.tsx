@@ -1,5 +1,6 @@
 import { ArrowRightIcon } from 'lucide-react';
 import { useEffect, useRef } from 'react';
+import { Item, ItemActions, ItemContent, ItemDescription, ItemTitle } from '@/components/ui/item';
 import { texts } from '@/texts';
 import { drawDiagram, placeDrawing } from '@/lib/engine';
 import type { Guide } from '@/lib/guides';
@@ -7,6 +8,9 @@ import { guideById } from '@/lib/guides';
 import { docsLink } from '@/lib/route';
 import { docsSections } from '@/shell/docs-sections';
 import { Page } from './page';
+
+/** The guides for somebody new. */
+const first = ['start', 'install'];
 
 /** The types that most people come for. They are shown with a picture. */
 const common = ['activity', 'sequence', 'class', 'er', 'bpmn-workflow', 'gantt'];
@@ -34,11 +38,30 @@ function GuideCard({ guide }: { guide: Guide }) {
   );
 }
 
-/** The first page of the documentation: the common types, then every page, one group to a row. */
+/** The first page of the documentation: where to begin, the common types, then every page, one group to a row. */
 export function DocsHome() {
   const t = texts;
   return (
     <Page title={t.shell.docs} lead={t.shell.docsLead}>
+      <section>
+        <h2 className="text-2xl font-semibold tracking-tight">{t.shell.begin}</h2>
+        <div className="mt-4 grid gap-4 md:grid-cols-2">
+          {first.map((id) => {
+            const guide = guideById(id)!;
+            return (
+              <Item key={id} variant="outline" render={<a {...docsLink(id)} />}>
+                <ItemContent>
+                  <ItemTitle>{guide.title}</ItemTitle>
+                  <ItemDescription>{guide.blurb}</ItemDescription>
+                </ItemContent>
+                <ItemActions>
+                  <ArrowRightIcon className="size-4 text-muted-foreground" />
+                </ItemActions>
+              </Item>
+            );
+          })}
+        </div>
+      </section>
       <section>
         <h2 className="text-2xl font-semibold tracking-tight">{t.shell.common}</h2>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -18,7 +18,7 @@ import { docsLink, editorPage } from '@/lib/route';
 import { sendExample } from '@/lib/store';
 import { cn } from '@/lib/utils';
 import { GuideTable, GuideText } from './guide-text';
-import { Page, SampleDrawing, DiagramCode } from './page';
+import { DiagramCode, Page, PlainCode, SampleDrawing } from './page';
 
 function tryCode(code: string, title: string) {
   sendExample({ code, title });
@@ -64,6 +64,9 @@ function Section({ section, kind }: { section: GuideSection; kind: string }) {
           <SampleDrawing code={section.code} title={guide.result} />
         </div>
       )}
+      {section.snippets?.map(({ title, code }) => (
+        <PlainCode key={title} title={title} code={code} className="max-w-4xl min-w-0" />
+      ))}
       {section.table && <GuideTable table={section.table} className="max-w-4xl" />}
       {section.note && (
         <Alert role="note" variant="info" className="max-w-3xl">
