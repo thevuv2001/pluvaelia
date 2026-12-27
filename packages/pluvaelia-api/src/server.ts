@@ -1,5 +1,6 @@
 import { createServer } from 'node:http';
 import { parseArgs } from 'node:util';
+import { startAccounts } from '../../pluvaelia-account/src/start.js';
 import { createApi } from './app.js';
 import { readConfig } from './config.js';
 import { withMemory } from './memory.js';
@@ -12,12 +13,15 @@ const { values } = parseArgs({ options: { static: { type: 'string', multiple: tr
 const config = readConfig();
 const renderer = withMemory(createRenderer(config), config.memoryMb * 1024 * 1024);
 const api = createApi(config, renderer);
+const accounts = startAccounts();
 const files = createStatic(values.static ?? []);
 
 const server = createServer((request, response) => {
-  void api(request, response).then((answered) => {
-    if (!answered) return files(request.url ?? '/', response);
-  });
+  void (async () => {
+    if (await accounts(request, response)) return;
+    if (await api(request, response)) return;
+    await files(request.url ?? '/', response);
+  })();
 });
 
 await renderer.start();

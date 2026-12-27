@@ -24,13 +24,14 @@ While you work on Studio, `pnpm dev:studio` shows each change at once.
 
 ## Find your way
 
-| You want to change                       | Look in                                                              |
-| ---------------------------------------- | -------------------------------------------------------------------- |
-| How code is read, or how a type is drawn | [`packages/pluvaelia-engine`](./packages/pluvaelia-engine/README.md) |
-| What npm gets: library, script, command  | [`packages/pluvaelia`](./packages/pluvaelia/README.md)               |
-| The editor, the guides or the site pages | [`packages/pluvaelia-studio`](./packages/pluvaelia-studio/README.md) |
-| The image API                            | [`packages/pluvaelia-api`](./packages/pluvaelia-api/README.md)       |
-| What AI assistants learn                 | [`demos/skill`](./demos/skill), and `scripts/`                       |
+| You want to change                       | Look in                                                                |
+| ---------------------------------------- | ---------------------------------------------------------------------- |
+| How code is read, or how a type is drawn | [`packages/pluvaelia-engine`](./packages/pluvaelia-engine/README.md)   |
+| What npm gets: library, script, command  | [`packages/pluvaelia`](./packages/pluvaelia/README.md)                 |
+| The editor, the guides or the site pages | [`packages/pluvaelia-studio`](./packages/pluvaelia-studio/README.md)   |
+| The image API                            | [`packages/pluvaelia-api`](./packages/pluvaelia-api/README.md)         |
+| Sign-in and saved diagrams               | [`packages/pluvaelia-account`](./packages/pluvaelia-account/README.md) |
+| What AI assistants learn                 | [`demos/skill`](./demos/skill), and `scripts/`                         |
 
 For a larger change, such as a new type of diagram or new syntax, open an issue first, so that we can
 agree on it before you spend time.

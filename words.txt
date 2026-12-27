@@ -4,6 +4,7 @@ agentflow
 archi
 archimate
 autonumber
+bytea
 consolas
 cynefin
 decisiontree
@@ -22,6 +23,7 @@ licen
 mindmap
 nosniff
 noto
+pglite
 pluv
 pluvaelia
 raci
@@ -30,7 +32,9 @@ segoe
 shiki
 sparticuz
 storymap
+timestamptz
 treemap
 usecase
 valuestream
 vsync
+xact

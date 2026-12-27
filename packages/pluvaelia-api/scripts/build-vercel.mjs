@@ -10,6 +10,7 @@ const root = join(api, '../..');
 const output = join(root, '.vercel/output');
 const site = join(output, 'static');
 const functions = join(output, 'functions/api.func');
+const accounts = join(output, 'functions/account.func');
 /** What Vercel takes at most for one function. */
 const maxFunction = 250 * 1024 * 1024;
 
@@ -61,6 +62,18 @@ await write('functions/api.func/.vc-config.json', {
   maxDuration: 60,
 });
 
+/* ---------- the accounts ---------- */
+
+await mkdir(accounts, { recursive: true });
+await cp(join(root, 'packages/pluvaelia-account/dist/vercel.mjs'), join(accounts, 'vercel.mjs'));
+await write('functions/account.func/.vc-config.json', {
+  runtime: 'nodejs24.x',
+  handler: 'vercel.mjs',
+  launcherType: 'Nodejs',
+  shouldAddHelpers: false,
+  maxDuration: 30,
+});
+
 const seconds = { day: 86_400, year: 31_536_000 };
 await write('config.json', {
   version: 3,
@@ -78,6 +91,7 @@ await write('config.json', {
       headers: { 'Cache-Control': `public, max-age=${seconds.day}` },
       continue: true,
     },
+    { src: '/api/account(?:/.*)?', dest: '/account' },
     { src: '/api/.*', dest: '/api' },
     // The links in a page count from its folder, so the slash at the end matters.
     {

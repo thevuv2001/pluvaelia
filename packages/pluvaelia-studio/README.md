@@ -60,7 +60,7 @@ what is empty, and the build lists it:
 | `law`      | The country whose law the terms follow                                                                                                                 |
 | `profiles` | A list of their pages, such as LinkedIn                                                                                                                |
 
-The texts describe what the software does. When it starts to do more with data, such as accounts or
+The texts describe what the software does. When it starts to do more with data, such as
 analytics, change `src/site/texts.ts` and the date in it.
 
 ## Texts

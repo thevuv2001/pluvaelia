@@ -68,7 +68,7 @@ export const siteTexts: SiteTexts = {
   home: {
     title: 'Pluvaelia: diagrams as code',
     description:
-      'Write a few lines of text and get a clean diagram: UML, BPMN, C4, ER, Gantt, charts and more. Works in the browser, without an account.',
+      'Write a few lines of text and get a clean diagram: UML, BPMN, C4, ER, Gantt, charts and more. Works in the browser, and needs no account.',
     heading: ['Write text,', 'get a diagram.'],
     lead: 'A diagram in Pluvaelia is a few lines of text next to your code or your documents, so it is changed, reviewed and compared like any other text.',
     open: 'Open Pluvaelia Studio',
@@ -140,13 +140,13 @@ export const siteTexts: SiteTexts = {
       {
         title: 'What does it cost?',
         body: [
-          'Nothing. Pluvaelia is open source under the MIT license, so you may use it at work and in products of your own. There is no account.',
+          'Nothing. Pluvaelia is open source under the MIT license, so you may use it at work and in products of your own. You need no account.',
         ],
       },
       {
         title: 'Who can see my diagrams?',
         body: [
-          'Studio and the package draw on your own computer, and nothing is sent. Only when you ask for an image address does the code go to our server. The address holds the whole code, so share it only with people who may read it.',
+          'Studio and the package draw on your own computer. Code goes to our server only when you ask for an image address, or when you sign in to save your diagrams. Saved diagrams are shown to nobody but you. An image address holds the whole code, so share it only with people who may read it.',
         ],
       },
       {
@@ -164,7 +164,7 @@ export const siteTexts: SiteTexts = {
       {
         title: 'Where is my work saved?',
         body: [
-          'In the browser you use. Download it as a .pluv file to keep it elsewhere: it is plain text, so Git shows what has changed.',
+          'In the browser you use, and in your account when you sign in to Studio. Download it as a .pluv file to keep it elsewhere: it is plain text, so Git shows what has changed.',
         ],
       },
       {
@@ -179,12 +179,12 @@ export const siteTexts: SiteTexts = {
     email: 'Email',
     profiles: 'Profiles',
   },
-  dated: 'Last changed on 25 December 2026',
+  dated: 'Last changed on 27 December 2026',
   contents: 'On this page',
   privacy: {
     title: 'Privacy',
     description: 'What Pluvaelia Studio and the Pluvaelia image API do with your data.',
-    lead: 'Pluvaelia Studio draws in your browser. It has no accounts, no advertising, no analytics and no cookies.',
+    lead: 'Pluvaelia Studio draws in your browser. It has no advertising and no analytics. An account is your choice, and only the account uses cookies.',
     table: {
       head: ['Data', 'What it is for', 'How long it is kept'],
       rows: [
@@ -193,6 +193,17 @@ export const siteTexts: SiteTexts = {
           'To open them again; they stay in your browser',
           'Until you clear them',
         ],
+        [
+          'Your account, when you sign in: name, email address and the number Google gives you',
+          'To know you again and show who is signed in',
+          'Until you delete the account',
+        ],
+        [
+          'Diagrams saved in your account, with earlier versions',
+          'To open them again on any device',
+          'Until you delete the diagram or the account',
+        ],
+        ['Sign-in cookie', 'To keep you signed in', '30 days, or until you sign out'],
         [
           'Code sent to the image API',
           'To draw the picture',
@@ -209,7 +220,20 @@ export const siteTexts: SiteTexts = {
       {
         title: 'What stays in your browser',
         body: [
-          'Your diagram, its name and your settings (appearance, panels) are kept in the local storage of your browser. They are not sent to us. Clear the data of this site in your browser to delete them.',
+          'Your diagram, its name and your settings (appearance, panels) are kept in the local storage of your browser. Without an account they are not sent to us. Clear the data of this site in your browser to delete them.',
+        ],
+      },
+      {
+        title: 'What an account keeps',
+        body: [
+          'You can sign in to Pluvaelia Studio with Google. Then we keep:',
+          [
+            'your name, your email address and the number by which Google knows you. We do not get your password or anything else from your Google account.',
+            'the diagrams you write while you are signed in, and the one that is open when you sign in, with their names, times and up to 20 earlier versions of each.',
+            'one cookie that keeps you signed in for up to 30 days. A second one lasts for ten minutes at most, while you sign in.',
+          ],
+          'The data is in a database that our hosting provider or its partner runs for us. We do not show your diagrams to others and do not use them for anything else.',
+          'In Studio you can delete a diagram from its menu in the list, or open the menu of your account and choose Delete account. That deletes the account and all of its diagrams from our database at once. Backups of the database can hold them for a short time longer.',
         ],
       },
       {
@@ -279,7 +303,7 @@ export const siteTexts: SiteTexts = {
       {
         title: 'No warranty',
         body: [
-          'The service is free and is provided as it is. It can change, be interrupted or end. Keep a copy of the diagrams you need: Pluvaelia Studio saves only in your browser.',
+          'The service is free and is provided as it is. It can change, be interrupted or end. Keep a copy of the diagrams you need, also when they are saved in your account.',
           'As far as the law allows, we are not liable for damage from using the service. Nothing here limits liability that the law does not let us limit.',
         ],
       },

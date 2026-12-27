@@ -1,0 +1,21 @@
+{
+  "name": "@pluvaelia/account",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Sign-in and saved diagrams of Pluvaelia Studio.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "tsc --noEmit && node build.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "pg": "^8.20.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.4.0",
+    "@types/node": "^22.19.21",
+    "@types/pg": "^8.15.0",
+    "esbuild": "^0.28.1"
+  }
+}

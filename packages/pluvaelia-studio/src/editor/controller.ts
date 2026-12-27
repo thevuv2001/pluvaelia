@@ -9,6 +9,7 @@ import { drawDiagram, placeDrawing, themeOf, withTheme } from '@/lib/engine';
 import { copyAddress, copyDrawing, downloadPng, downloadSvg, saveBlob } from '@/lib/export';
 import { isExample, isStarter, starterCode } from '@/lib/guides';
 import { keys, read, write } from '@/lib/store';
+import { Cloud } from './cloud';
 
 export type ViewMode = 'code' | 'both' | 'diagram';
 export type RightDock = '' | 'props' | 'theme' | 'help';
@@ -122,6 +123,8 @@ const oneOf = <T extends string>(value: string | null, options: T[], fallback: T
 /** The editor behind the page: the code, its history, and the drawing. The page only shows its state. */
 export class EditorController {
   state: EditorState;
+  /** The account of the person, and the diagrams in it. */
+  readonly cloud = new Cloud(this);
   private listeners = new Set<() => void>();
   private area!: HTMLTextAreaElement;
   private canvas!: HTMLElement;
@@ -261,7 +264,7 @@ export class EditorController {
   }
 
   /** Saves what was typed within the pause before the next drawing. */
-  private keep() {
+  keep() {
     if (!this.timer) return;
     this.stopTimer();
     this.set({ saving: write(keys.code, this.area.value) ? 'saved' : 'failed' });
@@ -793,15 +796,39 @@ export class EditorController {
 
   /** Starts over with a sample of the chosen type, or with a small activity diagram. */
   newFile(code = texts.file.blankCode, kind = '') {
+    return this.startWith(code, '', kind ? texts.file.createdFrom(kind) : texts.file.created);
+  }
+
+  /** In an account the diagram before stays there. Without one, Undo brings it back. */
+  private async startWith(code: string, title: string, done: string) {
+    if (this.cloud.state.account) {
+      if (await this.cloud.startNew(code, title)) toast.success(done);
+      return;
+    }
     this.replaceAll(code);
-    this.setTitle('');
-    this.offerUndo(kind ? texts.file.createdFrom(kind) : texts.file.created);
+    this.setTitle(title);
+    this.offerUndo(done);
+  }
+
+  /** Shows another diagram. The history starts anew, so Undo never leads into the one before. */
+  load(code: string, title: string) {
+    this.stopTimer();
+    this.history.length = 0;
+    this.future.length = 0;
+    this.fitted = false;
+    this.area.value = code;
+    this.area.setSelectionRange(0, 0);
+    this.area.scrollTop = 0;
+    this.setTitle(title);
+    this.paint();
   }
 
   async openFile(file: File) {
-    this.replaceAll((await file.text()).replace(/\r\n/g, '\n'));
-    this.setTitle(file.name.replace(/\.[^.]+$/, ''));
-    this.offerUndo(texts.file.opened(file.name));
+    await this.startWith(
+      (await file.text()).replace(/\r\n/g, '\n'),
+      file.name.replace(/\.[^.]+$/, ''),
+      texts.file.opened(file.name)
+    );
   }
 
   private offerUndo(text: string) {

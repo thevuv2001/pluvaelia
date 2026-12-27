@@ -37,6 +37,8 @@ The code and the engine name a picture together, so a new version of the engine 
 `vercel.json` in the root tells Vercel what to run: `pnpm build:vercel` writes `.vercel/output`, with
 Studio as static files and the API as one function that brings its own Chromium
 (`@sparticuz/chromium`). Import the repository in Vercel and deploy; no other setting is needed.
+Sign-in is a second function, and is on when [its settings](../pluvaelia-account/README.md#settings)
+are there.
 
 - The first request after a quiet time unpacks Chromium and takes some seconds. Pictures that the CDN
   has are not affected.

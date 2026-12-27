@@ -269,10 +269,10 @@
     <main id="content" class="mx-auto w-full max-w-6xl px-4 py-10 lg:px-8 lg:py-16">
       <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">Privacy</h1>
       <p class="mt-4 max-w-2xl text-lg leading-relaxed text-muted-foreground">
-        Pluvaelia Studio draws in your browser. It has no accounts, no advertising, no analytics and
-        no cookies.
+        Pluvaelia Studio draws in your browser. It has no advertising and no analytics. An account
+        is your choice, and only the account uses cookies.
       </p>
-      <p class="mt-3 text-sm text-muted-foreground">Last changed on 25 December 2026</p>
+      <p class="mt-3 text-sm text-muted-foreground">Last changed on 27 December 2026</p>
       <div class="mt-12 grid gap-10 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-14">
         <nav aria-label="On this page" class="self-start lg:sticky lg:top-24">
           <h2 class="text-sm font-semibold">On this page</h2>
@@ -282,6 +282,13 @@
                 href="#what-stays-in-your-browser"
                 class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
                 >What stays in your browser</a
+              >
+            </li>
+            <li>
+              <a
+                href="#what-an-account-keeps"
+                class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
+                >What an account keeps</a
               >
             </li>
             <li>
@@ -347,6 +354,30 @@
                   <td class="px-4 py-2.5 leading-relaxed">Until you clear them</td>
                 </tr>
                 <tr class="border-t align-top">
+                  <td class="px-4 py-2.5 leading-relaxed">
+                    Your account, when you sign in: name, email address and the number Google gives
+                    you
+                  </td>
+                  <td class="px-4 py-2.5 leading-relaxed">
+                    To know you again and show who is signed in
+                  </td>
+                  <td class="px-4 py-2.5 leading-relaxed">Until you delete the account</td>
+                </tr>
+                <tr class="border-t align-top">
+                  <td class="px-4 py-2.5 leading-relaxed">
+                    Diagrams saved in your account, with earlier versions
+                  </td>
+                  <td class="px-4 py-2.5 leading-relaxed">To open them again on any device</td>
+                  <td class="px-4 py-2.5 leading-relaxed">
+                    Until you delete the diagram or the account
+                  </td>
+                </tr>
+                <tr class="border-t align-top">
+                  <td class="px-4 py-2.5 leading-relaxed">Sign-in cookie</td>
+                  <td class="px-4 py-2.5 leading-relaxed">To keep you signed in</td>
+                  <td class="px-4 py-2.5 leading-relaxed">30 days, or until you sign out</td>
+                </tr>
+                <tr class="border-t align-top">
                   <td class="px-4 py-2.5 leading-relaxed">Code sent to the image API</td>
                   <td class="px-4 py-2.5 leading-relaxed">To draw the picture</td>
                   <td class="px-4 py-2.5 leading-relaxed">
@@ -370,8 +401,38 @@
             <div class="mt-2 space-y-3 leading-relaxed text-muted-foreground">
               <p>
                 Your diagram, its name and your settings (appearance, panels) are kept in the local
-                storage of your browser. They are not sent to us. Clear the data of this site in
-                your browser to delete them.
+                storage of your browser. Without an account they are not sent to us. Clear the data
+                of this site in your browser to delete them.
+              </p>
+            </div>
+          </section>
+          <section id="what-an-account-keeps" class="scroll-mt-24">
+            <h2 class="text-lg font-semibold tracking-tight">What an account keeps</h2>
+            <div class="mt-2 space-y-3 leading-relaxed text-muted-foreground">
+              <p>You can sign in to Pluvaelia Studio with Google. Then we keep:</p>
+              <ul class="list-disc space-y-2 pl-5">
+                <li>
+                  your name, your email address and the number by which Google knows you. We do not
+                  get your password or anything else from your Google account.
+                </li>
+                <li>
+                  the diagrams you write while you are signed in, and the one that is open when you
+                  sign in, with their names, times and up to 20 earlier versions of each.
+                </li>
+                <li>
+                  one cookie that keeps you signed in for up to 30 days. A second one lasts for ten
+                  minutes at most, while you sign in.
+                </li>
+              </ul>
+              <p>
+                The data is in a database that our hosting provider or its partner runs for us. We
+                do not show your diagrams to others and do not use them for anything else.
+              </p>
+              <p>
+                In Studio you can delete a diagram from its menu in the list, or open the menu of
+                your account and choose Delete account. That deletes the account and all of its
+                diagrams from our database at once. Backups of the database can hold them for a
+                short time longer.
               </p>
             </div>
           </section>

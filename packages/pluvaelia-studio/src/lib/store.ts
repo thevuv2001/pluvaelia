@@ -13,6 +13,8 @@ export const keys = {
   dockRight: 'pluvaelia-studio-dock-right',
   example: 'pluvaelia-studio-example',
   svg: 'pluvaelia-studio-svg-3',
+  saved: 'pluvaelia-studio-saved',
+  diagrams: 'pluvaelia-studio-diagrams',
 } as const;
 
 export const read = (key: string) => localStorage.getItem(key);

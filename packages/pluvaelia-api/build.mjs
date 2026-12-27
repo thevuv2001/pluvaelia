@@ -33,7 +33,7 @@ const service = await build({
   platform: 'node',
   format: 'esm',
   target: 'node22',
-  external: ['playwright-core', '@sparticuz/chromium'],
+  external: ['playwright-core', '@sparticuz/chromium', 'pg-native'],
   define: { PLUVAELIA_ENGINE: JSON.stringify(engine) },
   // Ajv is CommonJS and asks for its parts with require().
   banner: {

@@ -53,6 +53,8 @@ import { Glyph, Hint, Tool, ToolToggle } from '@/shell/glyph';
 import { LookSwitch } from '@/shell/look-switch';
 import { ThemeSwatches } from '@/shell/theme-swatches';
 import type { Ability, ViewMode } from './controller';
+import { AccountTools } from './account-menu';
+import { useCloudState } from './cloud';
 import { marks, useEditor, useEditorState, whyOff } from './controller';
 
 const Group = ({ label, children }: { label: string; children: ReactNode }) => (
@@ -228,7 +230,7 @@ function NewMenu() {
   const { file, groups } = texts;
   const open = (id: string) => {
     const guide = guideById(id)!;
-    editor.newFile(guide.sections[0].code, guide.title);
+    void editor.newFile(guide.sections[0].code, guide.title);
   };
   return (
     <DropdownMenu>
@@ -237,7 +239,7 @@ function NewMenu() {
         <ChevronDownIcon className="text-muted-foreground" />
       </DropdownMenuTrigger>
       <DropdownMenuContent className="w-60" finalFocus={editor.focusCode}>
-        <DropdownMenuItem onClick={() => editor.newFile()}>
+        <DropdownMenuItem onClick={() => void editor.newFile()}>
           <Glyph name="file" /> {file.blank}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
@@ -702,6 +704,8 @@ function SaveState() {
   const editor = useEditor();
   const { saving: t } = texts;
   const saving = useEditorState((state) => state.saving);
+  const account = useCloudState((state) => state.account);
+  const sending = useCloudState((state) => state.saving);
   if (saving === 'failed') {
     return (
       <Button
@@ -716,15 +720,22 @@ function SaveState() {
       </Button>
     );
   }
-  const busy = saving === 'saving';
-  const text = busy ? t.busy : t.done;
+  const busy = saving === 'saving' || Boolean(account && sending === 'saving');
+  const late = Boolean(account && sending === 'failed');
+  const text = busy ? t.busy : late ? t.late : t.done;
   return (
-    <Hint text={t.note}>
+    <Hint text={late ? t.lateNote : account ? t.accountNote : t.note}>
       <span
         tabIndex={0}
         className="ml-2 flex shrink-0 max-sm:ml-auto items-center gap-1.5 rounded-md px-1.5 py-1 text-xs text-muted-foreground outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
       >
-        {busy ? <Spinner className="size-3.5" /> : <CircleCheckIcon className="size-3.5" />}
+        {busy ? (
+          <Spinner className="size-3.5" />
+        ) : late ? (
+          <TriangleAlertIcon className="size-3.5" />
+        ) : (
+          <CircleCheckIcon className="size-3.5" />
+        )}
         <span className="max-md:sr-only">{text}</span>
       </span>
     </Hint>
@@ -758,6 +769,7 @@ export function Toolbar() {
         </div>
         <DiagramName />
         <div className="flex items-center gap-2 sm:row-span-2">
+          <AccountTools />
           <LookSwitch />
           <Hint text={label} side="left">
             <Button

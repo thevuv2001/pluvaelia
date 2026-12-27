@@ -3,6 +3,11 @@
 What people who use Pluvaelia will notice, newest first. The form follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## Unreleased
+
+- Studio can keep every diagram in an account. Sign in with Google, and the list on the left opens
+  each of them again, on any device, with earlier versions. Without an account Studio works as before.
+
 ## 0.1.1 - 2026-12-25
 
 - Large diagrams are drawn much faster. 1,500 classes take about 2 seconds instead of 15, and a Gantt

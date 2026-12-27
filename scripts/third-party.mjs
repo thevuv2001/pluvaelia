@@ -56,11 +56,19 @@ export function licenseText(files, options = {}) {
   const parts = [...packages.entries()]
     .sort(([a], [b]) => (a < b ? -1 : 1))
     .map(([title, { folder, license }]) => {
-      const name = readdirSync(folder).find((entry) => /^licen[cs]e/i.test(entry));
-      if (!name) {
+      const names = readdirSync(folder);
+      const name = names.find((entry) => /^licen[cs]e/i.test(entry));
+      if (name) return { title, license, text: readFileSync(join(folder, name), 'utf8') };
+      // Some packages have it at the end of their README only.
+      const readme = names.find((entry) => /^readme/i.test(entry));
+      const [, text] =
+        /^#+ licen[cs]e\s+([^]+)$/im.exec(
+          readme ? readFileSync(join(folder, readme), 'utf8') : ''
+        ) ?? [];
+      if (!text?.includes('Copyright')) {
         throw new Error(`${title} has no license file, so its license has to be added by hand`);
       }
-      return { title, license, text: readFileSync(join(folder, name), 'utf8') };
+      return { title, license, text };
     });
   for (const { name, license, file } of copied) {
     if (options.copied?.includes(name)) {

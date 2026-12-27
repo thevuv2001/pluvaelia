@@ -39,6 +39,7 @@ import {
   zoomMax,
   zoomMin,
 } from './controller';
+import { DiagramsPanel } from './diagrams-panel';
 import { Dock } from './docks';
 import { Toolbar, views } from './toolbar';
 
@@ -459,6 +460,7 @@ function Workbench() {
   );
   return (
     <div className="flex min-h-0 flex-1 gap-2 p-2">
+      <DiagramsPanel sheet={sheet} />
       <ResizablePanelGroup
         orientation={sheet ? 'vertical' : 'horizontal'}
         // The library sets the size of a panel in its style, so a panel left alone needs "!" to grow.
@@ -500,11 +502,17 @@ function ExampleDialog() {
   useEffect(() => {
     const next = takeExample();
     if (!next) return;
-    if (editor.hasWork) setExample(next);
-    else editor.newFile(next.code, next.title);
+    if (!editor.hasWork) void editor.newFile(next.code, next.title);
+    else {
+      // In an account the diagram that is open stays there, so there is nothing to ask.
+      void editor.cloud.ready.then(() => {
+        if (editor.cloud.state.account) void editor.newFile(next.code, next.title);
+        else setExample(next);
+      });
+    }
   }, [editor]);
   const open = () => {
-    editor.newFile(example!.code, example!.title);
+    void editor.newFile(example!.code, example!.title);
     setExample(undefined);
   };
   return (
@@ -538,6 +546,7 @@ function ExampleDialog() {
 
 export function EditorPage() {
   const [editor] = useState(() => new EditorController());
+  useEffect(() => editor.cloud.start(), [editor]);
   useEffect(() => {
     /* Ctrl+S keeps the diagram as a file, wherever the caret is, instead of saving the web page. */
     const save = (event: KeyboardEvent) => {
