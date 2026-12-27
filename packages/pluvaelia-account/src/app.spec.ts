@@ -1,7 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { PGlite } from '@electric-sql/pglite';
 import type { AddressInfo } from 'node:net';
-import { createServer } from 'node:http';
+import type { IncomingHttpHeaders } from 'node:http';
+import { createServer, get } from 'node:http';
 import { createAccounts } from './app.js';
 import type { Database } from './database.js';
 import { limits } from './diagrams.js';
@@ -100,6 +101,19 @@ describe('sign-in', () => {
     const { end, cookie } = await signIn('ann', change);
     expect(end.headers.get('location')).toBe('/studio/#sign-in-failed');
     expect(cookie).toBe('');
+  });
+
+  it('brings the person back to the domain they came from, with cookies for HTTPS only', async () => {
+    const headers = await new Promise<IncomingHttpHeaders>((done) => {
+      get(`${site}/api/account/sign-in`, { headers: { host: 'www.example.com' } }, (response) => {
+        response.resume();
+        done(response.headers);
+      });
+    });
+    expect(new URL(headers.location!).searchParams.get('redirect_uri')).toBe(
+      'https://www.example.com/api/account/callback'
+    );
+    expect(headers['set-cookie']![0]).toMatch(/^__Host-pluvaelia-sign-in=.*; Path=\/; .*; Secure$/);
   });
 
   it('refuses a sign-in that another browser started', async () => {
