@@ -16,6 +16,8 @@ const written = [
   '.claude/',
   'local/',
   'demos/studio/',
+  // A tool of its own, outside the workspace
+  'ai-test/',
   // Copied from ReUI, and kept as they come
   'packages/pluvaelia-studio/src/components/',
 ];

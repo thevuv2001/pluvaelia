@@ -1,0 +1,15 @@
+{
+  "name": "pluvaelia-ai-test",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/run.mjs --bundle --platform=node --format=esm --loader:.md=text --outfile=dist/thu-ai.mjs --banner:js=\"import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);\"",
+    "check": "node dist/thu-ai.mjs --check"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.1"
+  }
+}

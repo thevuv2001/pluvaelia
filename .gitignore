@@ -23,3 +23,6 @@ local/
 /.claude/
 /.mcp.json
 /.playwright-mcp/
+
+# Results of the AI test
+ai-test/ket-qua/
