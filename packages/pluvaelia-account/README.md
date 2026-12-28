@@ -33,8 +33,8 @@ Deleting the account deletes all of it. The limits are in [`src/diagrams.ts`](./
 
 [`src/ai.ts`](./src/ai.ts) sends the message, the open diagram and the guide of the AI skill to Gemini.
 The engine reads the answer before anybody sees it. When it cannot be drawn, its errors go back to the
-AI, two times at most. One person can send 15 messages in a minute and the whole site 60, which the
-first paid tier of Gemini can read. On the free plan Google refuses some of them sooner. When Google says that its limit for the day is reached, Studio says so. These limits, and the countries where Google does not allow its free
+AI, two times at most. One person can send 4 messages in a minute and the whole site 7, which is what
+the free plan reads. When Google says that its limit for the day is reached, Studio says so. These limits, and the countries where Google does not allow its free
 plan, are in [`src/chat.ts`](./src/chat.ts).
 
 ## How a change is saved

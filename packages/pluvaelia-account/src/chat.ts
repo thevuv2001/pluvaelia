@@ -5,12 +5,12 @@ import { Failure } from './failure.js';
 
 export const chatLimits = {
   /** Messages for one person in a minute, so that nobody takes the turns of all others. */
-  person: 15,
+  person: 4,
   /**
-   * Messages for everybody in a minute. The first paid tier of Gemini reads 4 million tokens in a
-   * minute, and a message has about 30,000, or twice and three times that when the AI has to try again.
+   * Messages for everybody in a minute. The free plan reads 250,000 tokens in a minute, and the guide
+   * alone has about 30,000. It also has a limit for the day, which Google tells us when it is reached.
    */
-  everybody: 60,
+  everybody: 7,
   words: 2000,
   item: 200,
   code: 30_000,
