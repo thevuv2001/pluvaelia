@@ -216,7 +216,7 @@ export const texts = {
       ai_failed: 'The AI did not answer. Try again.',
       not_drawn: 'The AI wrote something that cannot be drawn. Say it in another way, or in parts.',
       too_fast: 'That was a lot of messages in one minute. Wait a moment and send it again.',
-      ai_used_up: 'The free AI has reached its limit for today. Try again tomorrow.',
+      ai_used_up: 'The AI has reached its limit for today. Try again tomorrow.',
       not_in_this_country: 'Drawing with AI is not available in your country.',
       too_large: 'This diagram is too long for the AI. Change it in the Code tab.',
       account_full: 'Your account is full. Delete a diagram to go on.',
