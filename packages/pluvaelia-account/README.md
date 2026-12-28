@@ -11,7 +11,7 @@ it: when a setting below is missing, it shows no sign-in and keeps the diagram i
 | `GOOGLE_CLIENT_ID`     | An OAuth client of the type "Web application" in Google Cloud           |
 | `GOOGLE_CLIENT_SECRET` | The secret of that client                                               |
 | `GEMINI_API_KEY`       | A key from Google AI Studio. Without it nobody can draw with AI         |
-| `PLUVAELIA_AI_MODEL`   | Another Gemini model than `gemini-3.5-flash-lite`                       |
+| `PLUVAELIA_AI_MODEL`   | Other Gemini models than `gemini-3.5-flash-lite, gemini-3.1-flash-lite` |
 
 The tables are made at the first request. In Google Cloud, add the address of each site as an
 authorized redirect URI: `https://<your site>/api/account/callback`, and
@@ -34,7 +34,8 @@ Deleting the account deletes all of it. The limits are in [`src/diagrams.ts`](./
 [`src/ai.ts`](./src/ai.ts) sends the message, the open diagram and the guide of the AI skill to Gemini.
 The engine reads the answer before anybody sees it. When it cannot be drawn, its errors go back to the
 AI, two times at most. One person can send 4 messages in a minute and the whole site 7, which is what
-the free plan reads. When Google says that its limit for the day is reached, Studio says so. These limits, and the countries where Google does not allow its free
+the free plan reads. When Google says that its limit for the day is reached, the next model goes on, and
+after the last one Studio says so. These limits, and the countries where Google does not allow its free
 plan, are in [`src/chat.ts`](./src/chat.ts).
 
 ## How a change is saved

@@ -1,3 +1,6 @@
+/** Google counts the requests of a day for each model, so the second one goes on when the first is used up. */
+const models = 'gemini-3.5-flash-lite, gemini-3.1-flash-lite';
+
 export interface AccountConfig {
   databaseUrl: string;
   googleId: string;
@@ -8,7 +11,8 @@ export interface AccountConfig {
 export function readAiConfig(env = process.env) {
   const { GEMINI_API_KEY, PLUVAELIA_AI_MODEL } = env;
   if (!GEMINI_API_KEY) return undefined;
-  return { key: GEMINI_API_KEY, model: PLUVAELIA_AI_MODEL || 'gemini-3.5-flash-lite' };
+  const names = (PLUVAELIA_AI_MODEL || models).split(',').map((name) => name.trim());
+  return { key: GEMINI_API_KEY, models: names.filter(Boolean) };
 }
 
 /** The settings, or nothing when one is missing: Studio then works without accounts. */

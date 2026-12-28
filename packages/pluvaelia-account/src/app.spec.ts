@@ -12,7 +12,7 @@ import { limits } from './diagrams.js';
 const config = { databaseUrl: '', googleId: 'client', googleSecret: 'secret' };
 const google = vi.fn<typeof fetch>();
 const gemini = vi.fn<typeof fetch>();
-const ask = askGemini({ key: 'k', model: 'm', guide: 'the guide', fetcher: gemini });
+const ask = askGemini({ key: 'k', models: ['m', 'spare'], guide: 'the guide', fetcher: gemini });
 const postgres = new PGlite();
 const database: Database = { query: (text, values) => postgres.query(text, values) };
 const accounts = createAccounts({ config, database, ask, fetcher: google });
@@ -327,7 +327,24 @@ describe('chat', () => {
     expect((await say('draw')).status).toBe(200);
     refuse('');
     expect((await say('draw')).body.code).toBe('ai_busy');
-    refuse('{"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}');
+  });
+
+  it('goes on with the next model when the day of the first one is used up', async () => {
+    const { say } = await start('spare');
+    const useUp = () =>
+      gemini.mockResolvedValueOnce(
+        new Response('{"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}', {
+          status: 429,
+        })
+      );
+    useUp();
+    says(block(good));
+    expect((await say('draw')).status).toBe(200);
+    const asked = gemini.mock.calls.slice(-2).map(([address]) => address as string);
+    expect(asked[0]).toContain('/models/m:');
+    expect(asked[1]).toContain('/models/spare:');
+    useUp();
+    useUp();
     expect((await say('draw')).body.code).toBe('ai_used_up');
   });
 

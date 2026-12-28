@@ -49,7 +49,7 @@ function textOf({ words, code, item, before }: Question) {
 
 interface Content {
   role: string;
-  parts: { text?: string; thought?: boolean }[];
+  parts: { text?: string; thought?: boolean; thoughtSignature?: string }[];
 }
 interface Reply {
   candidates?: { content?: Content; finishReason?: string }[];
@@ -57,17 +57,22 @@ interface Reply {
 
 interface Settings {
   key: string;
-  model: string;
+  /** The first one answers; the next ones when Google's limit for the day is reached. */
+  models: string[];
   /** The guide to the syntax that AI assistants get. */
   guide: string;
   fetcher?: typeof fetch;
 }
 
 /** Asks Gemini. The engine reads each answer, and its errors go back until the code can be drawn. */
-export function askGemini({ key, model, guide, fetcher = fetch }: Settings): Ask {
-  const address = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
-
-  async function send(contents: Content[], signal: AbortSignal, mayWait = true): Promise<Content> {
+export function askGemini({ key, models, guide, fetcher = fetch }: Settings): Ask {
+  async function send(
+    model: string,
+    contents: Content[],
+    signal: AbortSignal,
+    mayWait = true
+  ): Promise<Content> {
+    const address = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
     let response: Response;
     try {
       response = await fetcher(address, {
@@ -86,14 +91,14 @@ export function askGemini({ key, model, guide, fetcher = fetch }: Settings): Ask
     }
     if (!response.ok) {
       const reason = await response.text();
-      console.error('AI: status', response.status, reason.slice(0, 500));
+      console.error('AI:', model, 'status', response.status, reason.slice(0, 500));
       if (response.status === 429) {
         // The names of the limits that are used up, such as GenerateRequestsPerDayPerProject…
         if (/PerDay/i.test(reason)) throw new Failure('ai_used_up');
         const seconds = Number(/"retryDelay":\s*"([\d.]+)s"/.exec(reason)?.[1] ?? Infinity);
         if (mayWait && seconds <= longestPause) {
           await new Promise((done) => setTimeout(done, seconds * 1000));
-          return send(contents, signal, false);
+          return send(model, contents, signal, false);
         }
       }
       throw new Failure([429, 503].includes(response.status) ? 'ai_busy' : 'ai_failed');
@@ -109,9 +114,26 @@ export function askGemini({ key, model, guide, fetcher = fetch }: Settings): Ask
 
   return async (question) => {
     const signal = AbortSignal.timeout(longestWait);
+    let [model, ...others] = models;
+    const next = async (contents: Content[]): Promise<Content> => {
+      try {
+        return await send(model, contents, signal);
+      } catch (error) {
+        const isUsedUp = error instanceof Failure && error.code === 'ai_used_up';
+        if (!isUsedUp || !others.length) throw error;
+        [model, ...others] = others;
+        // What one model thought means nothing to another one.
+        for (const content of contents) {
+          content.parts = content.parts.flatMap(({ text, thought }) =>
+            text && !thought ? [{ text }] : []
+          );
+        }
+        return next(contents);
+      }
+    };
     const contents: Content[] = [{ role: 'user', parts: [{ text: textOf(question) }] }];
     for (let turn = 1; turn <= tries; turn += 1) {
-      const content = await send(contents, signal);
+      const content = await next(contents);
       const text = content.parts.map((part) => (part.thought ? '' : (part.text ?? ''))).join('');
       const [, block] = /```\w*\r?\n([^]*?)```/.exec(text) ?? [];
       const words = text.split('```')[0].trim().slice(0, 2000);
