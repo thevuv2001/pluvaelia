@@ -146,6 +146,12 @@ const stemOf = (title: string) =>
 /** What stands there before anybody has drawn: the chat asks what to draw, the code shows a sample. */
 const firstCode = (pane: Pane) => (pane === 'chat' ? '' : starterCode());
 
+const isInside = (box: DOMRect, outer: DOMRect) =>
+  box.left >= outer.left - 1 &&
+  box.top >= outer.top - 1 &&
+  box.right <= outer.right + 1 &&
+  box.bottom <= outer.bottom + 1;
+
 /** The editor behind the page: the code, its history, and the drawing. The page only shows its state. */
 export class EditorController {
   state: EditorState;
@@ -847,6 +853,7 @@ export class EditorController {
     const from = this.stage.getBoundingClientRect();
     const { scale } = this.state;
     const rings: Ring[] = [];
+    const boxes = new Map<number, DOMRect[]>();
     for (const node of this.body.querySelectorAll('g[data-line]')) {
       const at = Number(node.getAttribute('data-line'));
       const kind =
@@ -856,6 +863,10 @@ export class EditorController {
       if (!kind) continue;
       const box = node.getBoundingClientRect();
       if (!box.width && !box.height) continue;
+      // The name of a frame is drawn apart from its lines, but both are one thing.
+      const same = boxes.get(at) ?? [];
+      if (same.some((outer) => isInside(box, outer))) continue;
+      boxes.set(at, [...same, box]);
       rings.push({
         kind,
         x: (box.left - from.left) / scale,

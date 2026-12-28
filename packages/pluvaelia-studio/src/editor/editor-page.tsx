@@ -402,7 +402,10 @@ function RingFrame({ ring: { kind, x, y, width, height }, named }: { ring: Ring;
 /** More names than this would cover the drawing, so the frames then stand alone. */
 const mostNames = 3;
 
-/** Lets a person keep what the AI has just done, or take it back. Below the drawing, not over it. */
+/**
+ * Lets a person keep what the AI has just done, or take it back. On an earlier version it says so, and
+ * leads back to the latest one. It stands below the drawing, not over it.
+ */
 function Review() {
   const editor = useEditor();
   const { chat } = editor;
@@ -413,13 +416,25 @@ function Review() {
   const shown = useChatState((state) => state.shown);
   const versions = useMemo(() => versionsOf(messages), [messages]);
   const open = useEditorState((state) => openVersion(versions, state.code, shown));
-  if (!marks) return null;
+  const bar = 'flex shrink-0 items-center gap-1.5 border-t p-2 pl-3 text-sm';
+  if (!marks) {
+    if (open < 0 || open === versions.length - 1) return null;
+    return (
+      <div role="status" className={bar}>
+        <span className="text-muted-foreground">{t.onEarlier(open + 1)}</span>
+        <Button
+          variant="outline"
+          size="sm"
+          className="ml-auto"
+          onClick={() => chat.show(versions.length - 1)}
+        >
+          {t.latest}
+        </Button>
+      </div>
+    );
+  }
   return (
-    <div
-      role="group"
-      aria-label={t.review}
-      className="flex shrink-0 items-center gap-1.5 border-t p-2 pl-3 text-sm"
-    >
+    <div role="group" aria-label={t.review} className={bar}>
       <span className="text-muted-foreground tabular-nums">{t.marks(marks)}</span>
       <Hint text={hidden ? t.showMarks : t.hideMarks} side="top">
         <Button

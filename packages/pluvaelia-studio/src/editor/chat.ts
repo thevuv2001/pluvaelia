@@ -184,7 +184,7 @@ export class Chat {
       if (answer.diagram) {
         this.cloud.take(answer.diagram, saved.code);
         // Untouched while the AI was drawing, so nothing of the person's is written over.
-        if (isOpen && before === saved.code) this.showCode(answer.diagram.code);
+        if (isOpen && before === saved.code) this.showAnswer(answer.diagram.code);
       } else if (drawn && isOpen) toast.info(texts.chat.notShown, { duration: 10_000 });
     } catch (error) {
       const reason = error instanceof AccountError ? error.code : '';
@@ -219,17 +219,21 @@ export class Chat {
 
   /* ---------- versions ---------- */
 
+  /** Makes a version the open diagram. Its changes are not news any more, so nothing is marked. */
   show(index: number) {
     const version = versionsOf(this.state.messages).at(index);
-    if (version) this.showCode(version.code, version.message);
+    if (!version) return;
+    this.set({ shown: version.message });
+    this.editor.show(version.code);
+    this.editor.markNew([], []);
   }
 
-  /** Opens a version, and marks in the drawing what the AI changed in it. */
-  private showCode(code: string, shown = '') {
-    this.set({ shown });
+  /** Opens what the AI has just drawn, and marks what it changed. */
+  private showAnswer(code: string) {
+    this.set({ shown: '' });
     this.editor.show(code);
     const versions = versionsOf(this.state.messages);
-    const at = openVersion(versions, code, shown);
+    const at = openVersion(versions, code);
     const changes = at > 0 ? changesIn(versions[at - 1].code, code) : undefined;
     this.editor.markNew(changes?.added ?? [], changes?.changed ?? []);
   }

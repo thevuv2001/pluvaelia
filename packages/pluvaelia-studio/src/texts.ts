@@ -196,6 +196,8 @@ export const texts = {
     version: (number: number) => `Version ${number}`,
     versionOf: (number: number, count: number) => `Version ${number} of ${count}`,
     byHand: 'Changed by hand',
+    onEarlier: (number: number) => `You are on version ${number}. Your next change starts from it.`,
+    latest: 'Go to the latest',
     previous: 'Earlier version',
     next: 'Later version',
     show: 'Show',

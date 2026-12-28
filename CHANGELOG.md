@@ -10,7 +10,8 @@ What people who use Pluvaelia will notice, newest first. The form follows
 - Studio can draw from plain words. The new Chat tab, beside Code, asks an AI to draw a diagram or to
   change it, and marks what is new. Click an item to change only that one, and go back to any version.
   It needs an account, and works once the site has a key for the AI. Below the drawing you keep or undo
-  what the AI did, and can hide its marks.
+  what the AI did, and can hide its marks. On an earlier version Studio says so, and
+  leads back to the latest one.
 - Studio opens and downloads `.pluv` files from the list on the left too, and has a Settings window.
 - In a sequence diagram the lines of a frame go across the bars unbroken, and its name and conditions
   no longer cover them.
