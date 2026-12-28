@@ -4,10 +4,13 @@ import { diagramsOf } from './diagrams.js';
 import { Failure } from './failure.js';
 
 export const chatLimits = {
-  /** Messages for one person in a day, by the clock of UTC. */
-  person: 10,
-  /** Messages for everybody in a day, so that the free plan of the AI is enough. */
-  everybody: 200,
+  /** Messages for one person in a minute, so that nobody takes the turns of all others. */
+  person: 4,
+  /**
+   * Messages for everybody in a minute. The free plan reads 250,000 tokens in a minute, and the guide
+   * alone has about 30,000. It also has a limit for the day, which Google tells us when it is reached.
+   */
+  everybody: 7,
   words: 2000,
   item: 200,
   code: 30_000,
@@ -59,53 +62,26 @@ export function chatOf(database: Database, account: string) {
     return rows;
   }
 
-  async function left() {
-    const { rows } = await query<{ count: number }>(
-      `select count from ai_use where account_id = $1 and day = (now() at time zone 'utc')::date`,
-      [account]
-    );
-    return Math.max(0, chatLimits.person - (rows.at(0)?.count ?? 0));
-  }
-
-  /** Takes one message off the day of the person, before the AI is asked. */
+  /** Counts the message, unless there were too many in the last minute. */
   async function take() {
-    const { rows: all } = await query<{ sum: string }>(
-      `select coalesce(sum(count), 0) as sum from ai_use
-       where day = (now() at time zone 'utc')::date`
-    );
-    if (Number(all[0].sum) >= chatLimits.everybody) throw new Failure('ai_busy');
-    const { rows } = await query(
-      `insert into ai_use (account_id, day, count)
-       values ($1, (now() at time zone 'utc')::date, 1)
-       on conflict (account_id, day) do update set count = ai_use.count + 1
-       where ai_use.count < $2 returning count`,
-      [account, chatLimits.person]
-    );
-    if (!rows.length) throw new Failure('no_messages_left');
-  }
-
-  const giveBack = () =>
-    query(
-      `update ai_use set count = count - 1
-       where account_id = $1 and day = (now() at time zone 'utc')::date and count > 0`,
+    const { rows } = await query<{ person: number; everybody: number }>(
+      `select count(*) filter (where account_id = $1)::int as person, count(*)::int as everybody
+       from ai_call where called_at > now() - interval '1 minute'`,
       [account]
     );
+    if (rows[0].person >= chatLimits.person) throw new Failure('too_fast');
+    if (rows[0].everybody >= chatLimits.everybody) throw new Failure('ai_busy');
+    await query(`delete from ai_call where called_at < now() - interval '1 hour'`);
+    await query('insert into ai_call (account_id) values ($1)', [account]);
+  }
 
   return {
     messages,
-    left,
 
     async send(id: string, { words, item, code, revision }: Request, ask: Ask) {
       const earlier = await messages(id);
       await take();
-      let answer;
-      try {
-        answer = await ask({ words, item, code, before: earlier.slice(-chatLimits.before) });
-      } catch (error) {
-        // Nobody pays for a fault of the AI. An answer that cannot be drawn was still an answer.
-        if (!(error instanceof Failure && error.code === 'not_drawn')) await giveBack();
-        throw error;
-      }
+      const answer = await ask({ words, item, code, before: earlier.slice(-chatLimits.before) });
       const last = earlier.findLast((message) => message.code !== null)?.code ?? '';
       // What the person wrote by hand since then becomes a version too, so Undo can lead to it.
       const byHand = code.trim() && code !== last ? code : null;
@@ -132,7 +108,7 @@ export function chatOf(database: Database, account: string) {
           if (!(error instanceof Failure)) throw error;
         }
       }
-      return { messages: rows, diagram, left: await left() };
+      return { messages: rows, diagram };
     },
   };
 }

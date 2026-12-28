@@ -7,11 +7,12 @@ const statuses = {
   too_many: 409,
   account_full: 409,
   too_large: 413,
-  no_messages_left: 429,
+  too_fast: 429,
   not_drawn: 422,
   not_in_this_country: 451,
   ai_failed: 502,
   ai_busy: 503,
+  ai_used_up: 503,
   unavailable: 503,
 } as const;
 

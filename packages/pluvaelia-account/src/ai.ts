@@ -32,6 +32,8 @@ const unchanged = `This is the same diagram as before, so nothing has changed. M
 const tries = 3;
 /** For all tries together; the function itself may run for a minute. */
 const longestWait = 50_000;
+/** Seconds to wait for a new minute at Google before giving up. */
+const longestPause = 20;
 
 function textOf({ words, code, item, before }: Question) {
   const parts: string[] = [];
@@ -65,7 +67,7 @@ interface Settings {
 export function askGemini({ key, model, guide, fetcher = fetch }: Settings): Ask {
   const address = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 
-  async function send(contents: Content[], signal: AbortSignal) {
+  async function send(contents: Content[], signal: AbortSignal, mayWait = true): Promise<Content> {
     let response: Response;
     try {
       response = await fetcher(address, {
@@ -83,7 +85,17 @@ export function askGemini({ key, model, guide, fetcher = fetch }: Settings): Ask
       throw new Failure('ai_failed');
     }
     if (!response.ok) {
-      console.error('AI: status', response.status);
+      const reason = await response.text();
+      console.error('AI: status', response.status, reason.slice(0, 500));
+      if (response.status === 429) {
+        // The names of the limits that are used up, such as GenerateRequestsPerDayPerProject…
+        if (/PerDay/i.test(reason)) throw new Failure('ai_used_up');
+        const seconds = Number(/"retryDelay":\s*"([\d.]+)s"/.exec(reason)?.[1] ?? Infinity);
+        if (mayWait && seconds <= longestPause) {
+          await new Promise((done) => setTimeout(done, seconds * 1000));
+          return send(contents, signal, false);
+        }
+      }
       throw new Failure([429, 503].includes(response.status) ? 'ai_busy' : 'ai_failed');
     }
     const { candidates } = (await response.json()) as Reply;

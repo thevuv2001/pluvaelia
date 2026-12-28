@@ -55,6 +55,7 @@ import { ThemeSwatches } from '@/shell/theme-swatches';
 import type { Ability, ViewMode } from './controller';
 import { AccountTools } from './account-menu';
 import { nameOf, useCloudState } from './cloud';
+import { useFilePicker } from './file-picker';
 import { marks, useEditor, useEditorState, whyOff } from './controller';
 
 const Group = ({ label, children }: { label: string; children: ReactNode }) => (
@@ -275,18 +276,12 @@ function NewMenu() {
 function FileTools() {
   const editor = useEditor();
   const { file: t, name, tabs: names } = texts;
-  const picker = useRef<HTMLInputElement>(null);
+  const { field, pick } = useFilePicker();
   return (
     <>
       <Group label={names.file}>
         <NewMenu />
-        <Tool
-          icon="open"
-          label={t.open}
-          tip={t.openTip}
-          text
-          onClick={() => picker.current?.click()}
-        />
+        <Tool icon="open" label={t.open} tip={t.openTip} text onClick={pick} />
         <Tool
           icon="save"
           label={t.save}
@@ -301,17 +296,7 @@ function FileTools() {
           text
           onClick={() => document.getElementById(nameField)?.focus()}
         />
-        <input
-          ref={picker}
-          type="file"
-          accept=".pluv,.txt,.md"
-          hidden
-          onChange={(event) => {
-            const file = event.target.files?.[0];
-            event.target.value = '';
-            if (file) void editor.openFile(file);
-          }}
-        />
+        {field}
       </Group>
       <Line />
       <ExportTools />

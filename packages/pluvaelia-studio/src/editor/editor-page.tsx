@@ -1,4 +1,14 @@
-import { ArrowDownIcon, ArrowUpIcon, ChevronLeftIcon, ChevronRightIcon, XIcon } from 'lucide-react';
+import {
+  ArrowDownIcon,
+  ArrowUpIcon,
+  CheckIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  EyeIcon,
+  EyeOffIcon,
+  UndoIcon,
+  XIcon,
+} from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/reui/alert';
 import { Badge } from '@/components/reui/badge';
@@ -369,7 +379,7 @@ function VersionSteps() {
 }
 
 /** Frames the thing that was clicked, and what the AI has just written. */
-function RingFrame({ ring: { kind, x, y, width, height } }: { ring: Ring }) {
+function RingFrame({ ring: { kind, x, y, width, height }, named }: { ring: Ring; named: boolean }) {
   const { chat: t } = texts;
   const isPicked = kind === 'picked';
   return (
@@ -380,11 +390,57 @@ function RingFrame({ ring: { kind, x, y, width, height } }: { ring: Ring }) {
       )}
       style={{ left: x - 5, top: y - 5, width: width + 10, height: height + 10 }}
     >
-      {!isPicked && (
+      {!isPicked && named && (
         <span className="absolute top-1/2 left-full ml-1.5 -translate-y-1/2 rounded-full bg-teal-700 px-1.5 py-0.5 text-[10px] leading-none font-semibold text-white">
           {t[kind]}
         </span>
       )}
+    </div>
+  );
+}
+
+/** More names than this would cover the drawing, so the frames then stand alone. */
+const mostNames = 3;
+
+/** Lets a person keep what the AI has just done, or take it back. Below the drawing, not over it. */
+function Review() {
+  const editor = useEditor();
+  const { chat } = editor;
+  const { chat: t } = texts;
+  const marks = useEditorState((state) => state.marks);
+  const hidden = useEditorState((state) => state.marksHidden);
+  const messages = useChatState((state) => state.messages);
+  const shown = useChatState((state) => state.shown);
+  const versions = useMemo(() => versionsOf(messages), [messages]);
+  const open = useEditorState((state) => openVersion(versions, state.code, shown));
+  if (!marks) return null;
+  return (
+    <div
+      role="group"
+      aria-label={t.review}
+      className="flex shrink-0 items-center gap-1.5 border-t p-2 pl-3 text-sm"
+    >
+      <span className="text-muted-foreground tabular-nums">{t.marks(marks)}</span>
+      <Hint text={hidden ? t.showMarks : t.hideMarks} side="top">
+        <Button
+          variant="ghost"
+          size="icon-sm"
+          aria-label={hidden ? t.showMarks : t.hideMarks}
+          onClick={() => editor.hideMarks(!hidden)}
+        >
+          {hidden ? <EyeOffIcon /> : <EyeIcon />}
+        </Button>
+      </Hint>
+      <div className="ml-auto flex gap-1.5">
+        {open > 0 && (
+          <Button variant="outline" size="sm" onClick={() => chat.show(open - 1)}>
+            <UndoIcon /> {t.undo}
+          </Button>
+        )}
+        <Button size="sm" onClick={() => editor.markNew([], [])}>
+          <CheckIcon /> {t.keep}
+        </Button>
+      </div>
     </div>
   );
 }
@@ -424,6 +480,7 @@ function DrawingPane({
   const waiting = useEditorState((state) => !state.drawn && state.tone === 'busy');
   const isEmpty = useEditorState((state) => state.tone === 'empty');
   const rings = useEditorState((state) => state.rings);
+  const marks = useEditorState((state) => state.marks);
   const exit = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!present) return;
@@ -451,20 +508,27 @@ function DrawingPane({
         </div>
       </FrameHeader>
       <FramePanel
-        className={cn('min-h-0 flex-1 p-0', present && 'fixed inset-0 z-40 rounded-none border-0')}
+        className={cn(
+          'flex min-h-0 flex-1 flex-col p-0',
+          present && 'fixed inset-0 z-40 rounded-none border-0'
+        )}
       >
         <div
           ref={canvas}
           className={cn(
-            'h-full cursor-grab touch-none overflow-hidden select-none data-panning:cursor-grabbing',
+            'min-h-0 flex-1 cursor-grab touch-none overflow-hidden select-none data-panning:cursor-grabbing',
             grid && !present && 'dotted'
           )}
         >
           <div ref={stage} className="w-max origin-top-left">
             <div ref={body} id="preview" className={cn('drawing', !present && 'drawing--editor')} />
-            {!present && rings.map((ring, index) => <RingFrame key={index} ring={ring} />)}
+            {!present &&
+              rings.map((ring, index) => (
+                <RingFrame key={index} ring={ring} named={marks <= mostNames} />
+              ))}
           </div>
         </div>
+        {!present && !error && <Review />}
         {isEmpty && !present && <NoDrawing />}
         {waiting && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-2 text-sm text-muted-foreground">

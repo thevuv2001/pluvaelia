@@ -42,13 +42,23 @@ const SHAPES: Record<string, ShapeOf> = {
   entity: signed('<circle r="14"/><path d="M-14 16h28" fill="none"/>'),
 };
 
+/** The words of a condition. `after` is the bar that they stand to the right of. */
+interface Guard {
+  words: ReturnType<typeof layText>;
+  after?: number;
+}
+
 interface Open {
   name: string;
-  text: string;
+  guard?: Guard;
+  /** The first lifeline inside. */
+  first: number;
   top: number;
   left: number;
   right: number;
-  cuts: { y: number; text: string; line: number }[];
+  /** The left edges of the bars that go through the top of the frame. */
+  bars: number[];
+  cuts: { y: number; guard?: Guard; line: number }[];
   line: number;
   depth: number;
 }
@@ -181,6 +191,38 @@ export const drawSequence = (
         mark(bar.line, rect(area, { fill: list[i].color ?? theme.node, stroke: theme.border }))
       );
     }
+  };
+  /** The first lifeline that something inside a block stands on. */
+  const firstIn = (at: number) => {
+    let depth = 0;
+    let first = Infinity;
+    for (const turn of turns.slice(at + 1)) {
+      if (turn.type === 'open') {
+        depth += 1;
+      }
+      if (turn.type === 'close' && depth-- === 0) {
+        break;
+      }
+      if (turn.type === 'message') {
+        first = Math.min(first, index.get(turn.from)!, index.get(turn.to)!);
+      }
+      if ('ids' in turn) {
+        first = Math.min(first, ...turn.ids.map((id) => index.get(id)!));
+      }
+    }
+    return Number.isFinite(first) ? first : 0;
+  };
+  /** Lays the words of a condition between two bars, so that they cover neither. */
+  const guardOf = (text: string, first: number, indent: number): Guard | undefined => {
+    if (!text) {
+      return undefined;
+    }
+    const after = active[first].length > 0 ? edge(first, 1) + 8 : undefined;
+    const next = x.findIndex((_, i) => i > first && active[i].length > 0);
+    const room = next < 0 ? Infinity : x[next] - HALF - 8 - (after ?? x[first] - 14 + indent);
+    // In less room than this a wrapped condition is harder to read than one across a bar.
+    const limit = room < 80 ? 420 : Math.min(420, room);
+    return { words: layText(`[${text}]`, { size: 12.5, limit }), after };
   };
   const created = new Set(list.flatMap((one, i) => (one.isCreated ? [i] : [])));
   for (const [at, turn] of turns.entries()) {
@@ -388,22 +430,28 @@ export const drawSequence = (
       }
       case 'open': {
         y += 4;
+        const first = firstIn(at);
+        const label = layText(turn.name, { size: 12, bold: true });
+        const guard = guardOf(turn.text, first, label.width + 34);
         open.push({
           name: turn.name,
-          text: turn.text,
+          guard,
+          first,
           top: y,
           left: Infinity,
           right: -Infinity,
+          bars: x.flatMap((middle, i) => (active[i].length > 0 ? [middle - HALF] : [])),
           cuts: [],
           line: turn.line,
           depth: open.length,
         });
-        y += 26;
+        y += Math.max(26, (guard?.words.height ?? 0) + 8);
         break;
       }
       case 'else': {
-        open.at(-1)?.cuts.push({ y: y + 2, text: turn.text, line: turn.line });
-        y += 26;
+        const guard = guardOf(turn.text, open.at(-1)?.first ?? 0, 12);
+        open.at(-1)?.cuts.push({ y: y + 2, guard, line: turn.line });
+        y += Math.max(26, (guard?.words.height ?? 0) + 8);
         break;
       }
       case 'close': {
@@ -411,20 +459,34 @@ export const drawSequence = (
         if (!one) {
           break;
         }
-        const words = one.text ? layText(`[${one.text}]`, { size: 12.5, limit: 420 }) : undefined;
         const label = layText(one.name, { size: 12, bold: true });
-        const left = Number.isFinite(one.left) ? one.left : x[0] - 40;
+        const corner = label.width + 20;
+        let left = Number.isFinite(one.left) ? one.left : x[0] - 40;
+        // The name of the frame stands before a bar, not on it.
+        for (const bar of one.bars.toReversed()) {
+          if (left < bar + HALF * 2 && left + corner + 6 > bar) {
+            left = bar - corner - 6;
+          }
+        }
+        const startOf = ({ after = -Infinity }: Guard, indent: number) =>
+          Math.max(left + indent, after);
         let right = Number.isFinite(one.right) ? one.right : x.at(-1)! + 40;
-        right = Math.max(right, left + label.width + 34 + (words?.width ?? 0) + 12);
+        right = Math.max(right, left + corner + 26);
+        const { guard } = one;
+        if (guard) {
+          right = Math.max(right, startOf(guard, corner + 14) + guard.words.width + 12);
+        }
         for (const cut of one.cuts) {
-          right = Math.max(right, left + layText(`[${cut.text}]`, { size: 12.5 }).width + 24);
+          if (cut.guard) {
+            right = Math.max(right, startOf(cut.guard, 12) + cut.guard.words.width + 12);
+          }
         }
         const area = { x: left, y: one.top, width: right - left, height: y - one.top };
         const found = [rect(area, { stroke: theme.border })];
         const texts = [tab(area, one.name, theme)];
-        if (words) {
+        if (guard) {
           texts.push(
-            drawText(words, left + label.width + 34, one.top + 4, theme.text, {
+            drawText(guard.words, startOf(guard, corner + 14), one.top + 4, theme.text, {
               anchor: 'start',
               halo: theme.paper,
             })
@@ -440,20 +502,14 @@ export const drawSequence = (
               { stroke: theme.border, dash: '6 4' }
             )
           );
-          if (cut.text) {
+          if (cut.guard) {
             texts.push(
               mark(
                 cut.line,
-                drawText(
-                  layText(`[${cut.text}]`, { size: 12.5, limit: 420 }),
-                  left + 12,
-                  cut.y + 4,
-                  theme.text,
-                  {
-                    anchor: 'start',
-                    halo: theme.paper,
-                  }
-                )
+                drawText(cut.guard.words, startOf(cut.guard, 12), cut.y + 4, theme.text, {
+                  anchor: 'start',
+                  halo: theme.paper,
+                })
               )
             );
           }

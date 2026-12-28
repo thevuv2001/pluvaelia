@@ -204,9 +204,9 @@ export const siteTexts: SiteTexts = {
           'Until you delete the diagram or the account',
         ],
         [
-          'Messages to the AI, its answers and how many you send in a day',
-          'To draw what you ask for, to show the chat again and to keep to the daily limit',
-          'Until you delete the diagram or the account; the daily number until you delete the account',
+          'Messages to the AI and its answers',
+          'To draw what you ask for and to show the chat again',
+          'Until you delete the diagram or the account',
         ],
         ['Sign-in cookie', 'To keep you signed in', '30 days, or until you sign out'],
         [
@@ -238,7 +238,7 @@ export const siteTexts: SiteTexts = {
             'one cookie that keeps you signed in for up to 30 days. A second one lasts for ten minutes at most, while you sign in.',
           ],
           'The data is in a database that our hosting provider or its partner runs for us. We do not show your diagrams to others and do not use them for anything else.',
-          'In Studio you can delete a diagram from its menu in the list, or open the menu of your account and choose Delete account. That deletes the account and all of its diagrams from our database at once. Backups of the database can hold them for a short time longer.',
+          'In Studio you can delete a diagram from its menu in the list, or open Settings in the menu of your account and choose Delete account. That deletes the account and all of its diagrams from our database at once. Backups of the database can hold them for a short time longer.',
         ],
       },
       {
@@ -314,7 +314,7 @@ export const siteTexts: SiteTexts = {
       {
         title: 'Drawing with AI',
         body: [
-          'You must be at least 18 years old to draw with the AI in Studio. The number of messages in a day is limited, and the AI is not available in every country.',
+          'You must be at least 18 years old to draw with the AI in Studio. The number of messages is limited, and the AI is not available in every country.',
           'The AI can be wrong. Check a diagram before you rely on it.',
         ],
       },

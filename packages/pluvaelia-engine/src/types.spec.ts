@@ -157,6 +157,30 @@ describe('sequence', () => {
     expect(bars('A --> B send: a', 'activate B', 'B: work', 'deactivate B')).toHaveLength(1);
   });
 
+  it('keeps the name and the conditions of a frame off the bars', () => {
+    const svg = svgOf(
+      'sequence',
+      'activate A',
+      'A --> B: a',
+      'if [x]',
+      'B reply: b',
+      'else [y]',
+      'B reply: c',
+      'endif',
+      'deactivate A'
+    );
+    const left = Math.min(
+      ...[...svg.matchAll(/<rect x="(-?[\d.]+)"[^>]* width="10"/g)].map(([, x]) => Number(x))
+    );
+    const wordAt = (word: string) => {
+      const before = svg.slice(0, svg.indexOf(`>${word}</tspan>`));
+      return Number(before.slice(before.lastIndexOf('<tspan x="') + 10).split('"')[0]);
+    };
+    expect(wordAt('alt')).toBeLessThan(left - 20);
+    expect(wordAt('[x]')).toBeGreaterThan(left + 10);
+    expect(wordAt('[y]')).toBe(wordAt('[x]'));
+  });
+
   it('names the frames as UML does', () => {
     const names = (...lines: string[]) => wordsOf(svgOf('sequence', 'A --> B: a', ...lines));
     expect(names('if [x]', 'A: b', 'endif')).toContain('opt');

@@ -1,6 +1,6 @@
 import { useSyncExternalStore } from 'react';
 import { toast } from 'sonner';
-import type { Account, AiMessages, DiagramEntry, DiagramText, SavedDiagram } from '@/lib/account';
+import type { Account, DiagramEntry, DiagramText, SavedDiagram } from '@/lib/account';
 import { accountApi, AccountError, longestCode } from '@/lib/account';
 import { guideFor } from '@/lib/guides';
 import { keys, read, write } from '@/lib/store';
@@ -12,8 +12,8 @@ export interface CloudState {
   /** Whether this site has accounts at all. */
   available: boolean;
   account: Account | null;
-  /** Nothing on a site without AI. */
-  ai?: AiMessages;
+  /** Whether this site has an AI that draws. */
+  ai: boolean;
   /** Nothing until the list has come. */
   diagrams: DiagramEntry[] | null;
   /** The diagram of the list that is open. */
@@ -47,6 +47,7 @@ export class Cloud {
   state: CloudState = {
     available: false,
     account: null,
+    ai: false,
     diagrams: null,
     open: '',
     saving: 'saved',
@@ -121,7 +122,7 @@ export class Cloud {
     }
     if (result === 'sign-in-failed') toast.error(texts.account.failed);
     try {
-      const { available, account = null, ai } = await accountApi.session();
+      const { available, account = null, ai = false } = await accountApi.session();
       const chosen = read(keys.diagrams);
       this.set({
         available,
@@ -391,6 +392,19 @@ export class Cloud {
     else if (saved?.id !== diagram.id) {
       this.putInList({ ...diagram, start: diagram.code.slice(0, lines) });
     }
+  }
+
+  /** Saves a diagram of the list as a file, without opening it. */
+  async download(id: string) {
+    if (id === this.state.open) {
+      const { code, title } = this.editor.state;
+      this.editor.saveCode(code, nameOf({ title, start: code.slice(0, lines) }));
+      return;
+    }
+    const diagram = await this.attempt(() => accountApi.read(id));
+    if (!diagram) return;
+    const { code, title } = diagram;
+    this.editor.saveCode(code, nameOf({ title, start: code.slice(0, lines) }));
   }
 
   versions = (id: string) => this.attempt(() => accountApi.versions(id));

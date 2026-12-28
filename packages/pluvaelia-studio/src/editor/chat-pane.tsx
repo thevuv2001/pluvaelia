@@ -103,7 +103,7 @@ function Bubble({ words, item }: Pick<ChatMessage, 'words' | 'item'>) {
 function Start() {
   const { chat } = useEditor();
   const { chat: t } = texts;
-  const limit = useChatState((state) => state.limit);
+  const isOn = useChatState((state) => state.isOn);
   const isNew = useEditorState(({ code }) => !code.trim() || isExample(code));
   return (
     <div className="flex flex-col p-5 pt-10 max-lg:pt-5">
@@ -117,7 +117,7 @@ function Start() {
             <li key={idea} className="border-b">
               <button
                 type="button"
-                disabled={!limit}
+                disabled={!isOn}
                 onClick={() => void chat.send(idea, true, '')}
                 className="flex w-full items-center justify-between gap-3 rounded-sm px-0.5 py-3 text-left text-sm outline-none focus-visible:ring-3 focus-visible:ring-ring/50 enabled:hover:bg-muted disabled:opacity-50"
               >
@@ -185,19 +185,11 @@ function Messages() {
   );
 }
 
-/** When the messages of a new day come: at midnight UTC, by the clock of the person. */
-function renewal() {
-  const time = new Date();
-  time.setUTCHours(24, 0, 0, 0);
-  return time.toLocaleTimeString('en', { hour: '2-digit', minute: '2-digit', hour12: false });
-}
-
 function Composer() {
   const editor = useEditor();
   const { chat } = editor;
   const { chat: t } = texts;
-  const limit = useChatState((state) => state.limit);
-  const left = useChatState((state) => state.left);
+  const isOn = useChatState((state) => state.isOn);
   const draft = useChatState((state) => state.draft);
   const busy = useChatState((state) => Boolean(state.waiting));
   const picked = useEditorState((state) => state.picked);
@@ -213,7 +205,7 @@ function Composer() {
       <InputGroup
         className={cn(
           'rounded-xl bg-card has-disabled:bg-card has-disabled:opacity-100 dark:has-disabled:bg-input/30',
-          !limit && 'has-disabled:bg-muted has-disabled:opacity-60'
+          !isOn && 'has-disabled:bg-muted has-disabled:opacity-60'
         )}
       >
         {picked && (
@@ -241,7 +233,7 @@ function Composer() {
           ref={input}
           rows={1}
           maxLength={longestMessage}
-          disabled={!limit}
+          disabled={!isOn}
           placeholder={t.placeholder}
           aria-label={t.placeholder}
           className="max-h-40 min-h-14 max-lg:min-h-10 text-base md:text-sm"
@@ -255,24 +247,21 @@ function Composer() {
           }}
         />
         <InputGroupAddon align="block-end">
-          <span className="text-xs font-normal">
-            {limit > 0 && (left > 0 ? t.left(left, limit) : t.noneLeft(renewal()))}
-          </span>
           <InputGroupButton
             type="submit"
             variant="default"
             size="icon-sm"
             className="ml-auto"
             aria-label={t.send}
-            disabled={!limit || !left || busy || !draft.trim()}
+            disabled={!isOn || busy || !draft.trim()}
           >
             {busy ? <Spinner /> : <ArrowUpIcon />}
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
-      <p className="px-2 pt-2 text-center text-xs text-balance text-muted-foreground">
-        {limit ? t.note : t.off}
-      </p>
+      {!isOn && (
+        <p className="px-2 pt-2 text-center text-xs text-balance text-muted-foreground">{t.off}</p>
+      )}
     </form>
   );
 }
@@ -303,13 +292,12 @@ export function SignInDialog() {
   const { chat } = useEditor();
   const { account, chat: t, site } = texts;
   const asking = useChatState((state) => state.asking);
-  const limit = useChatState((state) => state.limit);
   return (
     <Dialog open={asking} onOpenChange={(next) => !next && chat.closeSignIn()}>
       <DialogContent>
         <DialogHeader>
           <DialogTitle>{t.signInTitle}</DialogTitle>
-          <DialogDescription>{t.signInText(limit)}</DialogDescription>
+          <DialogDescription>{t.signInText}</DialogDescription>
         </DialogHeader>
         <DialogFooter className="flex-col sm:flex-col">
           <Button variant="outline" size="lg" className="w-full" onClick={() => chat.signIn()}>

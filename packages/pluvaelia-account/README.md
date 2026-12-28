@@ -25,7 +25,7 @@ authorized redirect URI: `https://<your site>/api/account/callback`, and
 - `diagram_version`: earlier code of a diagram. At most 20, and one in ten minutes.
 - `chat_message`: what a person and the AI wrote about a diagram, with the code where it changed. At
   most 100 for one diagram.
-- `ai_use`: how many messages a person sent in a day.
+- `ai_call`: when a person sent a message, for an hour.
 
 Deleting the account deletes all of it. The limits are in [`src/diagrams.ts`](./src/diagrams.ts).
 
@@ -33,8 +33,8 @@ Deleting the account deletes all of it. The limits are in [`src/diagrams.ts`](./
 
 [`src/ai.ts`](./src/ai.ts) sends the message, the open diagram and the guide of the AI skill to Gemini.
 The engine reads the answer before anybody sees it. When it cannot be drawn, its errors go back to the
-AI, two times at most. One person has 10 messages in a day and the whole site 200; a message that the AI
-did not answer is not counted. These limits, and the countries where Google does not allow its free
+AI, two times at most. One person can send 4 messages in a minute and the whole site 7, which is what
+the free plan reads. When Google says that its limit for the day is reached, Studio says so. These limits, and the countries where Google does not allow its free
 plan, are in [`src/chat.ts`](./src/chat.ts).
 
 ## How a change is saved

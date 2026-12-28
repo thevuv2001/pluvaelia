@@ -1,4 +1,4 @@
-import { LogOutIcon, PanelLeftIcon, Trash2Icon } from 'lucide-react';
+import { LogOutIcon, PanelLeftIcon, SettingsIcon } from 'lucide-react';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
@@ -14,8 +14,8 @@ import { signInAddress } from '@/lib/account';
 import { Hint } from '@/shell/glyph';
 import { texts } from '@/texts';
 import { useCloudState } from './cloud';
-import { Confirm } from './confirm';
 import { useEditor } from './controller';
+import { SettingsDialog } from './settings-dialog';
 
 /** Shows or hides the list of diagrams, and who is signed in. Nothing on a site without accounts. */
 export function AccountTools() {
@@ -24,7 +24,7 @@ export function AccountTools() {
   const available = useCloudState((state) => state.available);
   const account = useCloudState((state) => state.account);
   const panel = useCloudState((state) => state.panel);
-  const [asking, setAsking] = useState(false);
+  const [settings, setSettings] = useState(false);
   if (!available) return null;
   const label = panel ? diagrams.hide : diagrams.show;
   return (
@@ -57,11 +57,11 @@ export function AccountTools() {
               </DropdownMenuLabel>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={() => setSettings(true)}>
+              <SettingsIcon /> {t.settings}
+            </DropdownMenuItem>
             <DropdownMenuItem onClick={() => void cloud.signOut()}>
               <LogOutIcon /> {t.signOut}
-            </DropdownMenuItem>
-            <DropdownMenuItem variant="destructive" onClick={() => setAsking(true)}>
-              <Trash2Icon /> {t.remove}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
@@ -76,16 +76,7 @@ export function AccountTools() {
           {t.signIn}
         </Button>
       )}
-      <Confirm
-        open={asking}
-        title={t.removeTitle}
-        text={t.removeText(account?.email ?? '')}
-        action={diagrams.remove}
-        onAnswer={(yes) => {
-          setAsking(false);
-          if (yes) void cloud.removeAccount();
-        }}
-      />
+      <SettingsDialog open={settings} onClose={() => setSettings(false)} />
     </>
   );
 }

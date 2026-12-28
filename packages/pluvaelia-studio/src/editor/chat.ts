@@ -21,9 +21,8 @@ interface Waiting {
 }
 
 export interface ChatState {
-  /** Messages for one day, or nothing when this site has no AI. */
-  limit: number;
-  left: number;
+  /** Whether this site has an AI that draws. */
+  isOn: boolean;
   /** Nothing until they have come. */
   messages: ChatMessage[] | null;
   waiting: Waiting | null;
@@ -68,8 +67,7 @@ export function changesIn(before: string, after: string) {
 /** The talk with the AI about the open diagram. */
 export class Chat {
   state: ChatState = {
-    limit: 0,
-    left: 0,
+    isOn: false,
     messages: [],
     waiting: null,
     shown: '',
@@ -109,7 +107,7 @@ export class Chat {
     await this.cloud.ready;
     const { ai, account } = this.cloud.state;
     if (ai) {
-      this.set(ai);
+      this.set({ isOn: true });
       // Whoever has never chosen starts with the chat, unless they are writing code already.
       if (!read(keys.pane) && document.activeElement?.id !== 'code') {
         this.editor.setPane('chat');
@@ -158,7 +156,7 @@ export class Chat {
   /** `fresh` starts a diagram from nothing, whatever example is open. */
   async send(words = this.state.draft, fresh = false, item = this.editor.state.picked) {
     words = words.trim();
-    if (!words || !this.state.limit || this.state.waiting) return;
+    if (!words || !this.state.isOn || this.state.waiting) return;
     if (!this.cloud.state.account) {
       this.fresh = fresh;
       this.set({ draft: words, asking: true });
@@ -181,7 +179,7 @@ export class Chat {
       const before = this.editor.state.code;
       const isOpen = id === this.diagram;
       if (isOpen) this.add(answer.messages);
-      this.set({ waiting: null, left: answer.left });
+      this.set({ waiting: null });
       const drawn = answer.messages.at(-1)?.code;
       if (answer.diagram) {
         this.cloud.take(answer.diagram, saved.code);
@@ -197,7 +195,6 @@ export class Chat {
         problem: problems[reason] ?? texts.chat.problems.ai_failed,
         draft: this.state.draft || words,
       });
-      if (reason === 'no_messages_left') this.set({ left: 0 });
       if (reason === 'signed_out') this.cloud.ended();
       // The answer may have been saved although it did not arrive here.
       if (reason === 'unreachable' && id) {

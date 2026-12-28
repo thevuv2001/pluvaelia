@@ -49,13 +49,11 @@ const tables = `do $$ begin
     written_at timestamptz not null default now()
   );
   create index if not exists chat_message_diagram on chat_message (diagram_id, id);
-  create table if not exists ai_use (
+  create table if not exists ai_call (
     account_id uuid not null references account on delete cascade,
-    day date not null,
-    count integer not null,
-    primary key (account_id, day)
+    called_at timestamptz not null default now()
   );
-  create index if not exists ai_use_day on ai_use (day);
+  create index if not exists ai_call_time on ai_call (called_at);
 end $$`;
 
 export const createTables = (database: Database) => database.query(tables);

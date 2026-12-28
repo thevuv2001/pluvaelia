@@ -1,4 +1,4 @@
-import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
+import { beforeEach, afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import { PGlite } from '@electric-sql/pglite';
 import type { AddressInfo } from 'node:net';
 import type { IncomingHttpHeaders } from 'node:http';
@@ -73,7 +73,6 @@ interface Answer {
   diagrams: object[];
   versions: { revision: number }[];
   messages: { role: string; words: string; code: string | null }[];
-  left: number;
   diagram?: { revision: number; code: string };
 }
 
@@ -236,6 +235,7 @@ describe('diagrams', () => {
 });
 
 describe('chat', () => {
+  beforeEach(() => database.query('delete from ai_call'));
   const good = 'activity\nstart\n: Pay\nstop\n';
   const says = (text: string, finishReason = 'STOP') =>
     gemini.mockResolvedValueOnce(
@@ -265,7 +265,7 @@ describe('chat', () => {
       { role: 'person', words: 'draw paying', code: null },
       { role: 'ai', words: 'Done.', code: good },
     ]);
-    expect(body).toMatchObject({ left: chatLimits.person - 1, diagram: { revision: 2 } });
+    expect(body).toMatchObject({ diagram: { revision: 2 } });
     expect((await call('GET', `/diagrams/${id}`)).body).toMatchObject({ code: good });
     expect((await call('GET', path)).body.messages).toHaveLength(2);
   });
@@ -318,17 +318,31 @@ describe('chat', () => {
     expect((await call('GET', `/diagrams/${id}`)).body.code).toBe('state');
   });
 
-  it('counts the messages of a day, and not the faults of the AI', async () => {
-    const { say, path } = await start('nia');
-    gemini.mockResolvedValueOnce(new Response('', { status: 429 }));
+  it('waits when Google asks for it, and tells when the day is used up', async () => {
+    const { say } = await start('nia');
+    const refuse = (body: string) =>
+      gemini.mockResolvedValueOnce(new Response(body, { status: 429 }));
+    refuse('{"retryDelay": "0.01s"}');
+    says(block(good));
+    expect((await say('draw')).status).toBe(200);
+    refuse('');
     expect((await say('draw')).body.code).toBe('ai_busy');
-    for (let left = chatLimits.person - 1; left >= 0; left -= 1) {
+    refuse('{"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}');
+    expect((await say('draw')).body.code).toBe('ai_used_up');
+  });
+
+  it('takes a few messages in a minute from one person', async () => {
+    const { say, path } = await start('ned');
+    for (let turn = 0; turn < chatLimits.person; turn += 1) {
       says(block(good));
-      expect((await say('draw')).body.left).toBe(left);
+      expect((await say('draw')).status).toBe(200);
     }
     const asked = gemini.mock.calls.length;
-    expect((await say('draw')).body.code).toBe('no_messages_left');
+    expect((await say('draw')).body.code).toBe('too_fast');
     expect(gemini.mock.calls).toHaveLength(asked);
+    await database.query(`update ai_call set called_at = now() - interval '2 minutes'`);
+    says(block(good));
+    expect((await say('draw')).status).toBe(200);
     const other = caller((await signIn('oda')).cookie);
     expect((await other('GET', path)).status).toBe(404);
     const theirs = await other('POST', path, { words: 'x', item: '', code: '', revision: 1 });

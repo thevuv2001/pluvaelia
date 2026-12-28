@@ -82,6 +82,7 @@ export class FlowReader {
   private readonly later: { run: () => void }[] = [];
   /** The decision or fork that the last block belonged to. */
   private closed?: number;
+  private closing?: SourceLine;
 
   constructor(
     readonly words: Vocabulary,
@@ -231,7 +232,7 @@ export class FlowReader {
       const merge = this.add(
         { ...this.words.merge, label: '', closes: this.closed },
         target.lane,
-        line
+        this.closing ?? line
       );
       for (const end of ends) {
         this.connect(end, merge);
@@ -462,6 +463,7 @@ export class FlowReader {
       ends.push({ node: block.node, label: 'No', order: this.count++ });
     }
     this.closed = block.node;
+    this.closing = line;
     if (type !== 'fork') {
       this.ends = ends;
       return;

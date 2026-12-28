@@ -25,11 +25,6 @@ export interface DiagramVersion {
   writtenAt: string;
 }
 
-/** What the AI on this site allows a person in a day. */
-export interface AiMessages {
-  limit: number;
-  left: number;
-}
 export interface ChatMessage {
   id: string;
   role: 'person' | 'ai';
@@ -43,7 +38,6 @@ export interface ChatAnswer {
   messages: ChatMessage[];
   /** What is saved now. Left out when the answer changed nothing, or could not be saved. */
   diagram?: SavedDiagram;
-  left: number;
 }
 
 /** Longer code is not sent; the server refuses it too. */
@@ -80,7 +74,7 @@ async function call<T>(method: string, path: string, body?: object, wait = 20_00
 
 export const accountApi = {
   session: () =>
-    call<{ available: boolean; account?: Account | null; ai?: AiMessages }>('GET', '/session'),
+    call<{ available: boolean; account?: Account | null; ai?: boolean }>('GET', '/session'),
   signOut: () => call('POST', '/sign-out'),
   removeAccount: () => call('DELETE', ''),
   list: async () => (await call<{ diagrams: DiagramEntry[] }>('GET', '/diagrams')).diagrams,

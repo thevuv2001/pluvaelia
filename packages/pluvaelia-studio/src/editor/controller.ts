@@ -71,6 +71,9 @@ export interface EditorState {
   /** The words of the thing that was clicked in the drawing. */
   picked: string;
   rings: Ring[];
+  /** How many things the AI has just added or changed, until somebody keeps them. */
+  marks: number;
+  marksHidden: boolean;
   grid: boolean;
   present: boolean;
   surface: '' | 'light' | 'dark';
@@ -136,6 +139,10 @@ const small = () => window.matchMedia('(max-width: 991.98px)').matches;
 const oneOf = <T extends string>(value: string | null, options: T[], fallback: T) =>
   options.find((option) => option === value) ?? fallback;
 
+/** The name of a file, from the name of a diagram. */
+const stemOf = (title: string) =>
+  title.replace(/[^\p{L}\p{N}._-]+/gu, '-').replace(/^-|-$/g, '') || texts.name.file;
+
 /** What stands there before anybody has drawn: the chat asks what to draw, the code shows a sample. */
 const firstCode = (pane: Pane) => (pane === 'chat' ? '' : starterCode());
 
@@ -186,6 +193,8 @@ export class EditorController {
       pane,
       picked: '',
       rings: [],
+      marks: 0,
+      marksHidden: read(keys.marks) === 'off',
       grid: read(keys.grid) !== 'off',
       present: false,
       surface: oneOf<EditorState['surface']>(read(keys.surface), ['light', 'dark'], ''),
@@ -346,7 +355,7 @@ export class EditorController {
     this.set({ saving: kept ? 'saved' : 'failed' });
     if (!code.trim()) {
       this.body.replaceChildren();
-      this.set({ tone: 'empty', error: '', errorLine: 0, drawn: false, rings: [] });
+      this.set({ tone: 'empty', error: '', errorLine: 0, drawn: false, rings: [], marks: 0 });
       return;
     }
     try {
@@ -451,6 +460,12 @@ export class EditorController {
   /** Marks what the AI has just added or changed, until the code changes. */
   markNew(added: number[], changed: number[]) {
     this.marked = { code: this.area.value, added, changed };
+    this.markPicked();
+  }
+
+  hideMarks(marksHidden: boolean) {
+    write(keys.marks, marksHidden ? 'off' : '');
+    this.set({ marksHidden });
     this.markPicked();
   }
 
@@ -826,6 +841,9 @@ export class EditorController {
       Boolean(this.state.picked) || (this.state.pane === 'code' && this.state.can.fill === 'yes');
     const { added, changed } =
       this.marked.code === value ? this.marked : { added: [] as number[], changed: [] as number[] };
+    const marks = added.length + changed.length;
+    if (marks !== this.state.marks) this.set({ marks });
+    const isShown = !this.state.marksHidden;
     const from = this.stage.getBoundingClientRect();
     const { scale } = this.state;
     const rings: Ring[] = [];
@@ -834,9 +852,7 @@ export class EditorController {
       const kind =
         isItem && at === line
           ? 'picked'
-          : added.includes(at)
-            ? 'added'
-            : changed.includes(at) && 'changed';
+          : isShown && (added.includes(at) ? 'added' : changed.includes(at) && 'changed');
       if (!kind) continue;
       const box = node.getBoundingClientRect();
       if (!box.width && !box.height) continue;
@@ -871,8 +887,7 @@ export class EditorController {
   /* ---------- files ---------- */
 
   get stem() {
-    const name = this.state.title.replace(/[^\p{L}\p{N}._-]+/gu, '-').replace(/^-|-$/g, '');
-    return name || texts.name.file;
+    return stemOf(this.state.title);
   }
 
   get svg() {
@@ -886,7 +901,7 @@ export class EditorController {
 
   /** In the chat a new diagram starts from nothing, because the AI draws the first one. */
   private get blankCode() {
-    return this.state.pane === 'chat' && this.chat.state.limit ? '' : texts.file.blankCode;
+    return this.state.pane === 'chat' && this.chat.state.isOn ? '' : texts.file.blankCode;
   }
 
   /** Starts over with a sample of the chosen type, or with a small activity diagram. */
@@ -940,12 +955,10 @@ export class EditorController {
     });
   }
 
-  saveCode() {
-    saveBlob(
-      new Blob([this.area.value], { type: 'text/plain;charset=utf-8' }),
-      `${this.stem}.pluv`
-    );
-    toast.success(texts.file.saved(`${this.stem}.pluv`));
+  saveCode(code = this.area.value, title = this.state.title) {
+    const name = `${stemOf(title)}.pluv`;
+    saveBlob(new Blob([code], { type: 'text/plain;charset=utf-8' }), name);
+    toast.success(texts.file.saved(name));
   }
 
   copyImage = () => void copyDrawing(this.svg, this.stem);

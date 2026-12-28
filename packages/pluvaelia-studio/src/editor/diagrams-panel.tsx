@@ -1,5 +1,7 @@
 import {
+  DownloadIcon,
   EllipsisIcon,
+  FolderOpenIcon,
   HistoryIcon,
   PencilIcon,
   PlusIcon,
@@ -47,10 +49,12 @@ import type { DiagramEntry, DiagramVersion } from '@/lib/account';
 import { signInAddress } from '@/lib/account';
 import { guideFor } from '@/lib/guides';
 import { cn } from '@/lib/utils';
+import { Hint } from '@/shell/glyph';
 import { texts } from '@/texts';
 import { nameOf, useCloudState } from './cloud';
 import { Confirm } from './confirm';
 import { useEditor } from './controller';
+import { useFilePicker } from './file-picker';
 
 /* ---------- when a diagram was changed ---------- */
 
@@ -80,7 +84,7 @@ const when = (time: Date) => (daysAgo(time) > 1 ? day(time) : clock(time));
 /* ---------- one diagram ---------- */
 
 interface Asked {
-  what: 'rename' | 'versions' | 'remove';
+  what: 'rename' | 'versions' | 'download' | 'remove';
   item: DiagramEntry;
 }
 
@@ -124,6 +128,9 @@ function DiagramItem({
         <DropdownMenuContent align="end" className="w-48">
           <DropdownMenuItem onClick={() => onAsk('rename')}>
             <PencilIcon /> {t.rename}
+          </DropdownMenuItem>
+          <DropdownMenuItem onClick={() => onAsk('download')}>
+            <DownloadIcon /> {t.download}
           </DropdownMenuItem>
           <DropdownMenuItem onClick={() => onAsk('versions')}>
             <HistoryIcon /> {t.versions}
@@ -247,6 +254,10 @@ function DiagramList({ onDone }: { onDone: () => void }) {
     setVersions(undefined);
   };
   const ask = async (what: Asked['what'], item: DiagramEntry) => {
+    if (what === 'download') {
+      await cloud.download(item.id);
+      return;
+    }
     if (what === 'versions') {
       const found = await cloud.versions(item.id);
       if (!found) return;
@@ -254,6 +265,7 @@ function DiagramList({ onDone }: { onDone: () => void }) {
     }
     setAsked({ what, item });
   };
+  const { field, pick } = useFilePicker(onDone);
   const wanted = word.trim().toLocaleLowerCase();
   const found = (diagrams ?? []).filter((item) =>
     nameOf(item).toLocaleLowerCase().includes(wanted)
@@ -261,16 +273,24 @@ function DiagramList({ onDone }: { onDone: () => void }) {
   return (
     <>
       <div className="flex flex-col gap-2 p-2">
-        <Button
-          variant="outline"
-          className="justify-start"
-          onClick={() => {
-            onDone();
-            void editor.newFile();
-          }}
-        >
-          <PlusIcon /> {t.new}
-        </Button>
+        <div className="flex gap-2">
+          <Button
+            variant="outline"
+            className="flex-1 justify-start"
+            onClick={() => {
+              onDone();
+              void editor.newFile();
+            }}
+          >
+            <PlusIcon /> {t.new}
+          </Button>
+          <Hint text={t.openFile}>
+            <Button variant="outline" size="icon" aria-label={t.openFile} onClick={pick}>
+              <FolderOpenIcon />
+            </Button>
+          </Hint>
+          {field}
+        </div>
         {(diagrams?.length ?? 0) > 5 && (
           <InputGroup className="h-8">
             <InputGroupAddon>

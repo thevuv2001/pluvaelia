@@ -15,6 +15,7 @@ export const keys = {
   svg: 'pluvaelia-studio-svg-3',
   saved: 'pluvaelia-studio-saved',
   diagrams: 'pluvaelia-studio-diagrams',
+  marks: 'pluvaelia-studio-marks',
   pane: 'pluvaelia-studio-pane',
   message: 'pluvaelia-studio-message',
 } as const;

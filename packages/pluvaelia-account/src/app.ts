@@ -190,11 +190,7 @@ export function createAccounts({ config, database, ask, fetcher = fetch }: Parts
     if (asked === 'GET /session') {
       if (!config || !database) return send(response, 200, { available: false });
       const account = (await accountOf(request)) ?? null;
-      const ai = ask && {
-        limit: chatLimits.person,
-        left: account ? await chatOf(database, account.id).left() : chatLimits.person,
-      };
-      return send(response, 200, { available: true, account, ai });
+      return send(response, 200, { available: true, account, ai: Boolean(ask) });
     }
     if (asked === 'GET /sign-in') return signIn(request, response);
     if (asked === 'GET /callback') return callback(request, response);
