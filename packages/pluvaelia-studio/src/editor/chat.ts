@@ -7,6 +7,7 @@ import { changesOf } from '@/lib/changes';
 import { drawDiagram } from '@/lib/engine';
 import { isStarter } from '@/lib/guides';
 import { keys, read } from '@/lib/store';
+import { openVersion, versionsOf } from '@/lib/versions';
 import { texts } from '@/texts';
 import type { Cloud } from './cloud';
 import type { EditorController } from './controller';
@@ -19,12 +20,6 @@ interface Waiting {
   item: string;
 }
 
-/** One state of the diagram that the chat can go back to. */
-export interface Version {
-  message: string;
-  code: string;
-}
-
 export interface ChatState {
   /** Messages for one day, or nothing when this site has no AI. */
   limit: number;
@@ -32,6 +27,8 @@ export interface ChatState {
   /** Nothing until they have come. */
   messages: ChatMessage[] | null;
   waiting: Waiting | null;
+  /** The message whose version was opened last. */
+  shown: string;
   /** What went wrong with the last message. */
   problem: string;
   draft: string;
@@ -50,13 +47,6 @@ export const longestMessage = 2000;
 const longestCode = 30_000;
 
 const byId = (a: ChatMessage, b: ChatMessage) => Number(a.id) - Number(b.id);
-
-export const versionsOf = (messages: ChatMessage[] | null): Version[] =>
-  (messages ?? []).flatMap(({ id, code }) => (code === null ? [] : [{ message: id, code }]));
-
-/** The version that is open, or -1 when the diagram was changed by hand since. */
-export const openVersion = (versions: Version[], code: string) =>
-  versions.findLastIndex((version) => version.code.trim() === code.trim());
 
 const compared = new Map<string, Changes | undefined>();
 
@@ -82,6 +72,7 @@ export class Chat {
     left: 0,
     messages: [],
     waiting: null,
+    shown: '',
     problem: '',
     draft: '',
     asking: false,
@@ -139,7 +130,7 @@ export class Chat {
     const { open } = this.cloud.state;
     if (open === this.diagram) return;
     this.diagram = open;
-    this.set({ messages: open ? null : [], problem: '' });
+    this.set({ messages: open ? null : [], shown: '', problem: '' });
     if (open) void this.load(open);
   }
 
@@ -233,14 +224,15 @@ export class Chat {
 
   show(index: number) {
     const version = versionsOf(this.state.messages).at(index);
-    if (version) this.showCode(version.code);
+    if (version) this.showCode(version.code, version.message);
   }
 
   /** Opens a version, and marks in the drawing what the AI changed in it. */
-  private showCode(code: string) {
+  private showCode(code: string, shown = '') {
+    this.set({ shown });
     this.editor.show(code);
     const versions = versionsOf(this.state.messages);
-    const at = openVersion(versions, code);
+    const at = openVersion(versions, code, shown);
     const changes = at > 0 ? changesIn(versions[at - 1].code, code) : undefined;
     this.editor.markNew(changes?.added ?? [], changes?.changed ?? []);
   }

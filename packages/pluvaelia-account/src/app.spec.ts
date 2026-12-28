@@ -296,6 +296,20 @@ describe('chat', () => {
     expect((await say('draw')).body.code).toBe('not_drawn');
   });
 
+  it('asks once more when the AI returns the diagram as it was', async () => {
+    const { say } = await start('lou', good);
+    says(block(good));
+    says('This cannot be drawn.');
+    expect((await say('add a bar')).body.messages[1]).toMatchObject({
+      words: 'This cannot be drawn.',
+      code: null,
+    });
+    expect(sentTo(1).contents[2].parts[0].text).toContain('nothing has changed');
+    says(block(good));
+    says(block(good));
+    expect((await say('add a bar')).body.messages[1].code).toBe(good);
+  });
+
   it('does not write over what was changed while the AI was drawing', async () => {
     const { call, id, say } = await start('mia', good);
     await call('PUT', `/diagrams/${id}`, { title: 'T', code: 'state', revision: 1 });

@@ -39,7 +39,8 @@ import { keys, read, takeExample, write } from '@/lib/store';
 import { Glyph, Hint, Tool } from '@/shell/glyph';
 import { cn } from '@/lib/utils';
 import { starterCode } from '@/lib/guides';
-import { openVersion, useChatState, versionsOf } from './chat';
+import { openVersion, versionsOf } from '@/lib/versions';
+import { useChatState } from './chat';
 import { ChatPane, SignInDialog } from './chat-pane';
 import type { Pane, Ring, ViewMode } from './controller';
 import {
@@ -332,8 +333,9 @@ function VersionSteps() {
   const { chat } = useEditor();
   const { chat: t } = texts;
   const messages = useChatState((state) => state.messages);
+  const shown = useChatState((state) => state.shown);
   const versions = useMemo(() => versionsOf(messages), [messages]);
-  const open = useEditorState((state) => openVersion(versions, state.code));
+  const open = useEditorState((state) => openVersion(versions, state.code, shown));
   const count = versions.length;
   if (!count) return null;
   // After a change by hand the last version is the one before.

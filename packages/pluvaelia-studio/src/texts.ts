@@ -174,6 +174,7 @@ export const texts = {
     created: 'Diagram created',
     redrawn: 'New diagram',
     edited: 'Diagram changed',
+    unchanged: 'The diagram stayed the same.',
     parts: (count: number, isStep: boolean, what: 'added' | 'changed' | 'removed') => {
       const word = isStep ? 'step' : 'item';
       return `${count} ${count === 1 ? word : `${word}s`} ${what}`;

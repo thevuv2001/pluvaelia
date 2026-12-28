@@ -29,8 +29,9 @@ import { isExample } from '@/lib/guides';
 import { root } from '@/lib/route';
 import { cn } from '@/lib/utils';
 import { texts } from '@/texts';
-import type { Version } from './chat';
-import { changesIn, longestMessage, openVersion, useChatState, versionsOf } from './chat';
+import type { Version } from '@/lib/versions';
+import { openVersion, versionsOf } from '@/lib/versions';
+import { changesIn, longestMessage, useChatState } from './chat';
 import { useCloudState } from './cloud';
 import { useEditor, useEditorState } from './controller';
 
@@ -58,7 +59,8 @@ function titleOf(versions: Version[], index: number) {
 function VersionCard({ versions, index }: { versions: Version[]; index: number }) {
   const { chat } = useEditor();
   const { chat: t } = texts;
-  const open = useEditorState((state) => openVersion(versions, state.code));
+  const shown = useChatState((state) => state.shown);
+  const open = useEditorState((state) => openVersion(versions, state.code, shown));
   const isLast = index === versions.length - 1;
   const label = t.version(index + 1);
   let button = { icon: <></>, text: t.show, to: index };
@@ -159,6 +161,9 @@ function Messages() {
                 {message.words}
               </p>
               {index >= 0 && <VersionCard versions={versions} index={index} />}
+              {index < 0 && message.code !== null && (
+                <p className="text-xs text-muted-foreground">{t.unchanged}</p>
+              )}
             </div>
           );
         })}
