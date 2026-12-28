@@ -9,8 +9,11 @@ import { drawDiagram, placeDrawing, themeOf, withTheme } from '@/lib/engine';
 import { copyAddress, copyDrawing, downloadPng, downloadSvg, saveBlob } from '@/lib/export';
 import { isExample, isStarter, starterCode } from '@/lib/guides';
 import { keys, read, write } from '@/lib/store';
+import { Chat } from './chat';
 import { Cloud } from './cloud';
 
+/** What is beside the drawing: the talk with the AI, or the code. */
+export type Pane = 'chat' | 'code';
 export type ViewMode = 'code' | 'both' | 'diagram';
 export type RightDock = '' | 'props' | 'theme' | 'help';
 export type SaveStatus = 'saving' | 'saved' | 'failed';
@@ -41,6 +44,15 @@ export function whyOff(state: EditorState, tool: Ability) {
   return can === 'move' ? design.needItem : design.noItemColors;
 }
 
+/** A frame around one thing in the drawing, in the measure of the drawing. */
+export interface Ring {
+  kind: 'picked' | 'added' | 'changed';
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+}
+
 export interface EditorState {
   title: string;
   code: string;
@@ -55,6 +67,10 @@ export interface EditorState {
   canRedo: boolean;
   can: Abilities;
   view: ViewMode;
+  pane: Pane;
+  /** The words of the thing that was clicked in the drawing. */
+  picked: string;
+  rings: Ring[];
   grid: boolean;
   present: boolean;
   surface: '' | 'light' | 'dark';
@@ -120,11 +136,15 @@ const small = () => window.matchMedia('(max-width: 991.98px)').matches;
 const oneOf = <T extends string>(value: string | null, options: T[], fallback: T) =>
   options.find((option) => option === value) ?? fallback;
 
+/** What stands there before anybody has drawn: the chat asks what to draw, the code shows a sample. */
+const firstCode = (pane: Pane) => (pane === 'chat' ? '' : starterCode());
+
 /** The editor behind the page: the code, its history, and the drawing. The page only shows its state. */
 export class EditorController {
   state: EditorState;
   /** The account of the person, and the diagrams in it. */
   readonly cloud = new Cloud(this);
+  readonly chat = new Chat(this, this.cloud);
   private listeners = new Set<() => void>();
   private area!: HTMLTextAreaElement;
   private canvas!: HTMLElement;
@@ -134,6 +154,9 @@ export class EditorController {
   private future: Snapshot[] = [];
   private applying = false;
   private timer = 0;
+  private pick?: { start: number; end: number; words: string };
+  /** Lines that the AI wrote, as long as the code is still the one it wrote. */
+  private marked = { code: '', added: [] as number[], changed: [] as number[] };
   private x = 32;
   private y = 32;
   private fitted = false;
@@ -142,7 +165,8 @@ export class EditorController {
 
   constructor() {
     const saved = read(keys.code);
-    const code = saved === null || isStarter(saved) ? starterCode() : saved;
+    const pane = oneOf<Pane>(read(keys.pane), ['chat'], 'code');
+    const code = saved === null || isStarter(saved) ? firstCode(pane) : saved;
     const title = read(keys.title) ?? '';
     const covers = small();
     this.state = {
@@ -159,6 +183,9 @@ export class EditorController {
       canRedo: false,
       can: abilitiesAt(code, 0, 0) as Abilities,
       view: oneOf<ViewMode>(read(keys.view), ['code', 'diagram'], 'both'),
+      pane,
+      picked: '',
+      rings: [],
       grid: read(keys.grid) !== 'off',
       present: false,
       surface: oneOf<EditorState['surface']>(read(keys.surface), ['light', 'dark'], ''),
@@ -190,6 +217,7 @@ export class EditorController {
     const off = new AbortController();
     const { signal } = off;
     area.value = this.state.code;
+    area.setSelectionRange(0, 0);
 
     area.addEventListener('beforeinput', () => this.rememberEdit(), { signal });
     area.addEventListener(
@@ -285,6 +313,10 @@ export class EditorController {
     this.replaceRange(0, this.area.value.length, code, selectionStart, selectionEnd, false);
   }
 
+  get firstCode() {
+    return firstCode(this.state.pane);
+  }
+
   /** Whether another diagram in its place would lose work. */
   get hasWork() {
     const { code } = this.state;
@@ -301,6 +333,7 @@ export class EditorController {
       canUndo: this.history.length > 0,
       canRedo: this.future.length > 0,
       can: abilitiesAt(code, start, end) as Abilities,
+      picked: this.pickedWords(code, start, end),
     });
     this.markPicked();
   }
@@ -313,7 +346,7 @@ export class EditorController {
     this.set({ saving: kept ? 'saved' : 'failed' });
     if (!code.trim()) {
       this.body.replaceChildren();
-      this.set({ tone: 'empty', error: '', errorLine: 0, drawn: false });
+      this.set({ tone: 'empty', error: '', errorLine: 0, drawn: false, rings: [] });
       return;
     }
     try {
@@ -406,6 +439,19 @@ export class EditorController {
     this.fitted = false;
     this.replaceRange(0, this.area.value.length, code, 0, 0);
     this.area.scrollTop = 0;
+  }
+
+  /** Like `replaceAll`, for a version from the chat: the caret stays where the person writes. */
+  show(code: string) {
+    this.fitted = false;
+    this.replaceRange(0, this.area.value.length, code, 0, 0, false);
+    this.area.scrollTop = 0;
+  }
+
+  /** Marks what the AI has just added or changed, until the code changes. */
+  markNew(added: number[], changed: number[]) {
+    this.marked = { code: this.area.value, added, changed };
+    this.markPicked();
   }
 
   private edit(change: Change | null) {
@@ -671,6 +717,7 @@ export class EditorController {
 
   find(open: boolean) {
     if (open && this.state.view === 'diagram') this.setView('both');
+    if (open) this.setPane('code');
     this.set({ finding: open });
     if (!open) this.area.focus();
   }
@@ -757,13 +804,51 @@ export class EditorController {
     );
   }
 
-  /** Marks in the drawing what the caret's line drew. */
+  private pickedWords(code: string, start: number, end: number) {
+    const { pick } = this;
+    const isSame =
+      pick?.start === start && pick.end === end && code.slice(start, end) === pick.words;
+    return isSame ? pick.words : '';
+  }
+
+  unpick() {
+    this.pick = undefined;
+    this.area.setSelectionRange(0, 0);
+    this.sync();
+  }
+
+  /** Marks in the drawing what the caret's line drew, and what the AI has just written. */
   private markPicked() {
     const { value, selectionStart } = this.area;
     const line = value.slice(0, selectionStart).split('\n').length;
-    const isItem = this.state.can.fill === 'yes';
-    for (const node of this.body.querySelectorAll('g[data-line]'))
-      node.classList.toggle('is-picked', isItem && Number(node.getAttribute('data-line')) === line);
+    // Beside the chat nobody sees the caret, so only a click picks something.
+    const isItem =
+      Boolean(this.state.picked) || (this.state.pane === 'code' && this.state.can.fill === 'yes');
+    const { added, changed } =
+      this.marked.code === value ? this.marked : { added: [] as number[], changed: [] as number[] };
+    const from = this.stage.getBoundingClientRect();
+    const { scale } = this.state;
+    const rings: Ring[] = [];
+    for (const node of this.body.querySelectorAll('g[data-line]')) {
+      const at = Number(node.getAttribute('data-line'));
+      const kind =
+        isItem && at === line
+          ? 'picked'
+          : added.includes(at)
+            ? 'added'
+            : changed.includes(at) && 'changed';
+      if (!kind) continue;
+      const box = node.getBoundingClientRect();
+      if (!box.width && !box.height) continue;
+      rings.push({
+        kind,
+        x: (box.left - from.left) / scale,
+        y: (box.top - from.top) / scale,
+        width: box.width / scale,
+        height: box.height / scale,
+      });
+    }
+    if (rings.length || this.state.rings.length) this.set({ rings });
   }
 
   /** Selects the words of the line that drew a step. */
@@ -775,6 +860,11 @@ export class EditorController {
       /\sas\s+"?([^"[\]<>{}#:|]*[^"[\]<>{}#:|\s])/d.exec(line)?.indices?.[1] ??
       /^[^:]*:\s*(.*?)(?:\s+(?:#\w+|@\S+|>>\S+))*\s*\{?\s*$/d.exec(line)?.indices?.[1];
     const [from, to] = words ?? [/^\s*/.exec(line)![0].length, line.length];
+    this.pick = {
+      start: start + from,
+      end: start + to,
+      words: this.area.value.slice(start + from, start + to),
+    };
     this.goTo(start + from, start + to, false);
   }
 
@@ -794,8 +884,13 @@ export class EditorController {
     this.set({ title });
   }
 
+  /** In the chat a new diagram starts from nothing, because the AI draws the first one. */
+  private get blankCode() {
+    return this.state.pane === 'chat' && this.chat.state.limit ? '' : texts.file.blankCode;
+  }
+
   /** Starts over with a sample of the chosen type, or with a small activity diagram. */
-  newFile(code = texts.file.blankCode, kind = '') {
+  newFile(code = this.blankCode, kind = '') {
     return this.startWith(code, '', kind ? texts.file.createdFrom(kind) : texts.file.created);
   }
 
@@ -868,7 +963,17 @@ export class EditorController {
   setView(view: ViewMode) {
     write(keys.view, view);
     this.set({ view });
-    if (view !== 'code') requestAnimationFrame(() => this.fit());
+    if (view === 'code') return;
+    requestAnimationFrame(() => {
+      this.fit();
+      this.markPicked();
+    });
+  }
+
+  setPane(pane: Pane) {
+    write(keys.pane, pane);
+    this.set({ pane });
+    this.markPicked();
   }
 
   setGrid(grid: boolean) {
@@ -964,6 +1069,7 @@ export class EditorController {
       if (at.type !== 'pointerup' || far(at)) return;
       const line = Number(pressed?.getAttribute('data-line'));
       if (line) this.pickLine(line);
+      else if (this.state.picked) this.unpick();
     };
     canvas.addEventListener('pointerup', stop, { signal: off.signal });
     canvas.addEventListener('pointercancel', stop, { signal: off.signal });

@@ -54,7 +54,7 @@ import { LookSwitch } from '@/shell/look-switch';
 import { ThemeSwatches } from '@/shell/theme-swatches';
 import type { Ability, ViewMode } from './controller';
 import { AccountTools } from './account-menu';
-import { useCloudState } from './cloud';
+import { nameOf, useCloudState } from './cloud';
 import { marks, useEditor, useEditorState, whyOff } from './controller';
 
 const Group = ({ label, children }: { label: string; children: ReactNode }) => (
@@ -672,6 +672,8 @@ function DiagramName() {
   const editor = useEditor();
   const { name } = texts;
   const title = useEditorState((state) => state.title);
+  // The same name as in the list of diagrams.
+  const found = useEditorState((state) => nameOf({ title: '', start: state.code.slice(0, 400) }));
   const before = useRef(title);
   return (
     <div className="flex min-w-0 items-center">
@@ -679,7 +681,7 @@ function DiagramName() {
         <Input
           id={nameField}
           aria-label={name.label}
-          placeholder={name.untitled}
+          placeholder={found}
           value={title}
           onChange={(event) => editor.setTitle(event.target.value)}
           onFocus={(event) => {
@@ -748,7 +750,11 @@ export function Toolbar() {
     const saved = read(keys.ribbon);
     return tabs.some((item) => item.id === saved) ? saved! : 'home';
   });
-  const [folded, setFolded] = useState(() => read(keys.ribbonFolded) === '1');
+  const [folded, setFolded] = useState(() => {
+    // A phone has no room for the tools until somebody opens a tab.
+    const kept = read(keys.ribbonFolded);
+    return kept === null ? window.matchMedia('(max-width: 639.98px)').matches : kept === '1';
+  });
   const fold = (next: boolean) => {
     setFolded(next);
     write(keys.ribbonFolded, next ? '1' : '');

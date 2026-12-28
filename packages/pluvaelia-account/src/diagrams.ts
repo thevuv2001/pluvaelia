@@ -44,6 +44,9 @@ export function diagramsOf(database: Database, account: string) {
          union all
          select v.code from diagram_version v join diagram d on d.id = v.diagram_id
          where d.account_id = $1
+         union all
+         select m.code from chat_message m join diagram d on d.id = m.diagram_id
+         where d.account_id = $1 and m.code is not null
        ) kept`,
       [account]
     );

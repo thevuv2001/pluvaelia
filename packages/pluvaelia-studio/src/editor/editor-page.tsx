@@ -1,4 +1,4 @@
-import { ArrowDownIcon, ArrowUpIcon, XIcon } from 'lucide-react';
+import { ArrowDownIcon, ArrowUpIcon, ChevronLeftIcon, ChevronRightIcon, XIcon } from 'lucide-react';
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react';
 import { Alert, AlertDescription, AlertTitle } from '@/components/reui/alert';
 import { Badge } from '@/components/reui/badge';
@@ -19,9 +19,17 @@ import {
   InputGroupInput,
   InputGroupText,
 } from '@/components/ui/input-group';
+import {
+  Empty,
+  EmptyContent,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyTitle,
+} from '@/components/ui/empty';
 import { ResizableHandle, ResizablePanel, ResizablePanelGroup } from '@/components/ui/resizable';
 import { Slider } from '@/components/ui/slider';
 import { Spinner } from '@/components/ui/spinner';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group';
 import { texts } from '@/texts';
 import { highlightHtml } from '@/lib/highlight';
@@ -30,7 +38,10 @@ import type { Example } from '@/lib/store';
 import { keys, read, takeExample, write } from '@/lib/store';
 import { Glyph, Hint, Tool } from '@/shell/glyph';
 import { cn } from '@/lib/utils';
-import type { ViewMode } from './controller';
+import { starterCode } from '@/lib/guides';
+import { openVersion, useChatState, versionsOf } from './chat';
+import { ChatPane, SignInDialog } from './chat-pane';
+import type { Pane, Ring, ViewMode } from './controller';
 import {
   EditorContext,
   EditorController,
@@ -206,9 +217,12 @@ function CodeLayers({ area }: { area: React.RefObject<HTMLTextAreaElement | null
   );
 }
 
-function CodePane({ area }: { area: React.RefObject<HTMLTextAreaElement | null> }) {
+/** The left side: the talk with the AI, or the code. */
+function WritingPane({ area }: { area: React.RefObject<HTMLTextAreaElement | null> }) {
   const editor = useEditor();
-  const { edit, panes } = texts;
+  const { chat, edit, panes } = texts;
+  const pane = useEditorState((state) => state.pane);
+  const isCode = pane === 'code';
   const finding = useEditorState((state) => state.finding);
   const surface = useEditorState((state) => state.surface);
   const lines = useEditorState((state) => state.code.split('\n').length);
@@ -216,28 +230,55 @@ function CodePane({ area }: { area: React.RefObject<HTMLTextAreaElement | null> 
   const look = useLook();
   const mode = surface || look;
   return (
-    <Frame spacing="xs" className="h-full min-h-0">
-      <FrameHeader className="h-8 flex-row items-center gap-2">
-        <FrameTitle>{panes.code}</FrameTitle>
-        <span className="min-w-0 truncate text-xs text-muted-foreground tabular-nums">
-          {panes.size(lines, words)}
-        </span>
-        <div className="ml-auto flex gap-0.5">
-          <Tool icon="tidy" label={edit.tidy} size="icon-xs" onClick={() => editor.tidy()} />
-          <Tool
-            icon="find"
-            label={edit.find}
-            keys="Ctrl+F"
-            size="icon-xs"
-            onClick={() => editor.find(!finding)}
-          />
-        </div>
+    <Tabs
+      value={pane}
+      onValueChange={(value) => editor.setPane(value as Pane)}
+      className="h-full min-h-0"
+      render={<Frame spacing="xs" />}
+    >
+      <FrameHeader className="h-9 flex-row items-center gap-2 px-1!">
+        <TabsList aria-label={chat.panes}>
+          <TabsTrigger value="chat" className="px-3.5">
+            {chat.tab}
+          </TabsTrigger>
+          <TabsTrigger value="code" className="px-3.5">
+            {panes.code}
+          </TabsTrigger>
+        </TabsList>
+        {isCode && (
+          <>
+            <span className="min-w-0 truncate text-xs text-muted-foreground tabular-nums">
+              {panes.size(lines, words)}
+            </span>
+            <div className="ml-auto flex gap-0.5">
+              <Tool icon="tidy" label={edit.tidy} size="icon-xs" onClick={() => editor.tidy()} />
+              <Tool
+                icon="find"
+                label={edit.find}
+                keys="Ctrl+F"
+                size="icon-xs"
+                onClick={() => editor.find(!finding)}
+              />
+            </div>
+          </>
+        )}
       </FrameHeader>
-      <FramePanel
+      <TabsContent
+        value="chat"
+        className="min-h-0 flex-1"
+        render={<FramePanel className="bg-card p-0" />}
+      >
+        <ChatPane />
+      </TabsContent>
+      {/* Always there, because the editor writes in its textarea, whatever is on top. */}
+      <TabsContent
+        value="code"
+        keepMounted
         className={cn(
-          'flex min-h-0 flex-1 flex-col bg-card p-0 text-foreground',
+          'flex min-h-0 flex-1 flex-col text-foreground [&[hidden]]:hidden',
           mode === 'dark' ? 'dark' : 'code-light'
         )}
+        render={<FramePanel className="bg-card p-0" />}
       >
         {finding && <FindBar />}
         <div className="relative min-h-0 flex-1">
@@ -254,8 +295,8 @@ function CodePane({ area }: { area: React.RefObject<HTMLTextAreaElement | null> 
           {/* After the textarea, so the layers can measure it. They let every click through. */}
           <CodeLayers area={area} />
         </div>
-      </FramePanel>
-    </Frame>
+      </TabsContent>
+    </Tabs>
   );
 }
 
@@ -271,12 +312,8 @@ function StatusBadge() {
         <Spinner className="size-3" /> {panes.drawing}
       </Badge>
     );
-  if (tone === 'empty')
-    return (
-      <Badge variant="outline" role="status">
-        {panes.empty}
-      </Badge>
-    );
+  // The empty drawing says it itself.
+  if (tone === 'empty') return null;
   if (tone === 'error')
     return (
       <Badge variant="destructive-light" role="status">
@@ -284,9 +321,90 @@ function StatusBadge() {
       </Badge>
     );
   return (
-    <Badge variant="success-light" role="status">
+    <Badge variant="success-light" role="status" className="max-sm:hidden">
       {panes.drawn}
     </Badge>
+  );
+}
+
+/** Goes through the versions that the chat has made. */
+function VersionSteps() {
+  const { chat } = useEditor();
+  const { chat: t } = texts;
+  const messages = useChatState((state) => state.messages);
+  const versions = useMemo(() => versionsOf(messages), [messages]);
+  const open = useEditorState((state) => openVersion(versions, state.code));
+  const count = versions.length;
+  if (!count) return null;
+  // After a change by hand the last version is the one before.
+  const previous = open < 0 ? count - 1 : open - 1;
+  const next = open < 0 ? count : open + 1;
+  return (
+    <div className="flex min-w-0 items-center gap-0.5 text-xs text-muted-foreground tabular-nums">
+      <Button
+        variant="ghost"
+        size="icon-xs"
+        aria-label={t.previous}
+        disabled={previous < 0}
+        onClick={() => chat.show(previous)}
+      >
+        <ChevronLeftIcon />
+      </Button>
+      <span className="truncate" role="status">
+        {open < 0 ? t.byHand : t.versionOf(open + 1, count)}
+      </span>
+      <Button
+        variant="ghost"
+        size="icon-xs"
+        aria-label={t.next}
+        disabled={next >= count}
+        onClick={() => chat.show(next)}
+      >
+        <ChevronRightIcon />
+      </Button>
+    </div>
+  );
+}
+
+/** Frames the thing that was clicked, and what the AI has just written. */
+function RingFrame({ ring: { kind, x, y, width, height } }: { ring: Ring }) {
+  const { chat: t } = texts;
+  const isPicked = kind === 'picked';
+  return (
+    <div
+      className={cn(
+        'pointer-events-none absolute rounded-lg border-2',
+        isPicked ? 'border-blue-600' : 'border-teal-700'
+      )}
+      style={{ left: x - 5, top: y - 5, width: width + 10, height: height + 10 }}
+    >
+      {!isPicked && (
+        <span className="absolute top-1/2 left-full ml-1.5 -translate-y-1/2 rounded-full bg-teal-700 px-1.5 py-0.5 text-[10px] leading-none font-semibold text-white">
+          {t[kind]}
+        </span>
+      )}
+    </div>
+  );
+}
+
+/** What stands in the place of the first drawing. */
+function NoDrawing() {
+  const editor = useEditor();
+  const { chat: t } = texts;
+  return (
+    <div className="pointer-events-none absolute inset-0 flex items-center justify-center p-4">
+      <Empty className="pointer-events-auto max-w-sm flex-none bg-card p-6">
+        <EmptyHeader>
+          <EmptyTitle>{t.emptyTitle}</EmptyTitle>
+          <EmptyDescription>{t.emptyText}</EmptyDescription>
+        </EmptyHeader>
+        <EmptyContent>
+          <Button variant="outline" onClick={() => editor.show(starterCode())}>
+            {t.openExample}
+          </Button>
+        </EmptyContent>
+      </Empty>
+    </div>
   );
 }
 
@@ -302,6 +420,8 @@ function DrawingPane({
   const error = useEditorState((state) => state.error);
   const line = useEditorState((state) => state.errorLine);
   const waiting = useEditorState((state) => !state.drawn && state.tone === 'busy');
+  const isEmpty = useEditorState((state) => state.tone === 'empty');
+  const rings = useEditorState((state) => state.rings);
   const exit = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     if (!present) return;
@@ -314,10 +434,11 @@ function DrawingPane({
   }, [present, editor]);
   return (
     <Frame spacing="xs" className="h-full min-h-0">
-      <FrameHeader className="h-8 flex-row items-center gap-2">
+      <FrameHeader className="h-9 flex-row items-center gap-2">
         <FrameTitle>{panes.diagram}</FrameTitle>
         <StatusBadge />
-        <div className="ml-auto flex gap-0.5">
+        <div className="ml-auto flex min-w-0 items-center gap-0.5">
+          <VersionSteps />
           <Tool icon="copyImage" label={file.copyImage} size="icon-xs" onClick={editor.copyImage} />
           <Tool
             icon="present"
@@ -339,8 +460,10 @@ function DrawingPane({
         >
           <div ref={stage} className="w-max origin-top-left">
             <div ref={body} id="preview" className={cn('drawing', !present && 'drawing--editor')} />
+            {!present && rings.map((ring, index) => <RingFrame key={index} ring={ring} />)}
           </div>
         </div>
+        {isEmpty && !present && <NoDrawing />}
         {waiting && (
           <div className="pointer-events-none absolute inset-0 flex items-center justify-center gap-2 text-sm text-muted-foreground">
             <Spinner /> {panes.drawingLong}
@@ -381,12 +504,13 @@ function StatusBar() {
     const before = code.slice(0, start);
     return t.panes.cursor(before.split('\n').length, before.length - before.lastIndexOf('\n'));
   });
+  const isCode = useEditorState((state) => state.pane === 'code');
   const view = useEditorState((state) => state.view);
   const scale = useEditorState((state) => state.scale);
   const span = Math.log(zoomMax / zoomMin);
   return (
     <footer className="flex h-10 shrink-0 items-center gap-3 border-t px-3 text-xs text-muted-foreground">
-      <span className="min-w-0 flex-1 truncate tabular-nums">{cursor}</span>
+      <span className="min-w-0 flex-1 truncate tabular-nums">{isCode && cursor}</span>
       <ToggleGroup
         size="sm"
         spacing={0}
@@ -450,6 +574,7 @@ function Workbench() {
   // The drawing is presented from its own panel, so that panel may not be hidden then.
   const view = useEditorState((state) => (state.present ? 'both' : state.view));
   const sheet = useMedia('(max-width: 991.98px)');
+  const isChat = useEditorState((state) => state.pane === 'chat');
   const [layout] = useState(() => ({
     'code-panel': savedSplit(),
     'drawing-panel': 100 - savedSplit(),
@@ -457,6 +582,24 @@ function Workbench() {
   useEffect(
     () => editor.attach(area.current!, canvas.current!, stage.current!, body.current!),
     [editor]
+  );
+  const writing = (
+    <ResizablePanel key="code" id="code-panel" minSize="22%">
+      <WritingPane area={area} />
+    </ResizablePanel>
+  );
+  const handle = (
+    <ResizableHandle
+      key="handle"
+      withHandle
+      aria-label={panes.split}
+      className={cn('mx-1 bg-transparent max-lg:mx-0 max-lg:my-1', view !== 'both' && 'hidden')}
+    />
+  );
+  const drawing = (
+    <ResizablePanel key="drawing" id="drawing-panel" minSize="25%">
+      <DrawingPane canvas={canvas} stage={stage} body={body} />
+    </ResizablePanel>
   );
   return (
     <div className="flex min-h-0 flex-1 gap-2 p-2">
@@ -475,19 +618,10 @@ function Workbench() {
           if (!sheet && share) write(keys.split, String(share / 100));
         }}
       >
-        <ResizablePanel id="code-panel" minSize="22%">
-          <CodePane area={area} />
-        </ResizablePanel>
-        <ResizableHandle
-          withHandle
-          aria-label={panes.split}
-          className={cn('mx-1 bg-transparent max-lg:mx-0 max-lg:my-1', view !== 'both' && 'hidden')}
-        />
-        <ResizablePanel id="drawing-panel" minSize="25%">
-          <DrawingPane canvas={canvas} stage={stage} body={body} />
-        </ResizablePanel>
+        {/* On a phone the drawing is on top, away from the keyboard. */}
+        {sheet ? [drawing, handle, writing] : [writing, handle, drawing]}
       </ResizablePanelGroup>
-      <Dock sheet={sheet} />
+      {!(sheet && isChat) && <Dock sheet={sheet} />}
     </div>
   );
 }
@@ -546,7 +680,10 @@ function ExampleDialog() {
 
 export function EditorPage() {
   const [editor] = useState(() => new EditorController());
-  useEffect(() => editor.cloud.start(), [editor]);
+  useEffect(() => {
+    const stops = [editor.cloud.start(), editor.chat.start()];
+    return () => stops.forEach((stop) => stop());
+  }, [editor]);
   useEffect(() => {
     /* Ctrl+S keeps the diagram as a file, wherever the caret is, instead of saving the web page. */
     const save = (event: KeyboardEvent) => {
@@ -566,6 +703,7 @@ export function EditorPage() {
         <StatusBar />
       </div>
       <ExampleDialog />
+      <SignInDialog />
     </EditorContext>
   );
 }

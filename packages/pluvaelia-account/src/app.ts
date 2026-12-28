@@ -1,5 +1,7 @@
 import { createHash, randomBytes, timingSafeEqual } from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
+import type { Ask } from './ai.js';
+import { chatLimits, chatOf, isClosedIn } from './chat.js';
 import type { AccountConfig } from './config.js';
 import type { Database } from './database.js';
 import { createTables } from './database.js';
@@ -99,16 +101,18 @@ function goTo(response: ServerResponse, address: string) {
 }
 
 const uuid = '[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}';
-const diagramPath = new RegExp(`^/diagrams/(${uuid})(/versions|/title)?$`);
+const diagramPath = new RegExp(`^/diagrams/(${uuid})(/versions|/title|/messages)?$`);
 
 interface Parts {
   config: AccountConfig | undefined;
   database: Database | undefined;
+  /** Without it Studio says that drawing with AI is not switched on. */
+  ask?: Ask;
   fetcher?: typeof fetch;
 }
 
 /** Answers the addresses below /api/account. Returns false for every other address. */
-export function createAccounts({ config, database, fetcher = fetch }: Parts) {
+export function createAccounts({ config, database, ask, fetcher = fetch }: Parts) {
   let ready: Promise<unknown> | undefined;
   /** The database, with its tables. A start that failed is tried again by the next request. */
   async function open() {
@@ -185,7 +189,12 @@ export function createAccounts({ config, database, fetcher = fetch }: Parts) {
     const asked = `${method} ${path}`;
     if (asked === 'GET /session') {
       if (!config || !database) return send(response, 200, { available: false });
-      return send(response, 200, { available: true, account: (await accountOf(request)) ?? null });
+      const account = (await accountOf(request)) ?? null;
+      const ai = ask && {
+        limit: chatLimits.person,
+        left: account ? await chatOf(database, account.id).left() : chatLimits.person,
+      };
+      return send(response, 200, { available: true, account, ai });
     }
     if (asked === 'GET /sign-in') return signIn(request, response);
     if (asked === 'GET /callback') return callback(request, response);
@@ -232,6 +241,27 @@ export function createAccounts({ config, database, fetcher = fetch }: Parts) {
         const { title } = await readJson(request);
         const next = textOf(title, limits.title).trim();
         return send(response, 200, await diagrams.rename(id, next));
+      }
+      case 'GET /messages':
+        return send(response, 200, {
+          messages: await chatOf(database!, account.id).messages(id),
+        });
+      case 'POST /messages': {
+        if (!ask) throw new Failure('unavailable');
+        if (isClosedIn(request.headers['x-vercel-ip-country'])) {
+          throw new Failure('not_in_this_country');
+        }
+        const body = await readJson(request);
+        const asked = {
+          words: textOf(body.words, chatLimits.words).trim(),
+          item: textOf(body.item, chatLimits.item).trim(),
+          code: textOf(body.code, chatLimits.code),
+          revision: Number(body.revision),
+        };
+        if (!asked.words || !Number.isInteger(asked.revision)) {
+          throw new Failure('invalid_request');
+        }
+        return send(response, 200, await chatOf(database!, account.id).send(id, asked, ask));
       }
       case 'DELETE ':
         await diagrams.remove(id);

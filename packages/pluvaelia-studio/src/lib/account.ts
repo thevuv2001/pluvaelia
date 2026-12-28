@@ -25,6 +25,27 @@ export interface DiagramVersion {
   writtenAt: string;
 }
 
+/** What the AI on this site allows a person in a day. */
+export interface AiMessages {
+  limit: number;
+  left: number;
+}
+export interface ChatMessage {
+  id: string;
+  role: 'person' | 'ai';
+  words: string;
+  /** The thing in the drawing that the message is about. */
+  item: string;
+  /** The diagram at this point, when it was another one than before. */
+  code: string | null;
+}
+export interface ChatAnswer {
+  messages: ChatMessage[];
+  /** What is saved now. Left out when the answer changed nothing, or could not be saved. */
+  diagram?: SavedDiagram;
+  left: number;
+}
+
 /** Longer code is not sent; the server refuses it too. */
 export const longestCode = 100_000;
 
@@ -39,7 +60,7 @@ export class AccountError extends Error {
   }
 }
 
-async function call<T>(method: string, path: string, body?: object): Promise<T> {
+async function call<T>(method: string, path: string, body?: object, wait = 20_000): Promise<T> {
   let response: Response;
   let value: T & { code?: string; diagram?: SavedDiagram };
   try {
@@ -47,7 +68,7 @@ async function call<T>(method: string, path: string, body?: object): Promise<T> 
       method,
       headers: body && { 'Content-Type': 'application/json' },
       body: body && JSON.stringify(body),
-      signal: AbortSignal.timeout(20_000),
+      signal: AbortSignal.timeout(wait),
     });
     value = await response.json();
   } catch {
@@ -58,7 +79,8 @@ async function call<T>(method: string, path: string, body?: object): Promise<T> 
 }
 
 export const accountApi = {
-  session: () => call<{ available: boolean; account?: Account | null }>('GET', '/session'),
+  session: () =>
+    call<{ available: boolean; account?: Account | null; ai?: AiMessages }>('GET', '/session'),
   signOut: () => call('POST', '/sign-out'),
   removeAccount: () => call('DELETE', ''),
   list: async () => (await call<{ diagrams: DiagramEntry[] }>('GET', '/diagrams')).diagrams,
@@ -71,4 +93,9 @@ export const accountApi = {
   remove: (id: string) => call('DELETE', `/diagrams/${id}`),
   versions: async (id: string) =>
     (await call<{ versions: DiagramVersion[] }>('GET', `/diagrams/${id}/versions`)).versions,
+  messages: async (id: string) =>
+    (await call<{ messages: ChatMessage[] }>('GET', `/diagrams/${id}/messages`)).messages,
+  /** The AI may need up to a minute. */
+  say: (id: string, message: { words: string; item: string; code: string; revision: number }) =>
+    call<ChatAnswer>('POST', `/diagrams/${id}/messages`, message, 65_000),
 };

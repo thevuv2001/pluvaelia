@@ -1,8 +1,8 @@
 import { useSyncExternalStore } from 'react';
 import { toast } from 'sonner';
-import type { Account, DiagramEntry, DiagramText, SavedDiagram } from '@/lib/account';
+import type { Account, AiMessages, DiagramEntry, DiagramText, SavedDiagram } from '@/lib/account';
 import { accountApi, AccountError, longestCode } from '@/lib/account';
-import { guideFor, starterCode } from '@/lib/guides';
+import { guideFor } from '@/lib/guides';
 import { keys, read, write } from '@/lib/store';
 import { texts } from '@/texts';
 import type { EditorController } from './controller';
@@ -12,6 +12,8 @@ export interface CloudState {
   /** Whether this site has accounts at all. */
   available: boolean;
   account: Account | null;
+  /** Nothing on a site without AI. */
+  ai?: AiMessages;
   /** Nothing until the list has come. */
   diagrams: DiagramEntry[] | null;
   /** The diagram of the list that is open. */
@@ -119,11 +121,12 @@ export class Cloud {
     }
     if (result === 'sign-in-failed') toast.error(texts.account.failed);
     try {
-      const { available, account = null } = await accountApi.session();
+      const { available, account = null, ai } = await accountApi.session();
       const chosen = read(keys.diagrams);
       this.set({
         available,
         account,
+        ai,
         open: account ? (this.saved(account)?.id ?? '') : '',
         panel: Boolean(account) && !small() && chosen !== 'closed',
       });
@@ -256,12 +259,17 @@ export class Cloud {
     }
   }
 
+  /** The sign-in is over: Studio goes on in the browser. */
+  ended() {
+    this.set({ account: null, diagrams: null, open: '', saving: 'saved' });
+    toast.warning(texts.account.ended);
+  }
+
   private failed(error: unknown) {
     const code = error instanceof AccountError ? error.code : '';
     if (!code) console.error(error);
     if (code === 'signed_out') {
-      this.set({ account: null, diagrams: null, open: '', saving: 'saved' });
-      toast.warning(texts.account.ended);
+      this.ended();
       return;
     }
     const { diagrams: t } = texts;
@@ -305,7 +313,7 @@ export class Cloud {
       const saved = this.saved();
       const entry = diagrams.find(({ id }) => id === saved?.id);
       if (saved && saved.id === before && this.isSaved()) {
-        if (!entry) this.show(undefined, starterCode());
+        if (!entry) this.show(undefined, this.editor.firstCode);
         else if (entry.revision > saved.revision) {
           const newer = await accountApi.read(entry.id);
           if (this.isSaved() && this.saved()?.id === newer.id) this.show(newer);
@@ -356,13 +364,33 @@ export class Cloud {
       this.alone(async () => {
         await accountApi.remove(id);
         this.set({ diagrams: (this.state.diagrams ?? []).filter((item) => item.id !== id) });
-        if (id === this.saved()?.id) this.show(undefined, starterCode());
+        if (id === this.saved()?.id) this.show(undefined, this.editor.firstCode);
         return true;
       })
     );
     if (isDone) toast.success(texts.diagrams.removed);
     // There may be room now for what did not fit before.
     if (isDone) void this.save();
+  }
+
+  /** What is saved of the open diagram, which gets a place in the account when it has none. */
+  async place() {
+    if (!(await this.save())) return undefined;
+    await this.alone(async () => {
+      // An example that nobody changed is not saved until somebody talks about it.
+      if (!this.saved()) this.remember(await accountApi.create(this.text()));
+    });
+    return this.saved();
+  }
+
+  /** Takes over what the AI wrote into a diagram that had the code `before` until then. */
+  take(diagram: SavedDiagram, before: string) {
+    const saved = this.saved();
+    // Meanwhile another device or tab may have moved on.
+    if (saved?.id === diagram.id && saved.code === before) this.remember(diagram);
+    else if (saved?.id !== diagram.id) {
+      this.putInList({ ...diagram, start: diagram.code.slice(0, lines) });
+    }
   }
 
   versions = (id: string) => this.attempt(() => accountApi.versions(id));
@@ -381,7 +409,7 @@ export class Cloud {
     this.set({ account: null, diagrams: null, saving: 'saved' });
     this.remember();
     // The next person at this computer does not find the diagram, as long as it is safe elsewhere.
-    if (isSaved && hadDiagram) this.editor.load(starterCode(), '');
+    if (isSaved && hadDiagram) this.editor.load(this.editor.firstCode, '');
     toast.success(isSaved ? texts.account.signedOut : texts.account.signedOutKept);
   }
 

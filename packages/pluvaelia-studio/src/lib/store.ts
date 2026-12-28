@@ -15,6 +15,8 @@ export const keys = {
   svg: 'pluvaelia-studio-svg-3',
   saved: 'pluvaelia-studio-saved',
   diagrams: 'pluvaelia-studio-diagrams',
+  pane: 'pluvaelia-studio-pane',
+  message: 'pluvaelia-studio-message',
 } as const;
 
 export const read = (key: string) => localStorage.getItem(key);

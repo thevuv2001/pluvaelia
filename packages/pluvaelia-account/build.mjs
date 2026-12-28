@@ -13,6 +13,7 @@ await build({
   target: 'node22',
   // An optional part of pg in C, which is not installed.
   external: ['pg-native'],
+  loader: { '.md': 'text' },
   // pg is CommonJS and asks for its parts with require().
   banner: {
     js: "import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);",

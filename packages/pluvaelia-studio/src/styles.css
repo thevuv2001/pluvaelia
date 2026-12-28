@@ -314,9 +314,6 @@
   .drawing--editor g[data-line] {
     cursor: pointer;
   }
-  .drawing--editor g.is-picked {
-    filter: drop-shadow(0 0 1px #2563eb) drop-shadow(0 0 4px #2563eb);
-  }
 }
 
 /* The look changes as a circle that opens from the switch. */

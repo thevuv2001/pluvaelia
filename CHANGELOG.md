@@ -7,6 +7,9 @@ What people who use Pluvaelia will notice, newest first. The form follows
 
 - Studio can keep every diagram in an account. Sign in with Google, and the list on the left opens
   each of them again, on any device, with earlier versions. Without an account Studio works as before.
+- Studio can draw from plain words. The new Chat tab, beside Code, asks an AI to draw a diagram or to
+  change it, and marks what is new. Click an item to change only that one, and go back to any version.
+  It needs an account, and works once the site has a key for the AI.
 
 ## 0.1.1 - 2026-12-25
 

@@ -179,7 +179,7 @@ export const siteTexts: SiteTexts = {
     email: 'Email',
     profiles: 'Profiles',
   },
-  dated: 'Last changed on 27 December 2026',
+  dated: 'Last changed on 28 December 2026',
   contents: 'On this page',
   privacy: {
     title: 'Privacy',
@@ -202,6 +202,11 @@ export const siteTexts: SiteTexts = {
           'Diagrams saved in your account, with earlier versions',
           'To open them again on any device',
           'Until you delete the diagram or the account',
+        ],
+        [
+          'Messages to the AI, its answers and how many you send in a day',
+          'To draw what you ask for, to show the chat again and to keep to the daily limit',
+          'Until you delete the diagram or the account; the daily number until you delete the account',
         ],
         ['Sign-in cookie', 'To keep you signed in', '30 days, or until you sign out'],
         [
@@ -234,6 +239,18 @@ export const siteTexts: SiteTexts = {
           ],
           'The data is in a database that our hosting provider or its partner runs for us. We do not show your diagrams to others and do not use them for anything else.',
           'In Studio you can delete a diagram from its menu in the list, or open the menu of your account and choose Delete account. That deletes the account and all of its diagrams from our database at once. Backups of the database can hold them for a short time longer.',
+        ],
+      },
+      {
+        title: 'What is sent to the AI',
+        body: [
+          'In Studio you can ask an AI to draw or change a diagram. This is your choice, and it needs an account. With each message we send to Google Gemini:',
+          [
+            'your message, the last few messages of the same chat and the code of the open diagram.',
+            'the name of the thing you picked in the diagram, when you picked one.',
+          ],
+          'We do not send your name, your email address or your account. We use the free plan of the Gemini API, so Google may use what is sent to improve its products, and people at Google may read it. Do not write passwords, keys, personal data or secrets of your company in a message or in a diagram that you change with the AI.',
+          'We keep the messages, the answers and the versions that the AI drew with the diagram. They are deleted together with it. What Google has received follows the terms and the privacy policy of Google.',
         ],
       },
       {
@@ -292,6 +309,13 @@ export const siteTexts: SiteTexts = {
             'to make or spread content that harms or deceives people.',
           ],
           'We may block requests that do this.',
+        ],
+      },
+      {
+        title: 'Drawing with AI',
+        body: [
+          'You must be at least 18 years old to draw with the AI in Studio. The number of messages in a day is limited, and the AI is not available in every country.',
+          'The AI can be wrong. Check a diagram before you rely on it.',
         ],
       },
       {

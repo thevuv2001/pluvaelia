@@ -71,7 +71,8 @@ await write('functions/account.func/.vc-config.json', {
   handler: 'vercel.mjs',
   launcherType: 'Nodejs',
   shouldAddHelpers: false,
-  maxDuration: 30,
+  // The AI may take three turns for one answer.
+  maxDuration: 60,
 });
 
 const seconds = { day: 86_400, year: 31_536_000 };

@@ -13,5 +13,5 @@
     "isolatedModules": true,
     "types": ["node"]
   },
-  "include": ["src", "scripts", "build.mjs"]
+  "include": ["src", "scripts", "build.mjs", "../pluvaelia-account/src/text.d.ts"]
 }

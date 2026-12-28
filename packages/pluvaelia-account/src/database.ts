@@ -39,6 +39,23 @@ const tables = `do $$ begin
     kept_at timestamptz not null default now(),
     primary key (diagram_id, revision)
   );
+  create table if not exists chat_message (
+    id bigint generated always as identity primary key,
+    diagram_id uuid not null references diagram on delete cascade,
+    role text not null,
+    words text not null,
+    item text not null,
+    code text,
+    written_at timestamptz not null default now()
+  );
+  create index if not exists chat_message_diagram on chat_message (diagram_id, id);
+  create table if not exists ai_use (
+    account_id uuid not null references account on delete cascade,
+    day date not null,
+    count integer not null,
+    primary key (account_id, day)
+  );
+  create index if not exists ai_use_day on ai_use (day);
 end $$`;
 
 export const createTables = (database: Database) => database.query(tables);

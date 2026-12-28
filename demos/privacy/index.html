@@ -276,7 +276,7 @@
         Pluvaelia Studio draws in your browser. It has no advertising and no analytics. An account
         is your choice, and only the account uses cookies.
       </p>
-      <p class="mt-3 text-sm text-muted-foreground">Last changed on 27 December 2026</p>
+      <p class="mt-3 text-sm text-muted-foreground">Last changed on 28 December 2026</p>
       <div class="mt-12 grid gap-10 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-14">
         <nav aria-label="On this page" class="self-start lg:sticky lg:top-24">
           <h2 class="text-sm font-semibold">On this page</h2>
@@ -293,6 +293,13 @@
                 href="#what-an-account-keeps"
                 class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
                 >What an account keeps</a
+              >
+            </li>
+            <li>
+              <a
+                href="#what-is-sent-to-the-ai"
+                class="rounded-sm outline-none hover:text-foreground hover:underline underline-offset-4 focus-visible:ring-3 focus-visible:ring-ring/50"
+                >What is sent to the AI</a
               >
             </li>
             <li>
@@ -377,6 +384,18 @@
                   </td>
                 </tr>
                 <tr class="border-t align-top">
+                  <td class="px-4 py-2.5 leading-relaxed">
+                    Messages to the AI, its answers and how many you send in a day
+                  </td>
+                  <td class="px-4 py-2.5 leading-relaxed">
+                    To draw what you ask for, to show the chat again and to keep to the daily limit
+                  </td>
+                  <td class="px-4 py-2.5 leading-relaxed">
+                    Until you delete the diagram or the account; the daily number until you delete
+                    the account
+                  </td>
+                </tr>
+                <tr class="border-t align-top">
                   <td class="px-4 py-2.5 leading-relaxed">Sign-in cookie</td>
                   <td class="px-4 py-2.5 leading-relaxed">To keep you signed in</td>
                   <td class="px-4 py-2.5 leading-relaxed">30 days, or until you sign out</td>
@@ -437,6 +456,33 @@
                 your account and choose Delete account. That deletes the account and all of its
                 diagrams from our database at once. Backups of the database can hold them for a
                 short time longer.
+              </p>
+            </div>
+          </section>
+          <section id="what-is-sent-to-the-ai" class="scroll-mt-24">
+            <h2 class="text-lg font-semibold tracking-tight">What is sent to the AI</h2>
+            <div class="mt-2 space-y-3 leading-relaxed text-muted-foreground">
+              <p>
+                In Studio you can ask an AI to draw or change a diagram. This is your choice, and it
+                needs an account. With each message we send to Google Gemini:
+              </p>
+              <ul class="list-disc space-y-2 pl-5">
+                <li>
+                  your message, the last few messages of the same chat and the code of the open
+                  diagram.
+                </li>
+                <li>the name of the thing you picked in the diagram, when you picked one.</li>
+              </ul>
+              <p>
+                We do not send your name, your email address or your account. We use the free plan
+                of the Gemini API, so Google may use what is sent to improve its products, and
+                people at Google may read it. Do not write passwords, keys, personal data or secrets
+                of your company in a message or in a diagram that you change with the AI.
+              </p>
+              <p>
+                We keep the messages, the answers and the versions that the AI drew with the
+                diagram. They are deleted together with it. What Google has received follows the
+                terms and the privacy policy of Google.
               </p>
             </div>
           </section>
