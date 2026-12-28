@@ -177,6 +177,8 @@ describe('sequence', () => {
       return Number(before.slice(before.lastIndexOf('<tspan x="') + 10).split('"')[0]);
     };
     expect(wordAt('alt')).toBeLessThan(left - 20);
+    // The lines of the frame go across the bars.
+    expect(svg.lastIndexOf(' width="10"')).toBeLessThan(svg.indexOf('stroke-dasharray="6 4"'));
     expect(wordAt('[x]')).toBeGreaterThan(left + 10);
     expect(wordAt('[y]')).toBe(wordAt('[x]'));
   });

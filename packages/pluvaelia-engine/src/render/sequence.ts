@@ -620,7 +620,8 @@ export const drawSequence = (
       ),
     ];
   });
-  const body = [...back, ...lines, ...frames, ...bars, ...marks, ...heads, ...names].join('');
+  // A frame is in front of the bars, as in other tools: its lines go across them unbroken.
+  const body = [...back, ...lines, ...bars, ...frames, ...marks, ...heads, ...names].join('');
   const area: Area = {
     x: far[0],
     y: 0,

@@ -12,7 +12,8 @@ What people who use Pluvaelia will notice, newest first. The form follows
   It needs an account, and works once the site has a key for the AI. Below the drawing you keep or undo
   what the AI did, and can hide its marks.
 - Studio opens and downloads `.pluv` files from the list on the left too, and has a Settings window.
-- In a sequence diagram the name of a frame and its conditions no longer cover the bars.
+- In a sequence diagram the lines of a frame go across the bars unbroken, and its name and conditions
+  no longer cover them.
 - In a sequence diagram `activate User` and `deactivate User` draw a bar for whoever begins, whom nobody
   calls. The other bars still come by themselves, from a call to its reply.
 
