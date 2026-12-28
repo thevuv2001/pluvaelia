@@ -139,6 +139,24 @@ describe('sequence', () => {
     expect(bars('A --> B: a', 'if [x]', 'B reply: b', 'else', 'B reply: c', 'endif')).toBe(1);
   });
 
+  it('draws a bar for whoever begins, from activate to deactivate', () => {
+    const bars = (...lines: string[]) =>
+      [...svgOf('sequence', ...lines).matchAll(/<rect[^>]* width="10"[^>]*>/g)].map(([bar]) => {
+        const [, y, height] = /\by="([\d.]+)"[^>]*height="([\d.]+)"/.exec(bar)!;
+        return { top: Number(y), bottom: Number(y) + Number(height) };
+      });
+    const flow = ['A --> B: a', 'B reply: b'];
+    const [called] = bars(...flow);
+    const both = bars('activate A', ...flow, 'deactivate A');
+    expect(both).toHaveLength(2);
+    // It lasts longer than the bar of the one who is called.
+    expect(both.some(({ top, bottom }) => top < called.top && bottom > called.bottom)).toBe(true);
+    expect(bars('activate A', ...flow)).toHaveLength(2);
+    // Written where a bar comes by itself, it does not draw a second one.
+    expect(bars('A --> B: a', 'activate B', 'B reply: b', 'deactivate B')).toEqual([called]);
+    expect(bars('A --> B send: a', 'activate B', 'B: work', 'deactivate B')).toHaveLength(1);
+  });
+
   it('names the frames as UML does', () => {
     const names = (...lines: string[]) => wordsOf(svgOf('sequence', 'A --> B: a', ...lines));
     expect(names('if [x]', 'A: b', 'endif')).toContain('opt');

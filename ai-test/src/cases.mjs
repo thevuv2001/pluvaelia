@@ -229,6 +229,13 @@ export const cases = [
     keep: ['Nhập mật khẩu', 'Hợp lệ', 'Mở trang chủ'],
   },
   {
+    ask: 'thiếu active người dùng kìa',
+    code: login,
+    types: ['sequence'],
+    has: ['activate User'],
+    keep: ['Nhập mật khẩu', 'Hợp lệ', 'Mở trang chủ'],
+  },
+  {
     ask: 'thêm nhánh khách hàng gồm sinh viên và dân văn phòng',
     code: ideas,
     types: ['mindmap'],

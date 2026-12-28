@@ -10,6 +10,8 @@ What people who use Pluvaelia will notice, newest first. The form follows
 - Studio can draw from plain words. The new Chat tab, beside Code, asks an AI to draw a diagram or to
   change it, and marks what is new. Click an item to change only that one, and go back to any version.
   It needs an account, and works once the site has a key for the AI.
+- In a sequence diagram `activate User` and `deactivate User` draw a bar for whoever begins, whom nobody
+  calls. The other bars still come by themselves, from a call to its reply.
 
 ## 0.1.1 - 2026-12-25
 

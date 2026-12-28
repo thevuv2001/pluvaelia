@@ -137,7 +137,8 @@ export const drawSequence = (
   let y = top + headHeight + 14;
   const start = list.map(() => top + headHeight);
   const stop: (number | undefined)[] = list.map(() => undefined);
-  const active: { top: number; line: number }[][] = list.map(() => []);
+  /** The bars on each lifeline. `isOwn` marks one that `activate` began, so no reply ends it. */
+  const active: { top: number; line: number; isOwn?: boolean }[][] = list.map(() => []);
   const bars: string[] = [];
   const marks: string[] = [];
   const frames: string[] = [];
@@ -164,11 +165,13 @@ export const drawSequence = (
       ? x[i]
       : x[i] + (way > 0 ? HALF + (count - 1) * 4 : count > 1 ? -HALF : -HALF);
   };
-  const endBar = (i: number, bottom: number) => {
-    const bar = active[i].pop();
+  const endBar = (i: number, bottom: number, isOwn = false) => {
+    const found = active[i].findLastIndex((bar) => Boolean(bar.isOwn) === isOwn);
+    const level = found < 0 ? active[i].length - 1 : found;
+    const [bar] = level < 0 ? [] : active[i].splice(level, 1);
     if (bar) {
       const area = {
-        x: x[i] - HALF + active[i].length * 4,
+        x: x[i] - HALF + level * 4,
         y: bar.top,
         width: HALF * 2,
         height: Math.max(8, bottom - bar.top),
@@ -180,7 +183,7 @@ export const drawSequence = (
     }
   };
   const created = new Set(list.flatMap((one, i) => (one.isCreated ? [i] : [])));
-  for (const turn of turns) {
+  for (const [at, turn] of turns.entries()) {
     switch (turn.type) {
       case 'message': {
         const [a, b] = [index.get(turn.from)!, index.get(turn.to)!];
@@ -286,6 +289,20 @@ export const drawSequence = (
         }
         marks.push(mark(turn.line, found.join('')));
         y += 14;
+        break;
+      }
+      case 'activate': {
+        active[index.get(turn.id)!].push({ top: y, line: turn.line, isOwn: true });
+        break;
+      }
+      case 'deactivate': {
+        const i = index.get(turn.id)!;
+        const last = turns[at - 1];
+        const isDone = last?.type === 'message' && last.stops && last.from === turn.id;
+        // The reply just above has ended the bar already, unless `activate` began one more.
+        if (!isDone || active[i].some(({ isOwn }) => isOwn)) {
+          endBar(i, y - 4, true);
+        }
         break;
       }
       case 'stop': {

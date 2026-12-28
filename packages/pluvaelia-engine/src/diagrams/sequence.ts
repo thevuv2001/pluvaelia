@@ -24,13 +24,13 @@ export type Turn = { line: number } & (
       text: string;
       isDashed: boolean;
       head: 'solid' | 'open' | 'cross';
-      /** The bar of the receiver begins here, because an answer to this message comes later. */
+      /** The bar of the receiver begins here: an answer comes later, or `activate` follows. */
       starts?: boolean;
       /** The last answer to a message ends the bar of the sender. */
       stops?: boolean;
       number?: number;
     }
-  | { type: 'stop'; id: string }
+  | { type: 'stop' | 'activate' | 'deactivate'; id: string }
   | { type: 'note'; ids: string[]; side: 'left' | 'right' | 'over'; text: string; color?: string }
   | { type: 'ref'; ids: string[]; text: string }
   | { type: 'open'; name: string; text: string }
@@ -258,6 +258,28 @@ defineDiagram<Sequence>({
       run: (sequence, { id = '' }, line) =>
         void sequence.turns.push({
           type: 'stop',
+          id: actorOf(sequence, id, line).id,
+          line: line.number,
+        }),
+    },
+    {
+      pattern: 'activate <id>',
+      run: (sequence, { id: source = '' }, line) => {
+        const { id } = actorOf(sequence, source, line);
+        const last = sequence.turns.at(-1);
+        // Right after a message to it, the bar begins at the arrow, where a reply lets it begin too.
+        if (last?.type === 'message' && last.to === id && last.from !== id) {
+          last.starts = true;
+          return;
+        }
+        sequence.turns.push({ type: 'activate', id, line: line.number });
+      },
+    },
+    {
+      pattern: 'deactivate <id>',
+      run: (sequence, { id = '' }, line) =>
+        void sequence.turns.push({
+          type: 'deactivate',
           id: actorOf(sequence, id, line).id,
           line: line.number,
         }),

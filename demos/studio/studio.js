@@ -1363,20 +1363,24 @@ Ship --> stop`,table:{head:["Kind","Meaning"],rows:[["`choice`","Splits by a gua
 actor User
 participant App as Web app
 participant API as Order service
+activate User
 User --> App: Open the cart
 App: Check the sign-in
 App --> API: Get prices
 API reply: Price list
-App reply: Show the total`,table:{head:["Line","Meaning"],rows:[["`A --> B: words`","Call that waits for an answer"],["`B reply: words`","Answer to the caller"],["`A: words`","A does something by itself"],["`A --> B send: words`","Message without waiting"],["`A --> B lost: words`","Message that gets lost"],["`A -.-> B: words`","Message with a dashed line"]]}},{title:"Activation and numbers",text:"`numbers` counts the messages. The bar on a lifeline shows who is at work. It needs no line of its own, because it runs from a call to its `reply`.",code:`sequence
+App reply: Show the total
+deactivate User`,table:{head:["Line","Meaning"],rows:[["`A --> B: words`","Call that waits for an answer"],["`B reply: words`","Answer to the caller"],["`A: words`","A does something by itself"],["`A --> B send: words`","Message without waiting"],["`A --> B lost: words`","Message that gets lost"],["`A -.-> B: words`","Message with a dashed line"]]}},{title:"Activation and numbers",text:"`numbers` counts the messages. The bar on a lifeline shows who is at work. It needs no line of its own where a `reply` comes, because it runs from the call to the `reply`. Nobody calls the one who begins, so write `activate User` before the first message and `deactivate User` after the last one to give that lifeline a bar too.",code:`sequence
 numbers
-participant App
+actor User
 participant API
 database DB as Orders
-App --> API: Place the order
+activate User
+User --> API: Place the order
 API: Check the stock
 API --> DB: Save
 DB reply: Saved
-API reply: Order number`},{title:"Decisions, loops and parallel work",text:"The words are those of an activity. A condition stands in `[ ]`. Each branch can have a `reply` of its own to the same call. In the picture the frames carry the names UML gives them, such as `alt`, `opt` and `par`.",code:`sequence
+API reply: Order number
+deactivate User`,table:{head:["Line","Meaning"],rows:[["`activate A`","The bar of A begins here"],["`deactivate A`","The bar of A ends here"]]}},{title:"Decisions, loops and parallel work",text:"The words are those of an activity. A condition stands in `[ ]`. Each branch can have a `reply` of its own to the same call. In the picture the frames carry the names UML gives them, such as `alt`, `opt` and `par`.",code:`sequence
 actor User
 participant App
 participant Pay as Payments

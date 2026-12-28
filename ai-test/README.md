@@ -1,6 +1,6 @@
 # Thử AI vẽ sơ đồ
 
-Chấm xem một AI viết code Pluvaelia đúng đến đâu: 30 yêu cầu tiếng Việt (18 vẽ mới, 12 sửa sơ đồ có
+Chấm xem một AI viết code Pluvaelia đúng đến đâu: 31 yêu cầu tiếng Việt (18 vẽ mới, 13 sửa sơ đồ có
 sẵn). Engine đọc lại mọi câu trả lời; code sai thì gửi lỗi cho AI sửa, tối đa hai lần. **Chưa lần nào
 chạy với AI thật**, nên chưa biết chất lượng và chi phí thật.
 

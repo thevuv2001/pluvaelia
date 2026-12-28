@@ -505,11 +505,13 @@ Ship --> stop`,
 actor User
 participant App as Web app
 participant API as Order service
+activate User
 User --> App: Open the cart
 App: Check the sign-in
 App --> API: Get prices
 API reply: Price list
-App reply: Show the total`,
+App reply: Show the total
+deactivate User`,
         table: {
           head: ['Line', 'Meaning'],
           rows: [
@@ -524,17 +526,26 @@ App reply: Show the total`,
       },
       {
         title: 'Activation and numbers',
-        text: '`numbers` counts the messages. The bar on a lifeline shows who is at work. It needs no line of its own, because it runs from a call to its `reply`.',
+        text: '`numbers` counts the messages. The bar on a lifeline shows who is at work. It needs no line of its own where a `reply` comes, because it runs from the call to the `reply`. Nobody calls the one who begins, so write `activate User` before the first message and `deactivate User` after the last one to give that lifeline a bar too.',
         code: `sequence
 numbers
-participant App
+actor User
 participant API
 database DB as Orders
-App --> API: Place the order
+activate User
+User --> API: Place the order
 API: Check the stock
 API --> DB: Save
 DB reply: Saved
-API reply: Order number`,
+API reply: Order number
+deactivate User`,
+        table: {
+          head: ['Line', 'Meaning'],
+          rows: [
+            ['`activate A`', 'The bar of A begins here'],
+            ['`deactivate A`', 'The bar of A ends here'],
+          ],
+        },
       },
       {
         title: 'Decisions, loops and parallel work',

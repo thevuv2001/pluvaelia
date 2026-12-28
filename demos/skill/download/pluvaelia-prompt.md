@@ -2437,28 +2437,37 @@ sequence
 actor User
 participant App as Web app
 participant API as Order service
+activate User
 User --> App: Open the cart
 App: Check the sign-in
 App --> API: Get prices
 API reply: Price list
 App reply: Show the total
+deactivate User
 ```
 
 ## Activation and numbers
 
-`numbers` counts the messages. The bar on a lifeline shows who is at work. It needs no line of its own, because it runs from a call to its `reply`.
+`numbers` counts the messages. The bar on a lifeline shows who is at work. It needs no line of its own where a `reply` comes, because it runs from the call to the `reply`. Nobody calls the one who begins, so write `activate User` before the first message and `deactivate User` after the last one to give that lifeline a bar too.
+
+| Line           | Meaning                  |
+| -------------- | ------------------------ |
+| `activate A`   | The bar of A begins here |
+| `deactivate A` | The bar of A ends here   |
 
 ```pluvaelia
 sequence
 numbers
-participant App
+actor User
 participant API
 database DB as Orders
-App --> API: Place the order
+activate User
+User --> API: Place the order
 API: Check the stock
 API --> DB: Save
 DB reply: Saved
 API reply: Order number
+deactivate User
 ```
 
 ## Decisions, loops and parallel work
