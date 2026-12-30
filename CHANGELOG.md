@@ -13,6 +13,9 @@ What people who use Pluvaelia will notice, newest first. The form follows
   what the AI did, and can hide its marks. On an earlier version Studio says so, and
   leads back to the latest one.
 - Studio opens and downloads `.pluv` files from the list on the left too, and has a Settings window.
+
+## 0.1.2 - 2026-12-30
+
 - In a sequence diagram the lines of a frame go across the bars unbroken, and its name and conditions
   no longer cover them.
 - In a sequence diagram `activate User` and `deactivate User` draw a bar for whoever begins, whom nobody
